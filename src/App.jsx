@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 function App() {
-  // โหมดการเดินชม: 'all' = เดินดูทั้งบ้าน (เลื่อนยาว), หรือเลือกเข้าทีละห้อง
   const [activeRoom, setActiveRoom] = useState("all");
   const [activeProjectCat, setActiveProjectCat] = useState("all");
 
@@ -57,7 +56,7 @@ function App() {
       categoryLabel: "เว็บแอปพลิเคชัน",
       title: "ระบบร้านค้าออนไลน์ (E-Commerce)",
       description: [
-        "พัฒนา RESTful API เพื่อจัดการหมวดหมู่ เพิ่มสินค้า ตะกร้าสินค้า และคำสั่งซื้อ",
+        "พัฒนา RESTful API สำหรับจัดการหมวดหมู่ เพิ่มสินค้า ตะกร้าสินค้า และคำสั่งซื้อ",
         "ออกแบบฐานข้อมูล และใช้ Prisma ORM จัดการข้อมูล",
         "ใช้ JWT Token และ Middleware ยืนยันตัวตน พร้อมสร้างใบเสร็จ PDF อัตโนมัติ",
       ],
@@ -87,7 +86,7 @@ function App() {
 
   return (
     <div className="sakunthai-house">
-      {/* แถบนำทางประจำบ้าน (Room Navigation) */}
+      {/* แถบนำทางประจำบ้าน */}
       <nav className="navbar navbar-expand-lg sticky-top house-nav">
         <div className="container">
           <button
@@ -172,26 +171,59 @@ function App() {
                 </div>
                 <div className="col-lg-8 text-center text-lg-start">
                   <div className="room-label">
-                    <i className="fas fa-couch me-2"></i>ห้องนั่งเล่น • ยินดีต้อนรับ
+                    <i className="fas fa-sparkles me-2"></i>ห้องนั่งเล่น • ยินดีต้อนรับ
                   </div>
                   <h1 className="hero-name mt-2">ศุภเชษฐ ชัยเลิศ</h1>
                   <p className="hero-tagline">
                     พื้นที่ส่วนตัวที่รวบรวมเรื่องราว ประวัติการศึกษา และผลงานของผมไว้เป็นสัดส่วน 
                     เลือกเดินเข้าชมทีละห้องด้านบน หรือเลื่อนลงเพื่อเดินชมบรรยากาศทั้งบ้านได้เลยครับ
                   </p>
+
+                  {/* ปุ่มเข้าห้อง + ลิงก์โซเชียลด่วน */}
                   <div className="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mt-4">
                     <button
                       onClick={() => handleRoomChange("profile")}
-                      className="btn btn-terracotta"
+                      className="btn btn-rose-gradient"
                     >
                       เข้าห้องประวัติของฉัน
                     </button>
                     <button
                       onClick={() => handleRoomChange("works")}
-                      className="btn btn-latte"
+                      className="btn btn-soft-pink"
                     >
                       เข้าห้องเก็บผลงาน
                     </button>
+                  </div>
+
+                  {/* แถบ Social ด่วนหน้าห้องนั่งเล่น */}
+                  <div className="hero-socials d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mt-4 pt-2">
+                    <a
+                      href="https://www.instagram.com/luk__yaaa__/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mini-social-pill"
+                      title="Instagram"
+                    >
+                      <i className="fab fa-instagram"></i> luk__yaaa__
+                    </a>
+                    <a
+                      href="https://www.facebook.com/supached.chailoet.tatakung"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mini-social-pill"
+                      title="Facebook"
+                    >
+                      <i className="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@italers."
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mini-social-pill"
+                      title="TikTok"
+                    >
+                      <i className="fab fa-tiktok"></i> @italers.
+                    </a>
                   </div>
                 </div>
               </div>
@@ -487,7 +519,7 @@ function App() {
                               href={project.link}
                               target="_blank"
                               rel="noreferrer"
-                              className="btn btn-terracotta btn-sm w-100"
+                              className="btn btn-rose-gradient btn-sm w-100"
                             >
                               <i className="fas fa-external-link-alt me-2"></i>เปิดดูเว็บไซต์
                             </a>
@@ -512,9 +544,41 @@ function App() {
                 <span className="room-badge">ROOM 04 • FRONT PORCH</span>
                 <h2 className="room-title mt-2">หน้าบ้าน & ช่องทางติดต่อ</h2>
                 <p className="room-subtitle mx-auto mb-4" style={{ maxWidth: "560px" }}>
-                  แวะมาทักทาย พูดคุย แลกเปลี่ยนไอเดีย หรือติดต่อร่วมงานกันได้เสมอครับ ยินดีต้อนรับทุกโอกาสครับ
+                  แวะมาทักทาย ติดตามไลฟ์สไตล์ หรือติดต่อร่วมงานกันได้ทุกช่องทางด้านล่างเลยครับ ยินดีต้อนรับเสมอครับ
                 </p>
 
+                {/* โซเชียลมีเดีย */}
+                <div className="d-flex justify-content-center flex-wrap gap-3 mb-3">
+                  <a
+                    href="https://www.instagram.com/luk__yaaa__/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="porch-contact-btn social-ig"
+                  >
+                    <i className="fab fa-instagram"></i>
+                    <span>IG: luk__yaaa__</span>
+                  </a>
+                  <a
+                    href="https://www.facebook.com/supached.chailoet.tatakung"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="porch-contact-btn social-fb"
+                  >
+                    <i className="fab fa-facebook"></i>
+                    <span>Facebook: Supached Chailoet</span>
+                  </a>
+                  <a
+                    href="https://www.tiktok.com/@italers."
+                    target="_blank"
+                    rel="noreferrer"
+                    className="porch-contact-btn social-tt"
+                  >
+                    <i className="fab fa-tiktok"></i>
+                    <span>TikTok: @italers.</span>
+                  </a>
+                </div>
+
+                {/* ช่องทางติดต่องาน */}
                 <div className="d-flex justify-content-center flex-wrap gap-3">
                   <a href="mailto:supached.tata@gmail.com" className="porch-contact-btn">
                     <i className="fas fa-envelope"></i>

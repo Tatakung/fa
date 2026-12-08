@@ -1,16 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* ธีมสี Warm Terracotta & Latte (บ้านไม้โทนอุ่น สบายตา ไม่มีสีเขียว) */
-  --bg-canvas: #f7f3ee;        /* สีพื้นหลังครีมลาเต้อ่อนๆ */
-  --bg-room: #ffffff;          /* สีพื้นภายในแต่ละห้อง */
-  --bg-warm-tint: #f0e8df;     /* สีเบจอบอุ่นสำหรับไฮไลต์ */
-  --terracotta: #b85d43;       /* สีหลัก: น้ำตาลดินเผาอบอุ่น */
-  --terracotta-dark: #994932;
-  --latte-brown: #8c6d53;      /* สีรอง: น้ำตาลไม้ละมุน */
-  --text-main: #2d2622;        /* สีตัวอักษรน้ำตาลเข้ม นุ่มสายตา */
-  --text-soft: #6e6259;        /* สีตัวอักษรรอง */
-  --border-sand: #e6ddd3;      /* สีเส้นขอบทรายอ่อน */
+  /* ธีมสี Soft White & Blush Pink Linear Gradient */
+  --bg-canvas: linear-gradient(135deg, #fffdfd 0%, #fff4f7 50%, #fdf2f6 100%);
+  --bg-room: rgba(255, 255, 255, 0.92);
+  --bg-pink-soft: #fff0f4;
+  --pink-primary: #e06d8c;     /* ชมพูโรสละมุน สบายตา */
+  --pink-gradient: linear-gradient(135deg, #eb86a1 0%, #d95d7e 100%);
+  --pink-gradient-hover: linear-gradient(135deg, #e0728f 0%, #c74c6d 100%);
+  --pink-subtle-grad: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%);
+  --text-main: #3b2d32;        /* น้ำตาลอมม่วงเข้ม นุ่มกว่าสีดำสนิท */
+  --text-soft: #7d6870;        /* เทาอมชมพูหม่น */
+  --border-pink: #f4dce3;      /* เส้นขอบชมพูอ่อนละมุน */
 }
 
 html {
@@ -19,7 +20,8 @@ html {
 
 body {
   font-family: 'Prompt', sans-serif;
-  background-color: var(--bg-canvas);
+  background: var(--bg-canvas);
+  background-attachment: fixed;
   color: var(--text-main);
   line-height: 1.7;
   margin: 0;
@@ -30,9 +32,9 @@ body {
    Navbar (ทางเดินเชื่อมแต่ละห้อง)
    ========================================= */
 .house-nav {
-  background-color: rgba(247, 243, 238, 0.92);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-sand);
+  background: rgba(255, 252, 253, 0.85);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-pink);
   padding: 14px 0;
   transition: all 0.3s ease;
 }
@@ -40,7 +42,9 @@ body {
 .house-logo {
   font-weight: 700;
   font-size: 1.35rem;
-  color: var(--terracotta) !important;
+  background: var(--pink-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   letter-spacing: -0.3px;
   cursor: pointer;
 }
@@ -58,14 +62,14 @@ body {
 }
 
 .room-nav-btn:hover {
-  background-color: var(--bg-warm-tint);
-  color: var(--text-main);
+  background-color: var(--bg-pink-soft);
+  color: var(--pink-primary);
 }
 
 .room-nav-btn.active {
-  background-color: var(--terracotta);
+  background: var(--pink-gradient);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(184, 93, 67, 0.25);
+  box-shadow: 0 4px 14px rgba(224, 109, 140, 0.28);
 }
 
 /* =========================================
@@ -76,19 +80,20 @@ body {
 }
 
 .hero-card {
-  background-color: var(--bg-room);
-  border: 1px solid var(--border-sand);
+  background: var(--pink-subtle-grad);
+  border: 1px solid var(--border-pink);
   border-radius: 32px;
   padding: 48px 40px;
-  box-shadow: 0 12px 35px rgba(45, 38, 34, 0.04);
+  box-shadow: 0 14px 38px rgba(224, 109, 140, 0.08);
 }
 
 .portrait-wrapper {
   display: inline-block;
   padding: 10px;
-  background-color: var(--bg-warm-tint);
+  background: linear-gradient(135deg, #ffe4ec 0%, #fff7f9 100%);
   border-radius: 28px;
-  border: 1px solid var(--border-sand);
+  border: 1px solid var(--border-pink);
+  box-shadow: 0 8px 20px rgba(224, 109, 140, 0.12);
 }
 
 .portrait-img {
@@ -105,12 +110,13 @@ body {
 
 .room-label {
   display: inline-block;
-  background-color: var(--bg-warm-tint);
-  color: var(--terracotta);
+  background-color: var(--bg-pink-soft);
+  color: var(--pink-primary);
   font-size: 0.88rem;
   font-weight: 600;
   padding: 6px 16px;
   border-radius: 50px;
+  border: 1px solid var(--border-pink);
 }
 
 .hero-name {
@@ -126,8 +132,8 @@ body {
 }
 
 /* Buttons */
-.btn-terracotta {
-  background-color: var(--terracotta);
+.btn-rose-gradient {
+  background: var(--pink-gradient);
   color: #ffffff;
   border: none;
   padding: 11px 26px;
@@ -136,27 +142,59 @@ body {
   transition: all 0.25s ease;
 }
 
-.btn-terracotta:hover {
-  background-color: var(--terracotta-dark);
+.btn-rose-gradient:hover {
+  background: var(--pink-gradient-hover);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(184, 93, 67, 0.25);
+  box-shadow: 0 8px 20px rgba(224, 109, 140, 0.3);
 }
 
-.btn-latte {
-  background-color: var(--bg-warm-tint);
-  color: var(--text-main);
-  border: 1px solid var(--border-sand);
+.btn-soft-pink {
+  background-color: #ffffff;
+  color: var(--pink-primary);
+  border: 1.5px solid var(--border-pink);
   padding: 11px 26px;
   border-radius: 50px;
   font-weight: 500;
   transition: all 0.25s ease;
 }
 
-.btn-latte:hover {
-  background-color: var(--latte-brown);
-  color: #ffffff;
+.btn-soft-pink:hover {
+  background-color: var(--bg-pink-soft);
+  border-color: var(--pink-primary);
+  color: var(--pink-primary);
   transform: translateY(-2px);
+}
+
+/* Mini Social Pills in Hero */
+.mini-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-pink);
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 50px;
+  transition: all 0.25s ease;
+}
+
+.mini-social-pill i {
+  color: var(--pink-primary);
+}
+
+.mini-social-pill:hover {
+  background: var(--pink-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.mini-social-pill:hover i {
+  color: #ffffff;
 }
 
 /* =========================================
@@ -172,10 +210,10 @@ body {
 
 .room-container {
   background-color: var(--bg-room);
-  border: 1px solid var(--border-sand);
+  border: 1px solid var(--border-pink);
   border-radius: 32px;
   padding: 42px 36px;
-  box-shadow: 0 10px 30px rgba(45, 38, 34, 0.035);
+  box-shadow: 0 10px 30px rgba(224, 109, 140, 0.05);
 }
 
 .room-header {
@@ -184,14 +222,14 @@ body {
   align-items: flex-end;
   padding-bottom: 20px;
   margin-bottom: 24px;
-  border-bottom: 1.5px dashed var(--border-sand);
+  border-bottom: 1.5px dashed var(--border-pink);
 }
 
 .room-badge {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 1.4px;
-  color: var(--terracotta);
+  color: var(--pink-primary);
   text-transform: uppercase;
 }
 
@@ -211,34 +249,35 @@ body {
    ห้องที่ 1: มุมต่างๆ ในห้องประวัติ
    ========================================= */
 .corner-box {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-sand);
+  background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+  border: 1px solid var(--border-pink);
   border-radius: 24px;
   padding: 28px 24px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .corner-box:hover {
   transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(224, 109, 140, 0.08);
 }
 
 .highlight-corner {
-  background-color: #fbf7f2;
-  border-color: #decab8;
+  background: linear-gradient(135deg, #fff6f9 0%, #ffeef3 100%);
+  border-color: #f0cad5;
 }
 
 .corner-icon {
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background-color: var(--bg-room);
-  color: var(--terracotta);
+  background-color: #ffffff;
+  color: var(--pink-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
   margin-bottom: 18px;
-  box-shadow: 0 4px 10px rgba(45, 38, 34, 0.05);
+  box-shadow: 0 4px 12px rgba(224, 109, 140, 0.12);
 }
 
 .corner-title {
@@ -251,7 +290,7 @@ body {
 .info-item {
   padding-bottom: 10px;
   margin-bottom: 10px;
-  border-bottom: 1px solid var(--border-sand);
+  border-bottom: 1px solid var(--border-pink);
 }
 
 .info-label {
@@ -273,8 +312,8 @@ body {
 
 /* การศึกษา */
 .edu-highlight {
-  background-color: var(--bg-room);
-  border: 1px solid var(--border-sand);
+  background-color: #ffffff;
+  border: 1px solid var(--border-pink);
   border-radius: 18px;
   padding: 18px;
 }
@@ -282,8 +321,8 @@ body {
 .edu-tag {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--terracotta);
-  background-color: var(--bg-warm-tint);
+  color: var(--pink-primary);
+  background-color: var(--bg-pink-soft);
   padding: 3px 10px;
   border-radius: 50px;
 }
@@ -304,7 +343,7 @@ body {
 .edu-school {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--latte-brown);
+  color: var(--pink-primary);
 }
 
 /* Timeline เส้นทางสายงาน */
@@ -328,7 +367,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--terracotta);
+  background: var(--pink-gradient);
 }
 
 .timeline-simple li strong {
@@ -346,8 +385,8 @@ body {
    ห้องที่ 2: ชั้นวางทักษะ (Workshop)
    ========================================= */
 .shelf-card {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-sand);
+  background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+  border: 1px solid var(--border-pink);
   border-radius: 22px;
   padding: 24px;
   transition: transform 0.3s ease;
@@ -362,7 +401,7 @@ body {
   align-items: center;
   gap: 12px;
   margin-bottom: 16px;
-  color: var(--terracotta);
+  color: var(--pink-primary);
 }
 
 .shelf-top i {
@@ -382,8 +421,8 @@ body {
 }
 
 .shelf-items span {
-  background-color: var(--bg-room);
-  border: 1px solid var(--border-sand);
+  background-color: #ffffff;
+  border: 1px solid var(--border-pink);
   color: var(--text-main);
   font-size: 0.86rem;
   padding: 6px 14px;
@@ -394,9 +433,9 @@ body {
    ห้องที่ 3: ห้องแสดงผลงาน (Gallery)
    ========================================= */
 .filter-pill {
-  background-color: var(--bg-canvas);
+  background-color: #ffffff;
   color: var(--text-soft);
-  border: 1px solid var(--border-sand);
+  border: 1px solid var(--border-pink);
   padding: 7px 18px;
   border-radius: 50px;
   font-size: 0.9rem;
@@ -406,19 +445,20 @@ body {
 }
 
 .filter-pill:hover {
-  border-color: var(--terracotta);
-  color: var(--terracotta);
+  border-color: var(--pink-primary);
+  color: var(--pink-primary);
 }
 
 .filter-pill.active {
-  background-color: var(--terracotta);
+  background: var(--pink-gradient);
   color: #ffffff;
-  border-color: var(--terracotta);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(224, 109, 140, 0.25);
 }
 
 .gallery-item-card {
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-sand);
+  background-color: #ffffff;
+  border: 1px solid var(--border-pink);
   border-radius: 24px;
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -426,12 +466,12 @@ body {
 
 .gallery-item-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 14px 28px rgba(45, 38, 34, 0.08);
+  box-shadow: 0 14px 28px rgba(224, 109, 140, 0.12);
 }
 
 .gallery-carousel {
   position: relative;
-  background-color: var(--bg-warm-tint);
+  background-color: var(--bg-pink-soft);
 }
 
 .gallery-img {
@@ -445,12 +485,12 @@ body {
   right: 14px;
   z-index: 2;
   background-color: rgba(255, 255, 255, 0.95);
-  color: var(--terracotta);
+  color: var(--pink-primary);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 5px 14px;
   border-radius: 50px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 .gallery-body {
@@ -482,8 +522,8 @@ body {
 }
 
 .gallery-tech span {
-  background-color: var(--bg-warm-tint);
-  color: var(--latte-brown);
+  background-color: var(--bg-pink-soft);
+  color: var(--pink-primary);
   font-size: 0.8rem;
   font-weight: 500;
   padding: 4px 12px;
@@ -494,33 +534,35 @@ body {
    ห้องที่ 4: หน้าบ้าน (Front Porch / Contact)
    ========================================= */
 .porch-box {
-  background: linear-gradient(180deg, #ffffff 0%, #fbf7f2 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #fff4f7 100%);
 }
 
 .porch-contact-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-sand);
+  background-color: #ffffff;
+  border: 1px solid var(--border-pink);
   color: var(--text-main);
   text-decoration: none;
   padding: 12px 22px;
   border-radius: 50px;
   font-weight: 500;
   transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(224, 109, 140, 0.05);
 }
 
 .porch-contact-btn i {
-  color: var(--terracotta);
-  font-size: 1.1rem;
+  color: var(--pink-primary);
+  font-size: 1.15rem;
 }
 
 .porch-contact-btn:hover {
-  background-color: var(--terracotta);
+  background: var(--pink-gradient);
   color: #ffffff;
-  border-color: var(--terracotta);
+  border-color: transparent;
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(224, 109, 140, 0.25);
 }
 
 .porch-contact-btn:hover i {
@@ -529,8 +571,8 @@ body {
 
 /* Footer */
 .house-footer {
-  background-color: var(--bg-warm-tint);
-  border-top: 1px solid var(--border-sand);
+  background: linear-gradient(180deg, rgba(255, 244, 247, 0.4) 0%, #fcebf0 100%);
+  border-top: 1px solid var(--border-pink);
   padding: 28px 0;
   color: var(--text-soft);
 }

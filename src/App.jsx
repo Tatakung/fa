@@ -516,7 +516,7 @@ function App() {
                   </div>
                   <div class="card-body d-flex flex-column">
                     <h5 class="card-title">ระบบร้านค้าออนไลน์ (Ecommerce)</h5>
-                    <span class="text-danger">**โชว์เคส</span>
+                    
                     <p class="card-text">
                       <ul>
                         <li>
@@ -639,7 +639,7 @@ function App() {
                   </div>
                   <div class="card-body d-flex flex-column">
                     <h5 class="card-title">4. ระบบอ่านบล็อค/เขียนบล็อค</h5>
-                    <span class="text-danger">**โชว์เคส</span>
+                    
                     <p class="card-text">
                       <ul>
                         <li>แยกส่วนผู้อ่านกับผู้เขียน</li>

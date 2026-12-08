@@ -285,7 +285,7 @@ function App() {
                         class="btn btn-sm btn-dark"
                         target="_blank"
                       >
-                        <i class="fab fa-github"></i> ดูโค้ด
+                        
                       </a>
                     </div>
                   </div>
@@ -550,7 +550,7 @@ function App() {
                         class="btn btn-sm btn-dark"
                         target="_blank"
                       >
-                        <i class="fab fa-github"></i> ดูโค้ด
+                        
                       </a>
                     </div>
                   </div>
@@ -664,7 +664,7 @@ function App() {
                         class="btn btn-sm btn-dark"
                         target="_blank"
                       >
-                        <i class="fab fa-github"></i> ดูโค้ด
+                        
                       </a>
                     </div>
                   </div>

@@ -280,11 +280,7 @@ function App() {
                       >
                         <i class="fas fa-external-link-alt"></i> ดูเว็บไซต์
                       </a>
-                      <a
-                        href="https://github.com/Tatakung/project_rm/tree/main"
-                        class="btn btn-sm btn-dark"
-                        target="_blank"
-                      >
+                      
                         
                       </a>
                     </div>
@@ -545,11 +541,7 @@ function App() {
                       >
                         <i class="fas fa-external-link-alt"></i> ดูเว็บไซต์
                       </a>
-                      <a
-                        href="https://github.com/Tatakung/ecom-shop-api/tree/main"
-                        class="btn btn-sm btn-dark"
-                        target="_blank"
-                      >
+                      
                         
                       </a>
                     </div>
@@ -659,11 +651,7 @@ function App() {
                       >
                         <i class="fas fa-external-link-alt"></i> ดูเว็บไซต์
                       </a>
-                      <a
-                        href="https://github.com/Tatakung/blog-storly-log"
-                        class="btn btn-sm btn-dark"
-                        target="_blank"
-                      >
+                      
                         
                       </a>
                     </div>

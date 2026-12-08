@@ -216,7 +216,7 @@ function App() {
                       <i className="fab fa-facebook"></i> Facebook
                     </a>
                     <a
-                      href="https://www.tiktok.com/@italers."
+                      href="https://www.tiktok.com/@italers"
                       target="_blank"
                       rel="noreferrer"
                       className="mini-social-pill"

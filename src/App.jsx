@@ -3,7 +3,7 @@ import "./App.css";
 
 function App() {
   const [lang, setLang] = useState("th");
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeLock, setActiveLock] = useState("web"); // "web" | "digital"
 
   useEffect(() => {
     if (window.AOS) {
@@ -14,14 +14,14 @@ function App() {
         offset: 50,
       });
     }
-  }, [lang, activeTab]);
+  }, [lang, activeLock]);
 
   const content = {
     th: {
       brand: "ROSE SHOP",
       brandSub: "Digital Studio & Storefront",
       nav: {
-        store: "หน้าร้าน & ผลงาน",
+        store: "หน้าร้าน",
         founder: "เบื้องหลังผู้จัดทำ",
         contact: "ติดต่อร้านค้า",
       },
@@ -30,20 +30,24 @@ function App() {
         title: "ยกระดับธุรกิจและไอเดียของคุณ ด้วยงานออกแบบเว็บไซต์และดิจิทัลโปรดักส์",
         subtitle:
           "ยินดีต้อนรับสู่ Rose Shop พื้นที่รวบรวมผลงานการออกแบบและพัฒนาระบบเว็บไซต์ระดับมืออาชีพ พร้อมสินค้าดิจิทัลที่สร้างสรรค์ขึ้นเพื่อตอบโจทย์การทำงานยุคใหม่",
-        ctaPrimary: "สำรวจผลงานหน้าร้าน",
+        ctaPrimary: "เข้าชมหน้าร้าน",
         ctaSecondary: "รู้จักผู้จัดทำ",
         trust1: "ออกแบบทันสมัย ใช้งานได้จริง",
         trust2: "รองรับทุกขนาดหน้าจอ",
         trust3: "ดูแลและพัฒนาโดยผู้เชี่ยวชาญ",
       },
       showcase: {
-        badge: "STOREFRONT & CATALOG",
-        title: "หน้าร้านและผลงานของเรา",
-        subtitle: "เลือกชมบริการออกแบบเว็บไซต์และสินค้าดิจิทัลที่คัดสรรมาเพื่อคุณ",
-        cat1Title: "01. ออกแบบเว็บไซต์ (Web Design & Development)",
-        cat1Desc: "ผลงานการออกแบบและพัฒนาระบบเว็บไซต์ครบวงจร ทั้งระบบบริหารจัดการร้านค้า องค์กร และเว็บแอปพลิเคชัน",
-        cat2Title: "02. ดิจิทัลโปรดักส์ (Digital Products)",
-        cat2Desc: "เทมเพลต คู่มือ และเครื่องมือดิจิทัลพร้อมใช้งาน กำลังเตรียมเปิดวางจำหน่ายเร็วๆ นี้",
+        badge: "STOREFRONT LOCKS",
+        title: "หน้าร้าน Rose Shop",
+        subtitle: "เลือกเปิดดูทีละล็อกระหว่างผลงานออกแบบเว็บไซต์และดิจิทัลโปรดักส์",
+        lock1Tab: "ล็อก 01 • ออกแบบเว็บไซต์",
+        lock2Tab: "ล็อก 02 • ดิจิทัลโปรดักส์",
+        lock1Title: "01. ออกแบบเว็บไซต์ (Web Design & Development)",
+        lock1Desc:
+          "ล็อกสำหรับแสดงผลงานการออกแบบและพัฒนาระบบเว็บไซต์ครบวงจร ทั้งระบบบริหารจัดการร้านค้า องค์กร และเว็บแอปพลิเคชัน",
+        lock2Title: "02. ดิจิทัลโปรดักส์ (Digital Products)",
+        lock2Desc:
+          "ล็อกสำหรับสินค้าดิจิทัล เทมเพลต และเครื่องมือพร้อมใช้งาน กำลังเตรียมเปิดวางจำหน่ายเร็วๆ นี้",
         viewLive: "เข้าชมเว็บไซต์จริง",
         comingSoonBadge: "เร็วๆ นี้ • COMING SOON",
         comingSoonTitle: "คอลเลกชันสินค้าดิจิทัลชุดแรกของ Rose Shop",
@@ -85,7 +89,7 @@ function App() {
       brand: "ROSE SHOP",
       brandSub: "Digital Studio & Storefront",
       nav: {
-        store: "Storefront & Works",
+        store: "Storefront",
         founder: "Behind the Brand",
         contact: "Contact",
       },
@@ -94,20 +98,24 @@ function App() {
         title: "Crafting Modern Websites & Thoughtful Digital Products",
         subtitle:
           "Welcome to Rose Shop — a curated digital storefront showcasing bespoke web design, full-stack web solutions, and upcoming digital products built with precision and aesthetics.",
-        ctaPrimary: "Explore Storefront",
+        ctaPrimary: "Open Storefront",
         ctaSecondary: "Meet the Founder",
         trust1: "Clean & Modern Aesthetics",
         trust2: "Responsive Architecture",
         trust3: "End-to-End Development",
       },
       showcase: {
-        badge: "STOREFRONT & CATALOG",
-        title: "Storefront & Selected Works",
-        subtitle: "Explore our web design portfolio and upcoming digital products",
-        cat1Title: "01. Web Design & Development",
-        cat1Desc: "Custom-designed websites, business management systems, and scalable web applications.",
-        cat2Title: "02. Digital Products",
-        cat2Desc: "Curated digital assets, templates, and resources currently in production.",
+        badge: "STOREFRONT LOCKS",
+        title: "Rose Shop Storefront",
+        subtitle: "Switch between dedicated sections for Web Design and Digital Products",
+        lock1Tab: "Lock 01 • Web Design",
+        lock2Tab: "Lock 02 • Digital Products",
+        lock1Title: "01. Web Design & Development",
+        lock1Desc:
+          "Dedicated section for custom-designed websites, business management systems, and web applications.",
+        lock2Title: "02. Digital Products",
+        lock2Desc:
+          "Dedicated section for digital assets, templates, and resources currently in production.",
         viewLive: "Visit Live Website",
         comingSoonBadge: "COMING SOON",
         comingSoonTitle: "Rose Shop Inaugural Digital Collection",
@@ -239,7 +247,6 @@ function App() {
   ];
 
   const scrollToSection = (id) => {
-    setActiveTab(id);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -249,7 +256,7 @@ function App() {
   return (
     <div className="rose-shop-app">
       {/* =========================================================
-          Navigation Bar (International Studio Header)
+          Navigation Bar
          ========================================================= */}
       <nav className="navbar navbar-expand-lg sticky-top studio-nav">
         <div className="container">
@@ -266,7 +273,6 @@ function App() {
           </a>
 
           <div className="d-flex align-items-center gap-2 order-lg-3">
-            {/* Language Switcher */}
             <div className="lang-switcher" role="group" aria-label="Language Switcher">
               <button
                 type="button"
@@ -299,7 +305,7 @@ function App() {
             <ul className="navbar-nav gap-1 gap-lg-3 my-2 my-lg-0">
               <li className="nav-item">
                 <button
-                  className={`studio-nav-link ${activeTab === "storefront" ? "active" : ""}`}
+                  className="studio-nav-link"
                   onClick={() => scrollToSection("storefront")}
                 >
                   {t.nav.store}
@@ -307,7 +313,7 @@ function App() {
               </li>
               <li className="nav-item">
                 <button
-                  className={`studio-nav-link ${activeTab === "founder" ? "active" : ""}`}
+                  className="studio-nav-link"
                   onClick={() => scrollToSection("founder")}
                 >
                   {t.nav.founder}
@@ -315,7 +321,7 @@ function App() {
               </li>
               <li className="nav-item">
                 <button
-                  className={`studio-nav-link ${activeTab === "contact" ? "active" : ""}`}
+                  className="studio-nav-link"
                   onClick={() => scrollToSection("contact")}
                 >
                   {t.nav.contact}
@@ -327,7 +333,7 @@ function App() {
       </nav>
 
       {/* =========================================================
-          Hero Section (Storefront Entrance)
+          Hero Section
          ========================================================= */}
       <header id="top" className="studio-hero">
         <div className="container">
@@ -354,7 +360,6 @@ function App() {
                   </button>
                 </div>
 
-                {/* Trust Highlights */}
                 <div className="hero-trust-bar d-flex flex-wrap justify-content-center gap-4 mt-5 pt-4">
                   <div className="trust-item">
                     <i className="fas fa-check-circle"></i>
@@ -377,139 +382,167 @@ function App() {
 
       <main>
         {/* =========================================================
-            Section 1: Storefront & Catalog (หน้าร้าน & ผลงาน)
+            Section 1: Storefront Separated into 2 Locks
            ========================================================= */}
         <section id="storefront" className="studio-section">
           <div className="container">
-            <div className="section-heading text-center mb-5" data-aos="fade-up">
+            <div className="section-heading text-center mb-4" data-aos="fade-up">
               <span className="eyebrow-text">{t.showcase.badge}</span>
               <h2 className="section-title mt-1">{t.showcase.title}</h2>
               <p className="section-subtitle mx-auto">{t.showcase.subtitle}</p>
             </div>
 
-            {/* Category 1: Web Design & Development */}
-            <div className="category-block mb-5" data-aos="fade-up">
-              <div className="category-header mb-4">
-                <h3 className="category-title">{t.showcase.cat1Title}</h3>
-                <p className="category-desc mb-0">{t.showcase.cat1Desc}</p>
-              </div>
-
-              <div className="row g-4">
-                {webProjects.map((project) => (
-                  <div className="col-md-6" key={project.id}>
-                    <article className="product-card h-100 d-flex flex-column">
-                      {/* Image Carousel */}
-                      <div
-                        id={`carouselProject${project.id}`}
-                        className="carousel slide product-media"
-                        data-bs-ride="carousel"
-                      >
-                        <div className="carousel-inner">
-                          {project.images.map((img, i) => (
-                            <div
-                              className={`carousel-item ${i === 0 ? "active" : ""}`}
-                              key={i}
-                            >
-                              <img
-                                src={img}
-                                className="d-block w-100 product-img"
-                                alt={project.title[lang]}
-                              />
-                            </div>
-                          ))}
-                        </div>
-                        {project.images.length > 1 && (
-                          <>
-                            <button
-                              className="carousel-control-prev"
-                              type="button"
-                              data-bs-target={`#carouselProject${project.id}`}
-                              data-bs-slide="prev"
-                            >
-                              <span className="carousel-control-prev-icon"></span>
-                            </button>
-                            <button
-                              className="carousel-control-next"
-                              type="button"
-                              data-bs-target={`#carouselProject${project.id}`}
-                              data-bs-slide="next"
-                            >
-                              <span className="carousel-control-next-icon"></span>
-                            </button>
-                          </>
-                        )}
-                      </div>
-
-                      {/* Card Content */}
-                      <div className="product-body d-flex flex-column flex-grow-1">
-                        <h4 className="product-title">{project.title[lang]}</h4>
-                        <ul className="product-features">
-                          {project.description[lang].map((line, idx) => (
-                            <li key={idx}>{line}</li>
-                          ))}
-                        </ul>
-
-                        <div className="product-tags mt-auto pt-3">
-                          {project.tech.map((techItem, idx) => (
-                            <span key={idx}>{techItem}</span>
-                          ))}
-                        </div>
-
-                        <div className="mt-4 pt-2 border-top border-light-pink">
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="product-link-btn"
-                          >
-                            <span>{t.showcase.viewLive}</span>
-                            <i className="fas fa-arrow-up-right-from-square"></i>
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                ))}
+            {/* 2-Lock Switcher */}
+            <div className="lock-switcher-wrap d-flex justify-content-center mb-5" data-aos="fade-up">
+              <div className="lock-switcher" role="tablist">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLock === "web"}
+                  className={`lock-tab-btn ${activeLock === "web" ? "active" : ""}`}
+                  onClick={() => setActiveLock("web")}
+                >
+                  <i className="fas fa-laptop-code me-2"></i>
+                  {t.showcase.lock1Tab}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeLock === "digital"}
+                  className={`lock-tab-btn ${activeLock === "digital" ? "active" : ""}`}
+                  onClick={() => setActiveLock("digital")}
+                >
+                  <i className="fas fa-box-open me-2"></i>
+                  {t.showcase.lock2Tab}
+                </button>
               </div>
             </div>
 
-            {/* Category 2: Digital Products (Placeholder / Coming Soon) */}
-            <div className="category-block pt-4" data-aos="fade-up">
-              <div className="category-header mb-4">
-                <h3 className="category-title">{t.showcase.cat2Title}</h3>
-                <p className="category-desc mb-0">{t.showcase.cat2Desc}</p>
-              </div>
+            {/* LOCK 01: Web Design & Development */}
+            {activeLock === "web" && (
+              <div className="lock-panel" data-aos="fade-up">
+                <div className="category-header mb-4">
+                  <h3 className="category-title">{t.showcase.lock1Title}</h3>
+                  <p className="category-desc mb-0">{t.showcase.lock1Desc}</p>
+                </div>
 
-              <div className="digital-product-placeholder">
-                <div className="row align-items-center g-4">
-                  <div className="col-lg-8">
-                    <span className="coming-soon-pill">
-                      <i className="fas fa-sparkles me-2"></i>
-                      {t.showcase.comingSoonBadge}
-                    </span>
-                    <h4 className="placeholder-title mt-3">
-                      {t.showcase.comingSoonTitle}
-                    </h4>
-                    <p className="placeholder-text mb-0">
-                      {t.showcase.comingSoonText}
-                    </p>
-                  </div>
-                  <div className="col-lg-4 text-lg-end">
-                    <button
-                      onClick={() => scrollToSection("contact")}
-                      className="btn btn-rose-outline"
-                    >
-                      {t.showcase.notifyBtn}
-                    </button>
+                <div className="row g-4">
+                  {webProjects.map((project) => (
+                    <div className="col-md-6" key={project.id}>
+                      <article className="product-card h-100 d-flex flex-column">
+                        <div
+                          id={`carouselProject${project.id}`}
+                          className="carousel slide product-media"
+                          data-bs-ride="carousel"
+                        >
+                          <div className="carousel-inner">
+                            {project.images.map((img, i) => (
+                              <div
+                                className={`carousel-item ${i === 0 ? "active" : ""}`}
+                                key={i}
+                              >
+                                <img
+                                  src={img}
+                                  className="d-block w-100 product-img"
+                                  alt={project.title[lang]}
+                                />
+                              </div>
+                            ))}
+                          </div>
+                          {project.images.length > 1 && (
+                            <>
+                              <button
+                                className="carousel-control-prev"
+                                type="button"
+                                data-bs-target={`#carouselProject${project.id}`}
+                                data-bs-slide="prev"
+                              >
+                                <span className="carousel-control-prev-icon"></span>
+                              </button>
+                              <button
+                                className="carousel-control-next"
+                                type="button"
+                                data-bs-target={`#carouselProject${project.id}`}
+                                data-bs-slide="next"
+                              >
+                                <span className="carousel-control-next-icon"></span>
+                              </button>
+                            </>
+                          )}
+                        </div>
+
+                        <div className="product-body d-flex flex-column flex-grow-1">
+                          <h4 className="product-title">{project.title[lang]}</h4>
+                          <ul className="product-features">
+                            {project.description[lang].map((line, idx) => (
+                              <li key={idx}>{line}</li>
+                            ))}
+                          </ul>
+
+                          <div className="product-tags mt-auto pt-3">
+                            {project.tech.map((techItem, idx) => (
+                              <span key={idx}>{techItem}</span>
+                            ))}
+                          </div>
+
+                          <div className="mt-4 pt-2 border-top border-light-pink">
+                            <a
+                              href={project.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="product-link-btn"
+                            >
+                              <span>{t.showcase.viewLive}</span>
+                              <i className="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* LOCK 02: Digital Products */}
+            {activeLock === "digital" && (
+              <div className="lock-panel" data-aos="fade-up">
+                <div className="category-header mb-4">
+                  <h3 className="category-title">{t.showcase.lock2Title}</h3>
+                  <p className="category-desc mb-0">{t.showcase.lock2Desc}</p>
+                </div>
+
+                <div className="digital-product-placeholder">
+                  <div className="row align-items-center g-4">
+                    <div className="col-lg-8">
+                      <span className="coming-soon-pill">
+                        <i className="fas fa-sparkles me-2"></i>
+                        {t.showcase.comingSoonBadge}
+                      </span>
+                      <h4 className="placeholder-title mt-3">
+                        {t.showcase.comingSoonTitle}
+                      </h4>
+                      <p className="placeholder-text mb-0">
+                        {t.showcase.comingSoonText}
+                      </p>
+                    </div>
+                    <div className="col-lg-4 text-lg-end">
+                      <button
+                        onClick={() => scrollToSection("contact")}
+                        className="btn btn-rose-outline"
+                      >
+                        {t.showcase.notifyBtn}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
         {/* =========================================================
-            Section 2: Behind the Brand / Founder (เบื้องหลังผู้จัดทำ)
+            Section 2: Behind the Brand / Founder
            ========================================================= */}
         <section id="founder" className="studio-section founder-section">
           <div className="container">
@@ -521,7 +554,6 @@ function App() {
 
             <div className="founder-card" data-aos="fade-up">
               <div className="row g-4 align-items-center">
-                {/* Portrait */}
                 <div className="col-lg-4 text-center">
                   <div className="founder-portrait-frame">
                     <img
@@ -570,7 +602,6 @@ function App() {
                   </div>
                 </div>
 
-                {/* Founder Details */}
                 <div className="col-lg-8">
                   <span className="founder-role-badge">{t.founder.role}</span>
                   <div className="d-flex flex-wrap align-items-baseline gap-2 mt-2">
@@ -580,7 +611,6 @@ function App() {
                   <p className="founder-bio mt-3">{t.founder.bio}</p>
 
                   <div className="row g-3 mt-2">
-                    {/* Education Box */}
                     <div className="col-md-6">
                       <div className="credential-box h-100">
                         <div className="credential-icon">
@@ -596,7 +626,6 @@ function App() {
                       </div>
                     </div>
 
-                    {/* Experience Box */}
                     <div className="col-md-6">
                       <div className="credential-box h-100">
                         <div className="credential-icon">
@@ -615,7 +644,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Tech Stack Strip */}
               <div className="tech-strip mt-4 pt-4">
                 <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
                   <span className="tech-strip-label">{t.founder.skillsTitle}:</span>
@@ -644,7 +672,7 @@ function App() {
         </section>
 
         {/* =========================================================
-            Section 3: Contact (ติดต่อร้านค้า)
+            Section 3: Contact
            ========================================================= */}
         <section id="contact" className="studio-section">
           <div className="container">

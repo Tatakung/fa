@@ -5,16 +5,8 @@ import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 
 function App() {
-  const [lang, setLang] = useState("en"); // เริ่มต้นเป็นภาษาอังกฤษสำหรับลูกค้าต่างชาติ
+  const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
-
-  // State สำหรับ Quick Inquiry Form
-  const [inquiry, setInquiry] = useState({
-    name: "",
-    email: "",
-    topic: "Herzes Web — Website Project",
-    message: "",
-  });
 
   useEffect(() => {
     document.title = "HERZES";
@@ -49,15 +41,6 @@ function App() {
     }
   };
 
-  const handleInquirySubmit = (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`[HERZES Inquiry] ${inquiry.topic} — from ${inquiry.name}`);
-    const body = encodeURIComponent(
-      `Name: ${inquiry.name}\nEmail: ${inquiry.email}\nTopic: ${inquiry.topic}\n\nMessage:\n${inquiry.message}`
-    );
-    window.location.href = `mailto:shopherzes@gmail.com?subject=${subject}&body=${body}`;
-  };
-
   const content = {
     th: {
       brand: "HERZES",
@@ -65,7 +48,7 @@ function App() {
       nav: {
         home: "หน้าหลัก",
         webRoom: "Herzes Web",
-        tshirtRoom: "Herzes Shop",
+        tshirtRoom: "Herzes Shop (T-Shirt)",
         digitalRoom: "Herzes Digital Product",
         founder: "ผู้จัดทำ",
         contact: "ติดต่อ",
@@ -74,9 +57,9 @@ function App() {
         badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
         title: "พื้นที่รวบรวมผลงานเว็บไซต์ งานเสื้อ POD และสินค้าดิจิทัล",
         subtitle:
-          "HERZES แบ่งพื้นที่ออกเป็น 3 ส่วนชัดเจน เพื่อให้แยกงานแต่ละประเภทออกจากกันได้ง่าย ได้แก่ Herzes Web, Herzes Shop (เสื้อยืด) และ Herzes Digital Product",
+          "HERZES แบ่งพื้นที่ออกเป็น 3 ส่วนชัดเจน เพื่อให้แยกงานแต่ละประเภทออกจากกันได้ง่าย ได้แก่ Herzes Web, Herzes Shop (T-Shirt) และ Herzes Digital Product",
         btnWeb: "1. Herzes Web",
-        btnTshirt: "2. Herzes Shop",
+        btnTshirt: "2. Herzes Shop (T-Shirt)",
         btnDigital: "3. Herzes Digital Product",
       },
       rooms: {
@@ -94,8 +77,8 @@ function App() {
           "มีลิงก์เข้าชมเว็บไซต์จริงในโปรเจกต์ที่เปิดใช้งาน",
         ],
         room1Cta: "เข้าหน้า Herzes Web",
-        room2Tag: "02 • HERZES SHOP",
-        room2Title: "Herzes Shop",
+        room2Tag: "02 • HERZES SHOP (T-SHIRT)",
+        room2Title: "Herzes Shop (T-Shirt)",
         room2Desc:
           "พื้นที่สำหรับงานออกแบบลายเสื้อยืด Print-on-Demand บน Etsy ผ่านระบบ Printify พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
         room2Points: [
@@ -103,7 +86,7 @@ function App() {
           "ไฟล์กราฟิกความละเอียดสูง 300 DPI สำหรับงาน POD",
           "เตรียมช่องลิงก์สินค้า Etsy พร้อมใช้งาน",
         ],
-        room2Cta: "เข้าหน้า Herzes Shop",
+        room2Cta: "เข้าห้อง Herzes Shop (T-Shirt)",
         room3Tag: "03 • HERZES DIGITAL PRODUCT (MOCKUP)",
         room3Title: "Herzes Digital Product",
         room3Desc:
@@ -139,15 +122,9 @@ function App() {
         badge: "INTERNATIONAL INQUIRIES",
         title: "ติดต่อพูดคุยและสอบถามงาน",
         subtitle:
-          "รองรับลูกค้าต่างประเทศทั่วโลก สามารถส่งอีเมล ทัก WhatsApp หรือกรอกแบบฟอร์มด้านล่างได้โดยตรง",
+          "รองรับลูกค้าต่างประเทศ สามารถส่งอีเมลหรือทัก WhatsApp ได้โดยตรง",
         timezone: "Bangkok, Thailand (GMT+7)",
         responseTime: "ตอบกลับภายใน 24 ชั่วโมง",
-        payments: "Etsy Checkout • PayPal • Wise",
-        formName: "ชื่อของคุณ (Your Name)",
-        formEmail: "อีเมลติดต่อกลับ (Your Email)",
-        formTopic: "หัวข้อที่สนใจ (Topic)",
-        formMessage: "รายละเอียดงานหรือข้อความ (Message)",
-        formBtn: "ส่งข้อความทางอีเมล",
       },
       footer: {
         rights: "สงวนลิขสิทธิ์",
@@ -160,7 +137,7 @@ function App() {
       nav: {
         home: "Home",
         webRoom: "Herzes Web",
-        tshirtRoom: "Herzes Shop",
+        tshirtRoom: "Herzes Shop (T-Shirt)",
         digitalRoom: "Herzes Digital Product",
         founder: "Creator",
         contact: "Contact",
@@ -169,9 +146,9 @@ function App() {
         badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
         title: "Web Projects, POD T-Shirts & Digital Products Mockup",
         subtitle:
-          "HERZES is structured into three separate rooms—Herzes Web, Herzes Shop (t-shirt POD), and Herzes Digital Product (a mockup layout ready for future links).",
+          "HERZES is structured into three separate rooms—Herzes Web, Herzes Shop (T-Shirt), and Herzes Digital Product (a mockup layout ready for future links).",
         btnWeb: "1. Herzes Web",
-        btnTshirt: "2. Herzes Shop",
+        btnTshirt: "2. Herzes Shop (T-Shirt)",
         btnDigital: "3. Herzes Digital Product",
       },
       rooms: {
@@ -189,8 +166,8 @@ function App() {
           "Live links included where available",
         ],
         room1Cta: "Open Herzes Web",
-        room2Tag: "02 • HERZES SHOP",
-        room2Title: "Herzes Shop",
+        room2Tag: "02 • HERZES SHOP (T-SHIRT)",
+        room2Title: "Herzes Shop (T-Shirt)",
         room2Desc:
           "Print-on-Demand t-shirt designs for Etsy via Printify with interactive white and black garment mockups.",
         room2Points: [
@@ -198,7 +175,7 @@ function App() {
           "300 DPI print-ready graphics for POD",
           "Ready for Etsy listing links",
         ],
-        room2Cta: "Open Herzes Shop",
+        room2Cta: "Enter Herzes Shop (T-Shirt)",
         room3Tag: "03 • HERZES DIGITAL PRODUCT (MOCKUP)",
         room3Title: "Herzes Digital Product",
         room3Desc:
@@ -234,15 +211,9 @@ function App() {
         badge: "INTERNATIONAL INQUIRIES",
         title: "Get in Touch",
         subtitle:
-          "Working with international clients worldwide. Reach out via email, WhatsApp, or send a quick project inquiry below.",
+          "Working with international clients. Reach out via email or WhatsApp anytime.",
         timezone: "Bangkok, Thailand (GMT+7)",
         responseTime: "Usually responds within 24 hrs",
-        payments: "Etsy Checkout • PayPal • Wise",
-        formName: "Your Name",
-        formEmail: "Your Email Address",
-        formTopic: "Inquiry Topic",
-        formMessage: "Project Details or Message",
-        formBtn: "Send Inquiry via Email",
       },
       footer: {
         rights: "All rights reserved.",
@@ -255,9 +226,7 @@ function App() {
 
   return (
     <div className="herzes-app">
-      {/* =========================================================
-          Navigation Bar
-         ========================================================= */}
+      {/* Navigation Bar */}
       <nav className="navbar navbar-expand-lg sticky-top herzes-nav">
         <div className="container">
           <a
@@ -366,9 +335,7 @@ function App() {
         </div>
       </nav>
 
-      {/* =========================================================
-          Page Router: Separate Rooms vs Home
-         ========================================================= */}
+      {/* Page Router */}
       {activePage === "web" && (
         <main>
           <HerzesWebPage lang={lang} onNavigate={navigateToPage} />
@@ -484,10 +451,10 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Room 02: Herzes Shop */}
+                  {/* Room 02: Herzes Shop (T-Shirt) */}
                   <div className="col-lg-4" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
-                      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                      <div className="mb-3">
                         <span className="room-number-pill room-pill-tshirt">
                           <i className="fas fa-shirt"></i>
                           {t.rooms.room2Tag}
@@ -517,7 +484,7 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Room 03: Herzes Digital Product (Mockup) */}
+                  {/* Room 03: Herzes Digital Product */}
                   <div className="col-lg-4" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
                       <div className="mb-3">
@@ -728,169 +695,64 @@ function App() {
               </div>
             </section>
 
-            {/* Contact Section (International Clients Ready) */}
+            {/* Contact Section */}
             <section id="contact" className="studio-section">
               <div className="container">
-                <div className="contact-banner" data-aos="fade-up">
-                  <div className="text-center">
-                    <span className="eyebrow-badge">{t.contact.badge}</span>
-                    <h2 className="section-title mt-2">{t.contact.title}</h2>
-                    <p className="mx-auto mb-3" style={{ maxWidth: "600px" }}>
-                      {t.contact.subtitle}
-                    </p>
+                <div className="contact-banner text-center" data-aos="fade-up">
+                  <span className="eyebrow-badge">{t.contact.badge}</span>
+                  <h2 className="section-title mt-2">{t.contact.title}</h2>
+                  <p className="mx-auto mb-3" style={{ maxWidth: "580px" }}>
+                    {t.contact.subtitle}
+                  </p>
 
-                    {/* International Metadata Strip: Timezone, Response SLA & Global Payments */}
-                    <div className="d-flex justify-content-center flex-wrap gap-3 small fw-semibold mb-4">
-                      <span
-                        className="px-3 py-1 rounded-pill"
-                        style={{
-                          backgroundColor: "var(--bg-surface)",
-                          border: "1px solid var(--border-vintage)",
-                          color: "var(--forest)",
-                        }}
-                      >
-                        <i className="fas fa-globe me-1"></i>
-                        {t.contact.timezone}
-                      </span>
-                      <span
-                        className="px-3 py-1 rounded-pill"
-                        style={{
-                          backgroundColor: "var(--bg-surface)",
-                          border: "1px solid var(--border-vintage)",
-                          color: "var(--terracotta)",
-                        }}
-                      >
-                        <i className="fas fa-clock me-1"></i>
-                        {t.contact.responseTime}
-                      </span>
-                      <span
-                        className="px-3 py-1 rounded-pill"
-                        style={{
-                          backgroundColor: "var(--bg-surface)",
-                          border: "1px solid var(--border-vintage)",
-                          color: "var(--espresso)",
-                        }}
-                      >
-                        <i className="fas fa-credit-card me-1"></i>
-                        {t.contact.payments}
-                      </span>
-                    </div>
-
-                    {/* Direct International Contact Buttons (No LINE) */}
-                    <div className="d-flex justify-content-center flex-wrap gap-3 mb-5">
-                      <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
-                        <i className="fas fa-envelope"></i>
-                        <span>shopherzes@gmail.com</span>
-                      </a>
-                      <a
-                        href="https://wa.me/66993984272"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="contact-pill-btn"
-                      >
-                        <i className="fab fa-whatsapp"></i>
-                        <span>WhatsApp: +66 99-398-4272</span>
-                      </a>
-                      <a
-                        href="https://www.instagram.com/luk__yaaa__/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="contact-pill-btn"
-                      >
-                        <i className="fab fa-instagram"></i>
-                        <span>@luk__yaaa__</span>
-                      </a>
-                    </div>
+                  <div className="d-flex justify-content-center flex-wrap gap-3 small fw-semibold mb-4">
+                    <span
+                      className="px-3 py-1 rounded-pill"
+                      style={{
+                        backgroundColor: "var(--bg-surface)",
+                        border: "1px solid var(--border-vintage)",
+                        color: "var(--forest)",
+                      }}
+                    >
+                      <i className="fas fa-globe me-1"></i>
+                      {t.contact.timezone}
+                    </span>
+                    <span
+                      className="px-3 py-1 rounded-pill"
+                      style={{
+                        backgroundColor: "var(--bg-surface)",
+                        border: "1px solid var(--border-vintage)",
+                        color: "var(--terracotta)",
+                      }}
+                    >
+                      <i className="fas fa-clock me-1"></i>
+                      {t.contact.responseTime}
+                    </span>
                   </div>
 
-                  {/* Quick Email Inquiry Form */}
-                  <div className="row justify-content-center">
-                    <div className="col-lg-8">
-                      <form
-                        onSubmit={handleInquirySubmit}
-                        className="p-4 rounded-4 text-start"
-                        style={{
-                          backgroundColor: "var(--bg-surface)",
-                          border: "1px solid var(--border-vintage)",
-                        }}
-                      >
-                        <div className="row g-3">
-                          <div className="col-md-6">
-                            <label className="form-label small fw-bold">
-                              {t.contact.formName}
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              className="form-control"
-                              placeholder="Alex Morgan"
-                              value={inquiry.name}
-                              onChange={(e) =>
-                                setInquiry({ ...inquiry, name: e.target.value })
-                              }
-                            />
-                          </div>
-                          <div className="col-md-6">
-                            <label className="form-label small fw-bold">
-                              {t.contact.formEmail}
-                            </label>
-                            <input
-                              type="email"
-                              required
-                              className="form-control"
-                              placeholder="alex@example.com"
-                              value={inquiry.email}
-                              onChange={(e) =>
-                                setInquiry({ ...inquiry, email: e.target.value })
-                              }
-                            />
-                          </div>
-                          <div className="col-12">
-                            <label className="form-label small fw-bold">
-                              {t.contact.formTopic}
-                            </label>
-                            <select
-                              className="form-select"
-                              value={inquiry.topic}
-                              onChange={(e) =>
-                                setInquiry({ ...inquiry, topic: e.target.value })
-                              }
-                            >
-                              <option value="Herzes Web — Website Project">
-                                Herzes Web — Custom Website / Web App
-                              </option>
-                              <option value="Herzes Shop — T-Shirt / Etsy Order">
-                                Herzes Shop — T-Shirt / POD Inquiry
-                              </option>
-                              <option value="Herzes Digital Product">
-                                Herzes Digital Product
-                              </option>
-                            </select>
-                          </div>
-                          <div className="col-12">
-                            <label className="form-label small fw-bold">
-                              {t.contact.formMessage}
-                            </label>
-                            <textarea
-                              rows="3"
-                              required
-                              className="form-control"
-                              placeholder="Tell me about your project or inquiry..."
-                              value={inquiry.message}
-                              onChange={(e) =>
-                                setInquiry({ ...inquiry, message: e.target.value })
-                              }
-                            ></textarea>
-                          </div>
-                          <div className="col-12 text-end">
-                            <button type="submit" className="btn btn-terracotta">
-                              <i className="fas fa-paper-plane me-2"></i>
-                              {t.contact.formBtn}
-                            </button>
-                          </div>
-                        </div>
-                      </form>
-                    </div>
+                  <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
+                    <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
+                      <i className="fas fa-envelope"></i>
+                      <span>shopherzes@gmail.com</span>
+                    </a>
+                    <a
+                      href="https://wa.me/66993984272"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="contact-pill-btn"
+                    >
+                      <i className="fab fa-whatsapp"></i>
+                      <span>WhatsApp: +66 99-398-4272</span>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/luk__yaaa__/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="contact-pill-btn"
+                    >
+                      <i className="fab fa-instagram"></i>
+                      <span>@luk__yaaa__</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -899,9 +761,7 @@ function App() {
         </>
       )}
 
-      {/* =========================================================
-          Footer
-         ========================================================= */}
+      {/* Footer */}
       <footer className="herzes-footer">
         <div className="container">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
@@ -925,7 +785,5 @@ function App() {
     </div>
   );
 }
-
-
 
 export default App;

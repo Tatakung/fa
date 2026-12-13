@@ -13,7 +13,7 @@ function KineticLabel({ text }) {
           key={index}
           className="kinetic-char"
           style={{
-            transitionDelay: `${Math.min(index * 22, 220)}ms`,
+            transitionDelay: `${Math.min(index * 18, 180)}ms`,
             width: char === " " ? "0.28em" : undefined,
           }}
         >

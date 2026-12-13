@@ -653,3 +653,63 @@ body {
     padding: 36px 20px;
   }
 }
+/* Kinetic Menu Typography */
+.kinetic-nav-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: var(--text-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease;
+  overflow: hidden;
+}
+
+.kinetic-nav-btn:hover,
+.kinetic-nav-btn.active {
+  color: var(--terracotta);
+  background-color: var(--terracotta-soft);
+}
+
+.kinetic-nav-btn::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 1.5px;
+  background-color: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kinetic-nav-btn:hover::after,
+.kinetic-nav-btn.active::after {
+  transform: scaleX(1);
+}
+
+.kinetic-letters {
+  display: inline-flex;
+  align-items: center;
+}
+
+.kinetic-char {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+  will-change: transform;
+}
+
+.kinetic-nav-btn:hover .kinetic-char {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.kinetic-nav-btn:hover .kinetic-char:nth-child(even) {
+  transform: translateY(2px) rotate(2deg);
+}

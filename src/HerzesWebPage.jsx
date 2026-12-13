@@ -92,21 +92,21 @@ const webProjects = [
 function HerzesWebPage({ lang, onNavigate }) {
   const copy = {
     th: {
-      backHome: "กลับหน้าหลัก Herzes Shop",
-      switchTshirt: "ไปห้อง Herzes T-Shirt",
+      backHome: "กลับหน้าหลัก",
+      switchTshirt: "ไปห้อง Herzes Shop (T-Shirt)",
       badge: "ROOM 01 • HERZES WEB",
       title: "Herzes Web — ผลงานออกแบบและพัฒนาระบบเว็บไซต์",
       subtitle:
-        "รวมผลงานเว็บไซต์ ระบบบริหารจัดการองค์กร (ERP) ระบบยื่นคำร้องออนไลน์ และร้านค้าอีคอมเมิร์ซที่พัฒนาขึ้นจริง",
+        "รวมผลงานเว็บไซต์ ระบบบริหารจัดการร้านค้า ระบบยื่นคำร้องออนไลน์ และร้านค้าอีคอมเมิร์ซที่พัฒนาขึ้นจริง",
       viewLive: "เข้าชมเว็บไซต์จริง",
     },
     en: {
-      backHome: "Back to Herzes Shop Home",
-      switchTshirt: "Switch to Herzes T-Shirt",
+      backHome: "Back to Home",
+      switchTshirt: "Switch to Herzes Shop (T-Shirt)",
       badge: "ROOM 01 • HERZES WEB",
       title: "Herzes Web — Web Design & Full-Stack Solutions",
       subtitle:
-        "A dedicated showcase of custom-engineered web applications, ERP management systems, grant portals, and e-commerce platforms.",
+        "A dedicated showcase of custom-engineered web applications, ERP management systems, web portals, and e-commerce platforms.",
       viewLive: "Visit Live Website",
     },
   }[lang];
@@ -114,7 +114,6 @@ function HerzesWebPage({ lang, onNavigate }) {
   return (
     <div className="studio-section pt-4">
       <div className="container">
-        {/* Top Navigation Controls */}
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
           <button
             type="button"
@@ -135,7 +134,6 @@ function HerzesWebPage({ lang, onNavigate }) {
           </button>
         </div>
 
-        {/* Room Header */}
         <div className="room-header-banner mb-5" data-aos="fade-up">
           <span className="room-number-pill room-pill-web mb-3">
             <i className="fas fa-laptop-code"></i>
@@ -147,7 +145,6 @@ function HerzesWebPage({ lang, onNavigate }) {
           </p>
         </div>
 
-        {/* Web Projects Grid */}
         <div className="row g-4">
           {webProjects.map((project) => (
             <div className="col-md-6" key={project.id} data-aos="fade-up">

@@ -42,7 +42,7 @@ const webProjects = [
       ],
     },
     tech: ["Laravel", "PHP", "Bootstrap", "MySQL"],
-    link: "https://khonkaenraot.com/",
+    link: "",
     images: ["15.png"],
   },
   {

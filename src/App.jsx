@@ -268,7 +268,7 @@ function App() {
                 className={`lang-btn ${lang === "en" ? "active" : ""}`}
                 onClick={() => setLang("en")}
               >
-                EN
+                <KineticLabel text="EN" />
               </button>
               <span className="lang-divider">/</span>
               <button
@@ -276,7 +276,7 @@ function App() {
                 className={`lang-btn ${lang === "th" ? "active" : ""}`}
                 onClick={() => setLang("th")}
               >
-                TH
+                <KineticLabel text="TH" />
               </button>
             </div>
 
@@ -384,26 +384,26 @@ function App() {
                       <button
                         type="button"
                         onClick={() => navigateToPage("tshirt")}
-                        className="btn btn-terracotta"
+                        className="btn btn-terracotta kinetic-action-btn"
                       >
                         <i className="fas fa-shirt me-2"></i>
-                        {t.hero.btnTshirt}
+                        <KineticLabel text={t.hero.btnTshirt} />
                       </button>
                       <button
                         type="button"
                         onClick={() => navigateToPage("web")}
-                        className="btn btn-forest"
+                        className="btn btn-forest kinetic-action-btn"
                       >
                         <i className="fas fa-laptop-code me-2"></i>
-                        {t.hero.btnWeb}
+                        <KineticLabel text={t.hero.btnWeb} />
                       </button>
                       <button
                         type="button"
                         onClick={() => navigateToPage("digital")}
-                        className="btn btn-vintage-outline"
+                        className="btn btn-vintage-outline kinetic-action-btn"
                       >
                         <i className="fas fa-layer-group me-2"></i>
-                        {t.hero.btnDigital}
+                        <KineticLabel text={t.hero.btnDigital} />
                       </button>
                     </div>
                   </div>
@@ -477,9 +477,9 @@ function App() {
                       <button
                         type="button"
                         onClick={() => navigateToPage("tshirt")}
-                        className="btn btn-terracotta w-100"
+                        className="btn btn-terracotta w-100 kinetic-action-btn"
                       >
-                        <span>{t.rooms.shopCta}</span>
+                        <KineticLabel text={t.rooms.shopCta} />
                         <i className="fas fa-arrow-right ms-2"></i>
                       </button>
                     </div>
@@ -502,9 +502,9 @@ function App() {
                         <button
                           type="button"
                           onClick={() => navigateToPage("web")}
-                          className="btn btn-forest w-100"
+                          className="btn btn-forest w-100 kinetic-action-btn"
                         >
-                          <span>{t.rooms.webCta}</span>
+                          <KineticLabel text={t.rooms.webCta} />
                           <i className="fas fa-arrow-right ms-2"></i>
                         </button>
                       </div>
@@ -525,9 +525,9 @@ function App() {
                         <button
                           type="button"
                           onClick={() => navigateToPage("digital")}
-                          className="btn btn-vintage-outline w-100"
+                          className="btn btn-vintage-outline w-100 kinetic-action-btn"
                         >
-                          <span>{t.rooms.digitalCta}</span>
+                          <KineticLabel text={t.rooms.digitalCta} />
                           <i className="fas fa-arrow-right ms-2"></i>
                         </button>
                       </div>
@@ -575,7 +575,7 @@ function App() {
                   <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
                     <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
                       <i className="fas fa-envelope"></i>
-                      <span>shopherzes@gmail.com</span>
+                      <KineticLabel text="shopherzes@gmail.com" />
                     </a>
                     <a
                       href="https://wa.me/66993984272"
@@ -584,7 +584,7 @@ function App() {
                       className="contact-pill-btn"
                     >
                       <i className="fab fa-whatsapp"></i>
-                      <span>WhatsApp: +66 99-398-4272</span>
+                      <KineticLabel text="WhatsApp: +66 99-398-4272" />
                     </a>
                     <a
                       href="https://www.instagram.com/luk__yaaa__/"
@@ -593,7 +593,7 @@ function App() {
                       className="contact-pill-btn"
                     >
                       <i className="fab fa-instagram"></i>
-                      <span>@luk__yaaa__</span>
+                      <KineticLabel text="@luk__yaaa__" />
                     </a>
                   </div>
                 </div>
@@ -610,7 +610,9 @@ function App() {
                   onClick={() => setShowCreatorInfo((prev) => !prev)}
                 >
                   <i className="fas fa-user"></i>
-                  <span>{showCreatorInfo ? t.creator.toggleClose : t.creator.toggleOpen}</span>
+                  <KineticLabel
+                    text={showCreatorInfo ? t.creator.toggleClose : t.creator.toggleOpen}
+                  />
                 </button>
 
                 {showCreatorInfo && (

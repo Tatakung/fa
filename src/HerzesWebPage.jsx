@@ -204,20 +204,22 @@ function HerzesWebPage({ lang, onNavigate }) {
                     ))}
                   </div>
 
-                  <div
-                    className="mt-4 pt-2"
-                    style={{ borderTop: "1px solid var(--border-vintage)" }}
-                  >
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="product-link-btn"
+                  {project.link && (
+                    <div
+                      className="mt-4 pt-2"
+                      style={{ borderTop: "1px solid var(--border-vintage)" }}
                     >
-                      <span>{copy.viewLive}</span>
-                      <i className="fas fa-arrow-up-right-from-square"></i>
-                    </a>
-                  </div>
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="product-link-btn"
+                      >
+                        <span>{copy.viewLive}</span>
+                        <i className="fas fa-arrow-up-right-from-square"></i>
+                      </a>
+                    </div>
+                  )}
                 </div>
               </article>
             </div>

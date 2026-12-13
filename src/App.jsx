@@ -125,13 +125,24 @@ function App() {
         digitalCta: "เปิดดูหน้า Mockup",
       },
       creator: {
-        toggleOpen: "ดูข้อมูลผู้สร้าง HERZES",
-        toggleClose: "ซ่อนข้อมูลผู้สร้าง",
-        label: "CREATOR BEHIND HERZES",
+        toggleOpen: "ดูประวัติผู้สร้าง",
+        toggleClose: "ซ่อนประวัติผู้สร้าง",
+        badge: "CREATOR",
+        role: "นักพัฒนาเว็บไซต์ & นักออกแบบกราฟิก (Web Developer & Graphic Designer)",
         name: "ศุภเชษฐ ชัยเลิศ",
         nameEn: "Supached Chailert",
-        role: "Web Developer & Graphic Designer • B.Sc. IT (Business Intelligence Technology), Khon Kaen University",
-        note: "ผู้ดูแลและพัฒนาส่วนต่างๆ ภายใต้ชื่อ HERZES ทั้งงานเว็บ งานเสื้อ POD และโครงสร้างสินค้าดิจิทัล",
+        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ดูแลงานภายใต้ HERZES ทั้งส่วน Herzes Shop, Herzes Web และเตรียมโครงสร้าง Herzes Digital Product",
+        eduTitle: "ประวัติการศึกษา",
+        eduDegree: "ปริญญาตรี วิทยาศาสตรบัณฑิต (วท.บ.)",
+        eduMajor: "สาขาวิชาเทคโนโลยีสารสนเทศ (IT)",
+        eduTrack: "Business Intelligence Technology",
+        eduFaculty: "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
+        expTitle: "ประสบการณ์และความเชี่ยวชาญ",
+        exp1Title: "Programmer (Full-Time)",
+        exp1Desc: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน",
+        exp2Title: "Creator @ HERZES",
+        exp2Desc: "ดูแล Herzes Shop, Herzes Web และเตรียม Herzes Digital Product",
+        skillsTitle: "เครื่องมือและเทคโนโลยี",
       },
       contact: {
         badge: "CONTACT & SUPPORT",
@@ -203,13 +214,24 @@ function App() {
         digitalCta: "View Digital Mockup",
       },
       creator: {
-        toggleOpen: "Creator info",
-        toggleClose: "Hide creator info",
-        label: "CREATOR BEHIND HERZES",
+        toggleOpen: "Creator profile",
+        toggleClose: "Hide creator profile",
+        badge: "CREATOR",
+        role: "Full-Stack Web Developer & Graphic Designer",
         name: "Supached Chailert",
         nameEn: "ศุภเชษฐ ชัยเลิศ",
-        role: "Web Developer & Graphic Designer • B.Sc. IT (Business Intelligence Technology), Khon Kaen University",
-        note: "Building and maintaining the spaces under HERZES across web projects, POD apparel, and upcoming digital products.",
+        bio: "Bridging software development and graphic design across HERZES—covering Herzes Shop, Herzes Web, and upcoming Herzes Digital Product.",
+        eduTitle: "Education",
+        eduDegree: "Bachelor of Science (B.Sc.)",
+        eduMajor: "Information Technology (IT)",
+        eduTrack: "Business Intelligence Technology",
+        eduFaculty: "College of Computing, Khon Kaen University",
+        expTitle: "Experience & Focus",
+        exp1Title: "Programmer (Full-Time)",
+        exp1Desc: "Developing web applications and information systems.",
+        exp2Title: "Creator @ HERZES",
+        exp2Desc: "Running Herzes Shop, Herzes Web, and Herzes Digital Product mockups.",
+        skillsTitle: "Tools & Technologies",
       },
       contact: {
         badge: "CONTACT & SUPPORT",
@@ -588,7 +610,7 @@ function App() {
               </div>
             </section>
 
-            {/* Compact Creator Note (Accessible via Menu or Toggle) */}
+            {/* Quiet Creator Profile (Original Details in Understated Layout) */}
             <section id="creator-note" className="py-4">
               <div className="container text-center">
                 <button
@@ -605,55 +627,168 @@ function App() {
                   <div
                     className="mx-auto mt-3 p-4 rounded-4 text-start"
                     style={{
-                      maxWidth: "680px",
+                      maxWidth: "820px",
                       backgroundColor: "var(--bg-surface)",
                       border: "1px solid var(--border-vintage)",
                     }}
                   >
+                    <div className="row g-4 align-items-center">
+                      <div className="col-md-3 text-center">
+                        <img
+                          src="enjoyjune.jpg"
+                          alt="Supached Chailert"
+                          style={{
+                            width: "104px",
+                            height: "104px",
+                            objectFit: "cover",
+                            borderRadius: "16px",
+                            border: "1.5px solid var(--border-vintage)",
+                          }}
+                        />
+                        <div className="d-flex justify-content-center gap-2 mt-2">
+                          <a
+                            href="https://www.instagram.com/luk__yaaa__/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="social-icon-btn"
+                            style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
+                            title="Instagram"
+                          >
+                            <i className="fab fa-instagram"></i>
+                          </a>
+                          <a
+                            href="https://www.facebook.com/supached.chailoet.tatakung"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="social-icon-btn"
+                            style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
+                            title="Facebook"
+                          >
+                            <i className="fab fa-facebook-f"></i>
+                          </a>
+                          <a
+                            href="https://www.tiktok.com/@italers"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="social-icon-btn"
+                            style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
+                            title="TikTok"
+                          >
+                            <i className="fab fa-tiktok"></i>
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="col-md-9">
+                        <span
+                          className="small fw-semibold"
+                          style={{ color: "var(--terracotta)" }}
+                        >
+                          {t.creator.role}
+                        </span>
+                        <div className="d-flex flex-wrap align-items-baseline gap-2 mt-1">
+                          <h4
+                            className="mb-0 fw-bold"
+                            style={{ color: "var(--espresso)", fontSize: "1.3rem" }}
+                          >
+                            {t.creator.name}
+                          </h4>
+                          <span className="small text-muted">({t.creator.nameEn})</span>
+                        </div>
+                        <p className="small mt-2 mb-3">{t.creator.bio}</p>
+
+                        <div className="row g-2">
+                          <div className="col-sm-6">
+                            <div className="credential-box h-100 p-3">
+                              <span className="small fw-bold text-uppercase text-muted">
+                                {t.creator.eduTitle}
+                              </span>
+                              <h6
+                                className="mt-1 fw-bold mb-1"
+                                style={{ color: "var(--espresso)", fontSize: "0.9rem" }}
+                              >
+                                {t.creator.eduDegree}
+                              </h6>
+                              <p
+                                className="small fw-semibold mb-0"
+                                style={{ color: "var(--forest)" }}
+                              >
+                                {t.creator.eduMajor}
+                              </p>
+                              <p
+                                className="small fw-semibold mb-1"
+                                style={{ color: "var(--forest)" }}
+                              >
+                                {t.creator.eduTrack}
+                              </p>
+                              <p className="small mb-0">
+                                <i className="fas fa-university me-1"></i>
+                                {t.creator.eduFaculty}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="col-sm-6">
+                            <div className="credential-box h-100 p-3">
+                              <span className="small fw-bold text-uppercase text-muted">
+                                {t.creator.expTitle}
+                              </span>
+                              <div className="mt-1">
+                                <div
+                                  className="fw-bold small"
+                                  style={{ color: "var(--espresso)" }}
+                                >
+                                  {t.creator.exp1Title}
+                                </div>
+                                <p className="small mb-2">{t.creator.exp1Desc}</p>
+                                <div
+                                  className="fw-bold small"
+                                  style={{ color: "var(--espresso)" }}
+                                >
+                                  {t.creator.exp2Title}
+                                </div>
+                                <p className="small mb-0">{t.creator.exp2Desc}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
                     <div
-                      className="small fw-bold mb-1"
-                      style={{ color: "var(--terracotta)", letterSpacing: "0.08em" }}
+                      className="mt-3 pt-3"
+                      style={{ borderTop: "1px solid var(--border-vintage)" }}
                     >
-                      {t.creator.label}
-                    </div>
-                    <div className="d-flex flex-wrap align-items-baseline gap-2">
-                      <h4 className="mb-0 fw-bold" style={{ color: "var(--espresso)" }}>
-                        {t.creator.name}
-                      </h4>
-                      <span className="small text-muted">({t.creator.nameEn})</span>
-                    </div>
-                    <p className="small fw-semibold mt-1 mb-2" style={{ color: "var(--forest)" }}>
-                      {t.creator.role}
-                    </p>
-                    <p className="small mb-3">{t.creator.note}</p>
-                    <div className="d-flex gap-2">
-                      <a
-                        href="https://www.instagram.com/luk__yaaa__/"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="social-icon-btn"
-                        title="Instagram"
-                      >
-                        <i className="fab fa-instagram"></i>
-                      </a>
-                      <a
-                        href="https://www.facebook.com/supached.chailoet.tatakung"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="social-icon-btn"
-                        title="Facebook"
-                      >
-                        <i className="fab fa-facebook-f"></i>
-                      </a>
-                      <a
-                        href="https://www.tiktok.com/@italers"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="social-icon-btn"
-                        title="TikTok"
-                      >
-                        <i className="fab fa-tiktok"></i>
-                      </a>
+                      <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+                        <span
+                          className="fw-bold small"
+                          style={{ color: "var(--espresso)" }}
+                        >
+                          {t.creator.skillsTitle}:
+                        </span>
+                        <div className="d-flex flex-wrap gap-1">
+                          {[
+                            "React",
+                            "JavaScript",
+                            "HTML5 / CSS3",
+                            "PHP (Laravel)",
+                            "Node.js",
+                            "Python (Django)",
+                            "MySQL / MariaDB",
+                            "MongoDB",
+                            "Printify & Etsy POD",
+                            "Figma",
+                          ].map((skill, idx) => (
+                            <span
+                              className="tech-pill"
+                              key={idx}
+                              style={{ fontSize: "0.75rem", padding: "3px 10px" }}
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}

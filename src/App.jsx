@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
@@ -28,7 +28,7 @@ function KineticLabel({ text }) {
           key={index}
           className="kinetic-char"
           style={{
-            transitionDelay: `${Math.min(index * 15, 150)}ms`,
+            transitionDelay: `${index * 28}ms`,
             width: char === " " ? "0.28em" : undefined,
           }}
         >
@@ -46,6 +46,7 @@ function App() {
   const [hoveredKey, setHoveredKey] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
+  const creatorCardRef = useRef(null);
 
   useEffect(() => {
     document.title = "HERZES";
@@ -70,6 +71,19 @@ function App() {
       });
     }
   }, [lang, activePage, showCreatorInfo]);
+
+  useEffect(() => {
+    if (!showCreatorInfo) return;
+    const timer = setTimeout(() => {
+      if (creatorCardRef.current) {
+        creatorCardRef.current.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      }
+    }, 180);
+    return () => clearTimeout(timer);
+  }, [showCreatorInfo]);
 
   useEffect(() => {
     let rafId = null;
@@ -161,7 +175,7 @@ function App() {
       setTimeout(() => {
         const el = document.getElementById("creator-note");
         if (el) el.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      }, 120);
     } else {
       setTimeout(() => {
         const el = document.getElementById("creator-note");
@@ -467,7 +481,7 @@ function App() {
           </div>
         </div>
 
-        <div className="herzes-scroll-track mt-2" aria-hidden="true">
+        <div className="herzes-scroll-track mt-1" aria-hidden="true">
           <div
             className="herzes-scroll-meter"
             style={{ transform: `scaleX(${scrollRatio})` }}
@@ -770,131 +784,129 @@ function App() {
                   <PointingWomanUpward visible={hoveredKey === "creator-toggle"} />
                 </span>
 
-                {showCreatorInfo && (
-                  <div
-                    className="mx-auto mt-3 p-4 rounded-4 text-start"
-                    style={{
-                      maxWidth: "820px",
-                      backgroundColor: "var(--bg-surface)",
-                      border: "1px solid var(--border-vintage)",
-                    }}
-                  >
-                    <div className="row g-4 align-items-center">
-                      <div className="col-md-3 text-center">
-                        <img
-                          src="enjoyjune.jpg"
-                          alt="Supached Chailert"
-                          style={{
-                            width: "104px",
-                            height: "104px",
-                            objectFit: "cover",
-                            borderRadius: "16px",
-                            border: "1.5px solid var(--border-vintage)",
-                          }}
-                        />
-                        <div className="d-flex justify-content-center gap-2 mt-2">
-                          <a
-                            href="https://www.instagram.com/luk__yaaa__/"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="social-icon-btn"
-                            style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
-                            title="Instagram"
-                          >
-                            <i className="fab fa-instagram"></i>
-                          </a>
-                          <a
-                            href="https://www.facebook.com/supached.chailoet.tatakung"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="social-icon-btn"
-                            style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
-                            title="Facebook"
-                          >
-                            <i className="fab fa-facebook-f"></i>
-                          </a>
-                          <a
-                            href="https://www.tiktok.com/@italers"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="social-icon-btn"
-                            style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
-                            title="TikTok"
-                          >
-                            <i className="fab fa-tiktok"></i>
-                          </a>
-                        </div>
-                      </div>
-
-                      <div className="col-md-9">
-                        <span
-                          className="small fw-semibold"
-                          style={{ color: "var(--terracotta)" }}
-                        >
-                          {t.creator.role}
-                        </span>
-                        <div className="d-flex flex-wrap align-items-baseline gap-2 mt-1">
-                          <h4
-                            className="mb-0 fw-bold"
-                            style={{ color: "var(--espresso)", fontSize: "1.3rem" }}
-                          >
-                            {t.creator.name}
-                          </h4>
-                          <span className="small text-muted">({t.creator.nameEn})</span>
-                        </div>
-                        <p className="small mt-2 mb-3">{t.creator.bio}</p>
-
-                        <div className="row g-2">
-                          <div className="col-sm-6">
-                            <div className="credential-box h-100 p-3">
-                              <span className="small fw-bold text-uppercase text-muted">
-                                {t.creator.eduTitle}
-                              </span>
-                              <h6
-                                className="mt-1 fw-bold mb-1"
-                                style={{ color: "var(--espresso)", fontSize: "0.9rem" }}
-                              >
-                                {t.creator.eduDegree}
-                              </h6>
-                              <p
-                                className="small fw-semibold mb-0"
-                                style={{ color: "var(--forest)" }}
-                              >
-                                {t.creator.eduMajor}
-                              </p>
-                              <p
-                                className="small fw-semibold mb-1"
-                                style={{ color: "var(--forest)" }}
-                              >
-                                {t.creator.eduTrack}
-                              </p>
-                              <p className="small mb-0">
-                                <i className="fas fa-university me-1"></i>
-                                {t.creator.eduFaculty}
-                              </p>
-                            </div>
+                <div
+                  ref={creatorCardRef}
+                  className={`creator-panel-wrap ${showCreatorInfo ? "is-open" : ""}`}
+                >
+                  <div className="creator-panel-inner">
+                    <div className="creator-profile-card mx-auto mt-3 p-4 rounded-4 text-start">
+                      <div className="row g-4 align-items-center">
+                        <div className="col-md-3 text-center">
+                          <img
+                            src="enjoyjune.jpg"
+                            alt="Supached Chailert"
+                            style={{
+                              width: "104px",
+                              height: "104px",
+                              objectFit: "cover",
+                              borderRadius: "16px",
+                              border: "1.5px solid var(--border-vintage)",
+                            }}
+                          />
+                          <div className="d-flex justify-content-center gap-2 mt-2">
+                            <a
+                              href="https://www.instagram.com/luk__yaaa__/"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="social-icon-btn"
+                              style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
+                              title="Instagram"
+                            >
+                              <i className="fab fa-instagram"></i>
+                            </a>
+                            <a
+                              href="https://www.facebook.com/supached.chailoet.tatakung"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="social-icon-btn"
+                              style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
+                              title="Facebook"
+                            >
+                              <i className="fab fa-facebook-f"></i>
+                            </a>
+                            <a
+                              href="https://www.tiktok.com/@italers"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="social-icon-btn"
+                              style={{ width: "32px", height: "32px", fontSize: "0.85rem" }}
+                              title="TikTok"
+                            >
+                              <i className="fab fa-tiktok"></i>
+                            </a>
                           </div>
+                        </div>
 
-                          <div className="col-sm-6">
-                            <div className="credential-box h-100 p-3">
-                              <span className="small fw-bold text-uppercase text-muted">
-                                {t.creator.expTitle}
-                              </span>
-                              <div className="mt-1">
-                                <div
-                                  className="fw-bold small"
-                                  style={{ color: "var(--espresso)" }}
+                        <div className="col-md-9">
+                          <span
+                            className="small fw-semibold"
+                            style={{ color: "var(--terracotta)" }}
+                          >
+                            {t.creator.role}
+                          </span>
+                          <div className="d-flex flex-wrap align-items-baseline gap-2 mt-1">
+                            <h4
+                              className="mb-0 fw-bold"
+                              style={{ color: "var(--espresso)", fontSize: "1.3rem" }}
+                            >
+                              {t.creator.name}
+                            </h4>
+                            <span className="small text-muted">({t.creator.nameEn})</span>
+                          </div>
+                          <p className="small mt-2 mb-3">{t.creator.bio}</p>
+
+                          <div className="row g-2">
+                            <div className="col-sm-6">
+                              <div className="credential-box h-100 p-3">
+                                <span className="small fw-bold text-uppercase text-muted">
+                                  {t.creator.eduTitle}
+                                </span>
+                                <h6
+                                  className="mt-1 fw-bold mb-1"
+                                  style={{ color: "var(--espresso)", fontSize: "0.9rem" }}
                                 >
-                                  {t.creator.exp1Title}
-                                </div>
-                                <p className="small mb-2">{t.creator.exp1Desc}</p>
-                                <div
-                                  className="fw-bold small"
-                                  style={{ color: "var(--espresso)" }}
+                                  {t.creator.eduDegree}
+                                </h6>
+                                <p
+                                  className="small fw-semibold mb-0"
+                                  style={{ color: "var(--forest)" }}
                                 >
-                                  {t.creator.exp2Title}
+                                  {t.creator.eduMajor}
+                                </p>
+                                <p
+                                  className="small fw-semibold mb-1"
+                                  style={{ color: "var(--forest)" }}
+                                >
+                                  {t.creator.eduTrack}
+                                </p>
+                                <p className="small mb-0">
+                                  <i className="fas fa-university me-1"></i>
+                                  {t.creator.eduFaculty}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="col-sm-6">
+                              <div className="credential-box h-100 p-3">
+                                <span className="small fw-bold text-uppercase text-muted">
+                                  {t.creator.expTitle}
+                                </span>
+                                <div className="mt-1">
+                                  <div
+                                    className="fw-bold small"
+                                    style={{ color: "var(--espresso)" }}
+                                  >
+                                    {t.creator.exp1Title}
+                                  </div>
+                                  <p className="small mb-2">{t.creator.exp1Desc}</p>
+                                  <div
+                                    className="fw-bold small"
+                                    style={{ color: "var(--espresso)" }}
+                                  >
+                                    {t.creator.exp2Title}
+                                  </div>
+                                  <p className="small mb-0">{t.creator.exp2Desc}</p>
                                 </div>
-                                <p className="small mb-0">{t.creator.exp2Desc}</p>
                               </div>
                             </div>
                           </div>
@@ -902,7 +914,7 @@ function App() {
                       </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             </section>
           </main>

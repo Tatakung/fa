@@ -4,6 +4,26 @@ import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 
+function KineticLabel({ text }) {
+  const chars = Array.from(text);
+  return (
+    <span className="kinetic-letters" aria-label={text}>
+      {chars.map((char, index) => (
+        <span
+          key={index}
+          className="kinetic-char"
+          style={{
+            transitionDelay: `${Math.min(index * 22, 220)}ms`,
+            width: char === " " ? "0.28em" : undefined,
+          }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function App() {
   const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
@@ -274,54 +294,54 @@ function App() {
             <ul className="navbar-nav gap-1 gap-lg-2 my-2 my-lg-0 align-items-lg-center">
               <li className="nav-item">
                 <button
-                  className={`herzes-nav-btn ${activePage === "home" ? "active" : ""}`}
+                  className={`kinetic-nav-btn ${activePage === "home" ? "active" : ""}`}
                   onClick={() => navigateToPage("home")}
                 >
-                  {t.nav.home}
+                  <KineticLabel text={t.nav.home} />
                 </button>
               </li>
               <li className="nav-item">
                 <button
-                  className={`herzes-nav-btn ${activePage === "tshirt" ? "active" : ""}`}
+                  className={`kinetic-nav-btn ${activePage === "tshirt" ? "active" : ""}`}
                   onClick={() => navigateToPage("tshirt")}
                 >
-                  <i className="fas fa-shirt me-1"></i>
-                  {t.nav.tshirtRoom}
+                  <i className="fas fa-shirt"></i>
+                  <KineticLabel text={t.nav.tshirtRoom} />
                 </button>
               </li>
               <li className="nav-item">
                 <button
-                  className={`herzes-nav-btn ${activePage === "web" ? "active" : ""}`}
+                  className={`kinetic-nav-btn ${activePage === "web" ? "active" : ""}`}
                   onClick={() => navigateToPage("web")}
                 >
-                  <i className="fas fa-laptop-code me-1"></i>
-                  {t.nav.webRoom}
+                  <i className="fas fa-laptop-code"></i>
+                  <KineticLabel text={t.nav.webRoom} />
                 </button>
               </li>
               <li className="nav-item">
                 <button
-                  className={`herzes-nav-btn ${activePage === "digital" ? "active" : ""}`}
+                  className={`kinetic-nav-btn ${activePage === "digital" ? "active" : ""}`}
                   onClick={() => navigateToPage("digital")}
                 >
-                  <i className="fas fa-layer-group me-1"></i>
-                  {t.nav.digitalRoom}
+                  <i className="fas fa-layer-group"></i>
+                  <KineticLabel text={t.nav.digitalRoom} />
                 </button>
               </li>
               <li className="nav-item">
                 <button
-                  className="herzes-nav-btn"
+                  className="kinetic-nav-btn"
                   style={{ fontSize: "0.84rem", opacity: 0.85 }}
                   onClick={openCreatorSection}
                 >
-                  {t.nav.creator}
+                  <KineticLabel text={t.nav.creator} />
                 </button>
               </li>
               <li className="nav-item">
                 <button
-                  className="herzes-nav-btn"
+                  className="kinetic-nav-btn"
                   onClick={() => scrollToHomeSection("contact")}
                 >
-                  {t.nav.contact}
+                  <KineticLabel text={t.nav.contact} />
                 </button>
               </li>
             </ul>

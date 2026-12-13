@@ -4,6 +4,27 @@ import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 
+const POINTING_WOMAN_IMG =
+  "/%E0%B8%AB%E0%B8%8D%E0%B8%B4%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%88%E0%B8%8A%E0%B8%B5%E0%B9%89%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%87%E0%B8%B2%E0%B8%A8%E0%B8%87%E0%B8%B2%E0%B8%A1.png".replace(
+    "%E0%B8%8A%E0%B8%B2%E0%B8%A8%E0%B8%AA%E0%B8%87%E0%B8%B2%E0%B8%A1",
+    "%E0%B8%AA%E0%B8%87%E0%B8%B2%E0%B8%A3%E0%B8%A1"
+  );
+
+function PointingWomanUpward({ visible }) {
+  return (
+    <span
+      className={`herzes-upward-pointer ${visible ? "is-visible" : ""}`}
+      aria-hidden="true"
+    >
+      <img
+        src="/หญิงวินเทจชี้ขึ้นอย่างสง่างาม.png"
+        alt=""
+        className="herzes-upward-img"
+      />
+    </span>
+  );
+}
+
 function KineticLabel({ text }) {
   const chars = Array.from(text);
   return (
@@ -28,6 +49,7 @@ function App() {
   const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
   const [showCreatorInfo, setShowCreatorInfo] = useState(false);
+  const [hoveredKey, setHoveredKey] = useState(null);
 
   useEffect(() => {
     document.title = "HERZES";
@@ -55,11 +77,13 @@ function App() {
 
   const navigateToPage = (page) => {
     setActivePage(page);
+    setHoveredKey(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const openCreatorSection = () => {
     setShowCreatorInfo(true);
+    setHoveredKey(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -75,6 +99,7 @@ function App() {
   };
 
   const scrollToHomeSection = (sectionId) => {
+    setHoveredKey(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -86,6 +111,13 @@ function App() {
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const hoverProps = (key) => ({
+    onMouseEnter: () => setHoveredKey(key),
+    onMouseLeave: () => setHoveredKey((prev) => (prev === key ? null : prev)),
+    onFocus: () => setHoveredKey(key),
+    onBlur: () => setHoveredKey((prev) => (prev === key ? null : prev)),
+  });
 
   const content = {
     th: {
@@ -292,57 +324,69 @@ function App() {
 
           <div className="collapse navbar-collapse justify-content-center" id="herzesNavbar">
             <ul className="navbar-nav gap-1 gap-lg-2 my-2 my-lg-0 align-items-lg-center">
-              <li className="nav-item">
+              <li className="nav-item herzes-hover-wrapper">
                 <button
                   className={`kinetic-nav-btn ${activePage === "home" ? "active" : ""}`}
                   onClick={() => navigateToPage("home")}
+                  {...hoverProps("nav-home")}
                 >
                   <KineticLabel text={t.nav.home} />
                 </button>
+                <PointingWomanUpward visible={hoveredKey === "nav-home"} />
               </li>
-              <li className="nav-item">
+              <li className="nav-item herzes-hover-wrapper">
                 <button
                   className={`kinetic-nav-btn ${activePage === "tshirt" ? "active" : ""}`}
                   onClick={() => navigateToPage("tshirt")}
+                  {...hoverProps("nav-tshirt")}
                 >
                   <i className="fas fa-shirt"></i>
                   <KineticLabel text={t.nav.tshirtRoom} />
                 </button>
+                <PointingWomanUpward visible={hoveredKey === "nav-tshirt"} />
               </li>
-              <li className="nav-item">
+              <li className="nav-item herzes-hover-wrapper">
                 <button
                   className={`kinetic-nav-btn ${activePage === "web" ? "active" : ""}`}
                   onClick={() => navigateToPage("web")}
+                  {...hoverProps("nav-web")}
                 >
                   <i className="fas fa-laptop-code"></i>
                   <KineticLabel text={t.nav.webRoom} />
                 </button>
+                <PointingWomanUpward visible={hoveredKey === "nav-web"} />
               </li>
-              <li className="nav-item">
+              <li className="nav-item herzes-hover-wrapper">
                 <button
                   className={`kinetic-nav-btn ${activePage === "digital" ? "active" : ""}`}
                   onClick={() => navigateToPage("digital")}
+                  {...hoverProps("nav-digital")}
                 >
                   <i className="fas fa-layer-group"></i>
                   <KineticLabel text={t.nav.digitalRoom} />
                 </button>
+                <PointingWomanUpward visible={hoveredKey === "nav-digital"} />
               </li>
-              <li className="nav-item">
+              <li className="nav-item herzes-hover-wrapper">
                 <button
                   className="kinetic-nav-btn"
                   style={{ fontSize: "0.84rem", opacity: 0.85 }}
                   onClick={openCreatorSection}
+                  {...hoverProps("nav-creator")}
                 >
                   <KineticLabel text={t.nav.creator} />
                 </button>
+                <PointingWomanUpward visible={hoveredKey === "nav-creator"} />
               </li>
-              <li className="nav-item">
+              <li className="nav-item herzes-hover-wrapper">
                 <button
                   className="kinetic-nav-btn"
                   onClick={() => scrollToHomeSection("contact")}
+                  {...hoverProps("nav-contact")}
                 >
                   <KineticLabel text={t.nav.contact} />
                 </button>
+                <PointingWomanUpward visible={hoveredKey === "nav-contact"} />
               </li>
             </ul>
           </div>
@@ -381,30 +425,42 @@ function App() {
                     <p className="hero-subtitle mt-3 mb-0">{t.hero.subtitle}</p>
 
                     <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4 pt-1">
-                      <button
-                        type="button"
-                        onClick={() => navigateToPage("tshirt")}
-                        className="btn btn-terracotta kinetic-action-btn"
-                      >
-                        <i className="fas fa-shirt me-2"></i>
-                        <KineticLabel text={t.hero.btnTshirt} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => navigateToPage("web")}
-                        className="btn btn-forest kinetic-action-btn"
-                      >
-                        <i className="fas fa-laptop-code me-2"></i>
-                        <KineticLabel text={t.hero.btnWeb} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => navigateToPage("digital")}
-                        className="btn btn-vintage-outline kinetic-action-btn"
-                      >
-                        <i className="fas fa-layer-group me-2"></i>
-                        <KineticLabel text={t.hero.btnDigital} />
-                      </button>
+                      <span className="herzes-hover-wrapper">
+                        <button
+                          type="button"
+                          onClick={() => navigateToPage("tshirt")}
+                          className="btn btn-terracotta kinetic-action-btn"
+                          {...hoverProps("hero-tshirt")}
+                        >
+                          <i className="fas fa-shirt me-2"></i>
+                          <KineticLabel text={t.hero.btnTshirt} />
+                        </button>
+                        <PointingWomanUpward visible={hoveredKey === "hero-tshirt"} />
+                      </span>
+                      <span className="herzes-hover-wrapper">
+                        <button
+                          type="button"
+                          onClick={() => navigateToPage("web")}
+                          className="btn btn-forest kinetic-action-btn"
+                          {...hoverProps("hero-web")}
+                        >
+                          <i className="fas fa-laptop-code me-2"></i>
+                          <KineticLabel text={t.hero.btnWeb} />
+                        </button>
+                        <PointingWomanUpward visible={hoveredKey === "hero-web"} />
+                      </span>
+                      <span className="herzes-hover-wrapper">
+                        <button
+                          type="button"
+                          onClick={() => navigateToPage("digital")}
+                          className="btn btn-vintage-outline kinetic-action-btn"
+                          {...hoverProps("hero-digital")}
+                        >
+                          <i className="fas fa-layer-group me-2"></i>
+                          <KineticLabel text={t.hero.btnDigital} />
+                        </button>
+                        <PointingWomanUpward visible={hoveredKey === "hero-digital"} />
+                      </span>
                     </div>
                   </div>
 
@@ -474,14 +530,18 @@ function App() {
                       </div>
                     </div>
                     <div className="col-lg-4 text-lg-end">
-                      <button
-                        type="button"
-                        onClick={() => navigateToPage("tshirt")}
-                        className="btn btn-terracotta w-100 kinetic-action-btn"
-                      >
-                        <KineticLabel text={t.rooms.shopCta} />
-                        <i className="fas fa-arrow-right ms-2"></i>
-                      </button>
+                      <span className="herzes-hover-wrapper w-100">
+                        <button
+                          type="button"
+                          onClick={() => navigateToPage("tshirt")}
+                          className="btn btn-terracotta w-100 kinetic-action-btn"
+                          {...hoverProps("card-tshirt")}
+                        >
+                          <KineticLabel text={t.rooms.shopCta} />
+                          <i className="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <PointingWomanUpward visible={hoveredKey === "card-tshirt"} />
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -499,14 +559,18 @@ function App() {
                       <h3 className="room-card-title">{t.rooms.webTitle}</h3>
                       <p className="mb-4">{t.rooms.webDesc}</p>
                       <div className="mt-auto">
-                        <button
-                          type="button"
-                          onClick={() => navigateToPage("web")}
-                          className="btn btn-forest w-100 kinetic-action-btn"
-                        >
-                          <KineticLabel text={t.rooms.webCta} />
-                          <i className="fas fa-arrow-right ms-2"></i>
-                        </button>
+                        <span className="herzes-hover-wrapper w-100">
+                          <button
+                            type="button"
+                            onClick={() => navigateToPage("web")}
+                            className="btn btn-forest w-100 kinetic-action-btn"
+                            {...hoverProps("card-web")}
+                          >
+                            <KineticLabel text={t.rooms.webCta} />
+                            <i className="fas fa-arrow-right ms-2"></i>
+                          </button>
+                          <PointingWomanUpward visible={hoveredKey === "card-web"} />
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -522,14 +586,18 @@ function App() {
                       <h3 className="room-card-title">{t.rooms.digitalTitle}</h3>
                       <p className="mb-4">{t.rooms.digitalDesc}</p>
                       <div className="mt-auto">
-                        <button
-                          type="button"
-                          onClick={() => navigateToPage("digital")}
-                          className="btn btn-vintage-outline w-100 kinetic-action-btn"
-                        >
-                          <KineticLabel text={t.rooms.digitalCta} />
-                          <i className="fas fa-arrow-right ms-2"></i>
-                        </button>
+                        <span className="herzes-hover-wrapper w-100">
+                          <button
+                            type="button"
+                            onClick={() => navigateToPage("digital")}
+                            className="btn btn-vintage-outline w-100 kinetic-action-btn"
+                            {...hoverProps("card-digital")}
+                          >
+                            <KineticLabel text={t.rooms.digitalCta} />
+                            <i className="fas fa-arrow-right ms-2"></i>
+                          </button>
+                          <PointingWomanUpward visible={hoveredKey === "card-digital"} />
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -573,28 +641,43 @@ function App() {
                   </div>
 
                   <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
-                    <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
-                      <i className="fas fa-envelope"></i>
-                      <KineticLabel text="shopherzes@gmail.com" />
-                    </a>
-                    <a
-                      href="https://wa.me/66993984272"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="contact-pill-btn"
-                    >
-                      <i className="fab fa-whatsapp"></i>
-                      <KineticLabel text="WhatsApp: +66 99-398-4272" />
-                    </a>
-                    <a
-                      href="https://www.instagram.com/luk__yaaa__/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="contact-pill-btn"
-                    >
-                      <i className="fab fa-instagram"></i>
-                      <KineticLabel text="@luk__yaaa__" />
-                    </a>
+                    <span className="herzes-hover-wrapper">
+                      <a
+                        href="mailto:shopherzes@gmail.com"
+                        className="contact-pill-btn"
+                        {...hoverProps("contact-email")}
+                      >
+                        <i className="fas fa-envelope"></i>
+                        <KineticLabel text="shopherzes@gmail.com" />
+                      </a>
+                      <PointingWomanUpward visible={hoveredKey === "contact-email"} />
+                    </span>
+                    <span className="herzes-hover-wrapper">
+                      <a
+                        href="https://wa.me/66993984272"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="contact-pill-btn"
+                        {...hoverProps("contact-wa")}
+                      >
+                        <i className="fab fa-whatsapp"></i>
+                        <KineticLabel text="WhatsApp: +66 99-398-4272" />
+                      </a>
+                      <PointingWomanUpward visible={hoveredKey === "contact-wa"} />
+                    </span>
+                    <span className="herzes-hover-wrapper">
+                      <a
+                        href="https://www.instagram.com/luk__yaaa__/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="contact-pill-btn"
+                        {...hoverProps("contact-ig")}
+                      >
+                        <i className="fab fa-instagram"></i>
+                        <KineticLabel text="@luk__yaaa__" />
+                      </a>
+                      <PointingWomanUpward visible={hoveredKey === "contact-ig"} />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -603,17 +686,21 @@ function App() {
             {/* Quiet Creator Profile */}
             <section id="creator-note" className="py-4">
               <div className="container text-center">
-                <button
-                  type="button"
-                  className="breadcrumb-back-btn"
-                  style={{ fontSize: "0.82rem", padding: "6px 14px" }}
-                  onClick={() => setShowCreatorInfo((prev) => !prev)}
-                >
-                  <i className="fas fa-user"></i>
-                  <KineticLabel
-                    text={showCreatorInfo ? t.creator.toggleClose : t.creator.toggleOpen}
-                  />
-                </button>
+                <span className="herzes-hover-wrapper">
+                  <button
+                    type="button"
+                    className="breadcrumb-back-btn"
+                    style={{ fontSize: "0.82rem", padding: "6px 14px" }}
+                    onClick={() => setShowCreatorInfo((prev) => !prev)}
+                    {...hoverProps("creator-toggle")}
+                  >
+                    <i className="fas fa-user"></i>
+                    <KineticLabel
+                      text={showCreatorInfo ? t.creator.toggleClose : t.creator.toggleOpen}
+                    />
+                  </button>
+                  <PointingWomanUpward visible={hoveredKey === "creator-toggle"} />
+                </span>
 
                 {showCreatorInfo && (
                   <div
@@ -780,3 +867,4 @@ function App() {
 }
 
 export default App;
+

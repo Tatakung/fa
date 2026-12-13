@@ -8,7 +8,6 @@ function App() {
   const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
   const [showCreatorInfo, setShowCreatorInfo] = useState(false);
-  const [hoveredNav, setHoveredNav] = useState(null);
 
   useEffect(() => {
     document.title = "HERZES";
@@ -36,13 +35,11 @@ function App() {
 
   const navigateToPage = (page) => {
     setActivePage(page);
-    setHoveredNav(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const openCreatorSection = () => {
     setShowCreatorInfo(true);
-    setHoveredNav(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -58,7 +55,6 @@ function App() {
   };
 
   const scrollToHomeSection = (sectionId) => {
-    setHoveredNav(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -83,48 +79,36 @@ function App() {
         creator: "ผู้สร้าง",
         contact: "ติดต่อ",
       },
-      navHints: {
-        defaultHome: "เลื่อนเมาส์ไปที่เมนูเพื่อดูว่าแต่ละส่วนคืออะไร",
-        defaultTshirt: "Herzes Shop — ร้านเสื้อยืดและลายพิมพ์ POD",
-        defaultWeb: "Herzes Web — งานออกแบบและพัฒนาระบบเว็บไซต์",
-        defaultDigital: "Herzes Digital Product — โครงสร้าง Mockup สินค้าดิจิทัล",
-        home: "ภาพรวมทั้ง 3 ส่วนของ HERZES ในหน้าเดียว",
-        tshirt: "ช็อปสำหรับเสื้อ — ลายเสื้อ POD และตัวพรีวิวเสื้อขาว/ดำ",
-        web: "สำหรับเว็บ — ผลงานเว็บไซต์และเว็บแอปพลิเคชัน",
-        digital: "สินค้าดิจิทัล — หน้า Mockup เตรียมโครงสร้างไว้ก่อน",
-        creator: "ประวัติผู้สร้าง HERZES (เปิดดูได้)",
-        contact: "ช่องทางติดต่อโดยตรง (Email • WhatsApp • IG)",
-      },
       hero: {
-        kicker: "THREE DISTINCT SPACES UNDER ONE NAME",
-        title: "HERZES — ร้านเสื้อ งานเว็บ และสินค้าดิจิทัล ที่แยกสัดส่วนชัดเจน",
+        kicker: "HERZES • SHOP, WEB & DIGITAL",
+        title: "HERZES รวมสามส่วนหลักไว้ในที่เดียว ทั้งร้านเสื้อ งานเว็บ และสินค้าดิจิทัล",
         subtitle:
-          "หน้าบ้านสำหรับดูภาพรวมว่า HERZES มีอะไรบ้าง แยกแต่ละส่วนออกเป็นของใครของมัน เพื่อให้กดเลือกดูได้ง่ายและไม่ปนกัน",
+          "หน้าหลักสำหรับดูว่า HERZES มีอะไรบ้าง กดเลือกดูแต่ละส่วนได้ตามความสนใจ",
         btnTshirt: "เข้าสู่ Herzes Shop",
         btnWeb: "ดูผลงาน Herzes Web",
-        btnDigital: "ดู Mockup สินค้าดิจิทัล",
+        btnDigital: "Herzes Digital Product",
         indexLabel: "01 — 03",
         indexText: "Shop • Web • Digital Product",
       },
       rooms: {
-        kicker: "CURATED STRUCTURE",
-        title: "3 ส่วนหลักของ HERZES",
+        kicker: "EXPLORE HERZES",
+        title: "3 ส่วนของ HERZES",
         featuredBadge: "01 • APPAREL & POD STOREFRONT",
         shopTitle: "Herzes Shop",
         shopDesc:
-          "โซนหลักสำหรับงานเสื้อยืดและลายพิมพ์ Print-on-Demand ที่เชื่อมกับหน้าร้าน พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
-        shopHighlight: "White & Black Mockup • 300 DPI POD • Etsy Ready",
+          "พื้นที่สำหรับงานเสื้อยืดและลายพิมพ์ Print-on-Demand พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
+        shopHighlight: "White & Black Preview • 300 DPI POD • Etsy",
         shopCta: "เปิดหน้า Herzes Shop",
         webTag: "02 • WEB & SYSTEMS",
         webTitle: "Herzes Web",
         webDesc:
-          "โซนงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งระบบจัดการ ร้านค้าออนไลน์ และเว็บแอปพลิเคชัน",
+          "พื้นที่สำหรับงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งเว็บแอปพลิเคชัน ระบบจัดการ และร้านค้าออนไลน์",
         webCta: "เปิดหน้า Herzes Web",
-        digitalTag: "03 • DIGITAL MOCKUP",
+        digitalTag: "03 • DIGITAL PRODUCT",
         digitalTitle: "Herzes Digital Product",
         digitalDesc:
-          "หน้า Mockup ที่เตรียมโครงสร้างหมวดสินค้าดิจิทัลไว้ล่วงหน้า รอทยอยเพิ่มลิงก์หรือไฟล์จริงในอนาคต",
-        digitalCta: "เปิดหน้า Mockup",
+          "พื้นที่สำหรับสินค้าดิจิทัลของร้าน เตรียมโครงสร้างไว้สำหรับทยอยเพิ่มไฟล์และลิงก์ในอนาคต",
+        digitalCta: "เปิดหน้า Digital Product",
       },
       creator: {
         toggleOpen: "ข้อมูลผู้สร้าง HERZES",
@@ -132,7 +116,7 @@ function App() {
         role: "นักพัฒนาเว็บไซต์ & นักออกแบบกราฟิก (Web Developer & Graphic Designer)",
         name: "ศุภเชษฐ ชัยเลิศ",
         nameEn: "Supached Chailert",
-        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ดูแลงานภายใต้ HERZES ทั้งส่วน Herzes Shop, Herzes Web และเตรียมโครงสร้าง Herzes Digital Product",
+        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ดูแลงานภายใต้ HERZES ทั้ง Herzes Shop, Herzes Web และ Herzes Digital Product",
         eduTitle: "ประวัติการศึกษา",
         eduDegree: "ปริญญาตรี วิทยาศาสตรบัณฑิต (วท.บ.)",
         eduMajor: "สาขาวิชาเทคโนโลยีสารสนเทศ (IT)",
@@ -142,7 +126,7 @@ function App() {
         exp1Title: "Programmer (Full-Time)",
         exp1Desc: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน",
         exp2Title: "Creator @ HERZES",
-        exp2Desc: "ดูแล Herzes Shop, Herzes Web และเตรียม Herzes Digital Product",
+        exp2Desc: "ดูแล Herzes Shop, Herzes Web และ Herzes Digital Product",
       },
       contact: {
         kicker: "DIRECT CHANNELS",
@@ -167,48 +151,36 @@ function App() {
         creator: "Creator",
         contact: "Contact",
       },
-      navHints: {
-        defaultHome: "Hover a menu item to preview each space",
-        defaultTshirt: "Herzes Shop — Apparel shop for POD t-shirts",
-        defaultWeb: "Herzes Web — Websites, web apps & systems",
-        defaultDigital: "Herzes Digital Product — Mockup layout for digital items",
-        home: "Overview of all three spaces under HERZES",
-        tshirt: "Shop for t-shirts — POD graphics & white/black previews",
-        web: "For websites — Web design & full-stack builds",
-        digital: "Digital products — Mockup space prepared for future links",
-        creator: "Background of the creator behind HERZES",
-        contact: "Direct channels (Email • WhatsApp • Instagram)",
-      },
       hero: {
-        kicker: "THREE DISTINCT SPACES UNDER ONE NAME",
-        title: "HERZES — Shop, Web & Digital Products in Clear Separation",
+        kicker: "HERZES • SHOP, WEB & DIGITAL",
+        title: "HERZES — Shop, Web & Digital Products in One Place",
         subtitle:
-          "A clean studio & storefront hub showing how HERZES is divided into three dedicated parts so visitors can explore each one without clutter.",
+          "A clean overview of what HERZES offers—pick a section to explore the apparel shop, web builds, or digital products.",
         btnTshirt: "Enter Herzes Shop",
         btnWeb: "Explore Herzes Web",
-        btnDigital: "View Digital Mockup",
+        btnDigital: "Herzes Digital Product",
         indexLabel: "01 — 03",
         indexText: "Shop • Web • Digital Product",
       },
       rooms: {
-        kicker: "CURATED STRUCTURE",
+        kicker: "EXPLORE HERZES",
         title: "Three Parts of HERZES",
         featuredBadge: "01 • APPAREL & POD STOREFRONT",
         shopTitle: "Herzes Shop",
         shopDesc:
-          "Dedicated t-shirt and Print-on-Demand apparel space linked to the shop, with interactive white and black garment previews.",
-        shopHighlight: "White & Black Mockup • 300 DPI POD • Etsy Ready",
+          "T-shirt and Print-on-Demand apparel linked to the shop, complete with interactive white and black garment previews.",
+        shopHighlight: "White & Black Preview • 300 DPI POD • Etsy",
         shopCta: "Open Herzes Shop",
         webTag: "02 • WEB & SYSTEMS",
         webTitle: "Herzes Web",
         webDesc:
-          "Dedicated space for web design and development, including management systems, portals, and e-commerce builds.",
+          "Web design and development including custom web applications, management systems, and storefront builds.",
         webCta: "Open Herzes Web",
-        digitalTag: "03 • DIGITAL MOCKUP",
+        digitalTag: "03 • DIGITAL PRODUCT",
         digitalTitle: "Herzes Digital Product",
         digitalDesc:
-          "A mockup space prepared in advance for digital products, organizing categories before live links or files are added.",
-        digitalCta: "Open Mockup",
+          "Digital products section structured and ready to add downloadable items and links over time.",
+        digitalCta: "Open Digital Product",
       },
       creator: {
         toggleOpen: "Creator profile",
@@ -216,7 +188,7 @@ function App() {
         role: "Full-Stack Web Developer & Graphic Designer",
         name: "Supached Chailert",
         nameEn: "ศุภเชษฐ ชัยเลิศ",
-        bio: "Bridging software development and graphic design across HERZES—covering Herzes Shop, Herzes Web, and upcoming Herzes Digital Product.",
+        bio: "Bridging software development and graphic design across HERZES—covering Herzes Shop, Herzes Web, and Herzes Digital Product.",
         eduTitle: "Education",
         eduDegree: "Bachelor of Science (B.Sc.)",
         eduMajor: "Information Technology (IT)",
@@ -226,7 +198,7 @@ function App() {
         exp1Title: "Programmer (Full-Time)",
         exp1Desc: "Developing web applications and information systems.",
         exp2Title: "Creator @ HERZES",
-        exp2Desc: "Running Herzes Shop, Herzes Web, and Herzes Digital Product mockups.",
+        exp2Desc: "Running Herzes Shop, Herzes Web, and Herzes Digital Product.",
       },
       contact: {
         kicker: "DIRECT CHANNELS",
@@ -244,16 +216,6 @@ function App() {
   };
 
   const t = content[lang];
-
-  const getActiveHintText = () => {
-    if (hoveredNav && t.navHints[hoveredNav]) {
-      return t.navHints[hoveredNav];
-    }
-    if (activePage === "tshirt") return t.navHints.defaultTshirt;
-    if (activePage === "web") return t.navHints.defaultWeb;
-    if (activePage === "digital") return t.navHints.defaultDigital;
-    return t.navHints.defaultHome;
-  };
 
   return (
     <div className="herzes-app">
@@ -309,15 +271,10 @@ function App() {
           </div>
 
           <div className="collapse navbar-collapse justify-content-center" id="herzesNavbar">
-            <ul
-              className="navbar-nav gap-1 gap-lg-2 my-2 my-lg-0 align-items-lg-center"
-              onMouseLeave={() => setHoveredNav(null)}
-            >
+            <ul className="navbar-nav gap-1 gap-lg-2 my-2 my-lg-0 align-items-lg-center">
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "home" ? "active" : ""}`}
-                  onMouseEnter={() => setHoveredNav("home")}
-                  onFocus={() => setHoveredNav("home")}
                   onClick={() => navigateToPage("home")}
                 >
                   {t.nav.home}
@@ -326,8 +283,6 @@ function App() {
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "tshirt" ? "active" : ""}`}
-                  onMouseEnter={() => setHoveredNav("tshirt")}
-                  onFocus={() => setHoveredNav("tshirt")}
                   onClick={() => navigateToPage("tshirt")}
                 >
                   <i className="fas fa-shirt me-1"></i>
@@ -337,8 +292,6 @@ function App() {
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "web" ? "active" : ""}`}
-                  onMouseEnter={() => setHoveredNav("web")}
-                  onFocus={() => setHoveredNav("web")}
                   onClick={() => navigateToPage("web")}
                 >
                   <i className="fas fa-laptop-code me-1"></i>
@@ -348,8 +301,6 @@ function App() {
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "digital" ? "active" : ""}`}
-                  onMouseEnter={() => setHoveredNav("digital")}
-                  onFocus={() => setHoveredNav("digital")}
                   onClick={() => navigateToPage("digital")}
                 >
                   <i className="fas fa-layer-group me-1"></i>
@@ -360,8 +311,6 @@ function App() {
                 <button
                   className="herzes-nav-btn"
                   style={{ fontSize: "0.84rem", opacity: 0.85 }}
-                  onMouseEnter={() => setHoveredNav("creator")}
-                  onFocus={() => setHoveredNav("creator")}
                   onClick={openCreatorSection}
                 >
                   {t.nav.creator}
@@ -370,8 +319,6 @@ function App() {
               <li className="nav-item">
                 <button
                   className="herzes-nav-btn"
-                  onMouseEnter={() => setHoveredNav("contact")}
-                  onFocus={() => setHoveredNav("contact")}
                   onClick={() => scrollToHomeSection("contact")}
                 >
                   {t.nav.contact}
@@ -381,53 +328,6 @@ function App() {
           </div>
         </div>
       </nav>
-
-      {/* Floating Companion Pill (Shows Contextual Guidance on Hover / Current Space) */}
-      <div
-        className="d-none d-md-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-sm"
-        style={{
-          position: "fixed",
-          bottom: "22px",
-          right: "22px",
-          zIndex: 1040,
-          backgroundColor: hoveredNav ? "var(--espresso)" : "rgba(255, 255, 255, 0.94)",
-          color: hoveredNav ? "#fbf7f0" : "var(--espresso)",
-          border: "1px solid var(--border-vintage)",
-          backdropFilter: "blur(10px)",
-          fontSize: "0.78rem",
-          fontWeight: 600,
-          transition: "all 0.22s ease",
-          maxWidth: "360px",
-        }}
-      >
-        <span
-          className="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
-          style={{
-            width: "22px",
-            height: "22px",
-            backgroundColor: hoveredNav ? "var(--terracotta)" : "var(--terracotta-soft)",
-            color: hoveredNav ? "#ffffff" : "var(--terracotta)",
-            fontSize: "0.7rem",
-          }}
-        >
-          <i
-            className={`fas ${
-              hoveredNav === "tshirt" || activePage === "tshirt"
-                ? "fa-shirt"
-                : hoveredNav === "web" || activePage === "web"
-                ? "fa-laptop-code"
-                : hoveredNav === "digital" || activePage === "digital"
-                ? "fa-layer-group"
-                : hoveredNav === "creator"
-                ? "fa-user"
-                : hoveredNav === "contact"
-                ? "fa-envelope"
-                : "fa-sparkles"
-            }`}
-          ></i>
-        </span>
-        <span className="text-truncate">{getActiveHintText()}</span>
-      </div>
 
       {/* Page Router */}
       {activePage === "web" && (
@@ -522,10 +422,13 @@ function App() {
           </header>
 
           <main>
-            {/* Asymmetric 3-Part Editorial Grid (1 Featured Shop + 2 Secondary Spaces) */}
+            {/* Asymmetric 3-Part Editorial Grid */}
             <section className="studio-section pt-3">
               <div className="container">
-                <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2" data-aos="fade-up">
+                <div
+                  className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2"
+                  data-aos="fade-up"
+                >
                   <div>
                     <span className="eyebrow-badge">{t.rooms.kicker}</span>
                     <h2 className="section-title mt-2 mb-0">{t.rooms.title}</h2>
@@ -677,7 +580,7 @@ function App() {
               </div>
             </section>
 
-            {/* Quiet Creator Profile (Original Details Without Tools & Tech) */}
+            {/* Quiet Creator Profile */}
             <section id="creator-note" className="py-4">
               <div className="container text-center">
                 <button

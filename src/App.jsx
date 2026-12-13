@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
+import HerzesDigitalPage from "./HerzesDigitalPage";
 
 function App() {
   const [lang, setLang] = useState("en"); // เริ่มต้นเป็นภาษาอังกฤษ
-  const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt"
+  const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
 
   useEffect(() => {
     document.title = "HERZES";
@@ -43,47 +44,59 @@ function App() {
   const content = {
     th: {
       brand: "HERZES",
-      brandSub: "Web Studio & Graphic Apparel",
+      brandSub: "Web • Shop • Digital",
       nav: {
         home: "หน้าหลัก",
         webRoom: "Herzes Web",
-        tshirtRoom: "Herzes Shop (T-Shirt)",
+        tshirtRoom: "Herzes Shop",
+        digitalRoom: "Herzes Digital Product",
         founder: "ผู้จัดทำ",
         contact: "ติดต่อ",
       },
       hero: {
         badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
-        title: "พื้นที่รวบรวมผลงานออกแบบเว็บไซต์ และงานออกแบบลายเสื้อสำหรับ POD",
+        title: "พื้นที่รวบรวมผลงานเว็บไซต์ งานเสื้อ POD และสินค้าดิจิทัล",
         subtitle:
-          "Herzes Shop แบ่งพื้นที่จัดแสดงผลงานออกเป็น 2 ห้องหลักอย่างชัดเจน เพื่อให้เลือกชมได้ง่าย ทั้งงานพัฒนาระบบเว็บไซต์ และผลงานออกแบบกราฟิกเสื้อยืดที่วางจำหน่ายบน Etsy",
-        btnWeb: "เข้าห้อง Herzes Web",
-        btnTshirt: "เข้าห้อง Herzes Shop (T-Shirt)",
+          "HERZES แบ่งพื้นที่ออกเป็น 3 ส่วนชัดเจน เพื่อให้แยกงานแต่ละประเภทออกจากกันได้ง่าย ได้แก่ Herzes Web, Herzes Shop (เสื้อยืด) และ Herzes Digital Product (Mockup เตรียมไว้ก่อน)",
+        btnWeb: "1. Herzes Web",
+        btnTshirt: "2. Herzes Shop",
+        btnDigital: "3. Herzes Digital Product",
       },
       rooms: {
-        badge: "DEDICATED COLLECTIONS",
-        title: "เลือกเข้าชมแต่ละห้องผลงาน",
+        badge: "THREE DEDICATED ROOMS",
+        title: "เลือกเข้าชมแต่ละห้องของ HERZES",
         subtitle:
-          "แยกหมวดหมู่ผลงานอย่างเป็นสัดส่วน เพื่อให้ผู้ที่สนใจเข้าถึงงานแต่ละประเภทได้อย่างชัดเจน",
-        room1Tag: "ห้องที่ 01 • HERZES WEB",
+          "แยกแต่ละส่วนคนละหน้าชัดเจน เพื่อให้ดูง่ายและเตรียมโครงสร้างรองรับงานในอนาคต",
+        room1Tag: "01 • HERZES WEB",
         room1Title: "Herzes Web",
         room1Desc:
-          "ศูนย์รวมผลงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งระบบบริหารจัดการร้านค้า ระบบจัดการข้อมูล และเว็บแอปพลิเคชันที่พัฒนาขึ้นจริง",
+          "พื้นที่สำหรับดูแลและรับทำเว็บไซต์ พร้อมรวบรวมผลงานเว็บแอปพลิเคชัน ระบบจัดการข้อมูล และร้านค้าออนไลน์ที่พัฒนาขึ้นจริง",
         room1Points: [
-          "ระบบเว็บแอปพลิเคชัน Full-Stack (Laravel, React, Django)",
+          "รับทำและดูแลเว็บไซต์ (Laravel, React, Django)",
           "ออกแบบ UI/UX ทันสมัย รองรับทุกขนาดหน้าจอ",
-          "มีลิงก์เข้าชมเว็บไซต์จริงครบทุกโปรเจกต์",
+          "มีลิงก์เข้าชมเว็บไซต์จริงในโปรเจกต์ที่เปิดใช้งาน",
         ],
-        room1Cta: "เปิดหน้า Herzes Web",
-        room2Tag: "ห้องที่ 02 • HERZES SHOP (T-SHIRT)",
-        room2Title: "Herzes Shop (T-Shirt)",
+        room1Cta: "เข้าหน้า Herzes Web",
+        room2Tag: "02 • HERZES SHOP",
+        room2Title: "Herzes Shop",
         room2Desc:
-          "ห้องแสดงผลงานออกแบบกราฟิกเสื้อยืดความละเอียดสูง 300 DPI สำหรับงาน Print-on-Demand บน Etsy ผ่านระบบ Printify",
+          "พื้นที่สำหรับงานออกแบบลายเสื้อยืด Print-on-Demand บน Etsy ผ่านระบบ Printify พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
         room2Points: [
-          "Mockup เสื้อยืดสีขาวและสีดำ พรีวิวลายพิมพ์คมชัด",
-          "ไฟล์กราฟิกความละเอียดสูง 300 DPI พร้อมพิมพ์",
-          "พร้อมเชื่อมต่อลิงก์สั่งซื้อบน Etsy โดยตรง",
+          "Mockup เสื้อยืดสีขาวและสีดำ พรีวิวลายพิมพ์",
+          "ไฟล์กราฟิกความละเอียดสูง 300 DPI สำหรับงาน POD",
+          "เตรียมช่องลิงก์สินค้า Etsy พร้อมใช้งาน",
         ],
-        room2Cta: "เปิดหน้า Herzes Shop (T-Shirt)",
+        room2Cta: "เข้าหน้า Herzes Shop",
+        room3Tag: "03 • HERZES DIGITAL PRODUCT (MOCKUP)",
+        room3Title: "Herzes Digital Product",
+        room3Desc:
+          "หน้า Mockup ที่ทำโครงสร้างเตรียมไว้ก่อนสำหรับสินค้าดิจิทัล เช่น เทมเพลต ใบงาน หรือไฟล์ดิจิทัล เดี๋ยวค่อยนำลิงก์จริงมาใส่ทีหลัง",
+        room3Points: [
+          "ทำเป็น Mockup โครงสร้างการ์ดไว้ก่อน",
+          "แยกห้องชัดเจน ไม่ปนกับงานเว็บและงานเสื้อ",
+          "พร้อมเพิ่มลิงก์หรือไฟล์จริงในอนาคตได้ทันที",
+        ],
+        room3Cta: "เปิดหน้า Mockup Digital Product",
       },
       founder: {
         badge: "BEHIND HERZES • CREATOR",
@@ -92,7 +105,7 @@ function App() {
         role: "นักพัฒนาเว็บไซต์ & นักออกแบบกราฟิก (Web Developer & Graphic Designer)",
         name: "ศุภเชษฐ ชัยเลิศ",
         nameEn: "Supached Chailert",
-        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ผสมผสานการทำงานด้านเทคโนโลยีเข้ากับงานออกแบบกราฟิก พัฒนาทั้งระบบเว็บไซต์ภายใต้ชื่อ Herzes Web และออกแบบลายเสื้อยืด Print-on-Demand ภายใต้ชื่อ Herzes Shop",
+        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ทำงานด้านเว็บไซต์ (Herzes Web) งานเสื้อ POD (Herzes Shop) และเตรียมโครงสร้างงานสินค้าดิจิทัล (Herzes Digital Product)",
         eduTitle: "ประวัติการศึกษา",
         eduDegree: "ปริญญาตรี วิทยาศาสตรบัณฑิต (วท.บ.)",
         eduMajor: "สาขาวิชาเทคโนโลยีสารสนเทศ (IT)",
@@ -101,15 +114,15 @@ function App() {
         expTitle: "ประสบการณ์และความเชี่ยวชาญ",
         exp1Title: "Programmer (Full-Time)",
         exp1Desc: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน",
-        exp2Title: "Creator @ Herzes Shop",
-        exp2Desc: "พัฒนาเว็บไซต์ (Herzes Web) และออกแบบลายเสื้อ POD บน Etsy (Herzes Shop)",
+        exp2Title: "Creator @ HERZES",
+        exp2Desc: "ดูแล Herzes Web, Herzes Shop และเตรียม Herzes Digital Product",
         skillsTitle: "เครื่องมือและเทคโนโลยี",
       },
       contact: {
         badge: "GET IN TOUCH",
         title: "ติดต่อพูดคุย",
         subtitle:
-          "สนใจจ้างออกแบบเว็บไซต์ สอบถามรายละเอียดงาน หรือพูดคุยเกี่ยวกับผลงาน สามารถติดต่อได้โดยตรง",
+          "สนใจทำเว็บไซต์ สอบถามรายละเอียดงาน หรือพูดคุยเกี่ยวกับผลงาน สามารถติดต่อได้โดยตรง",
       },
       footer: {
         rights: "สงวนลิขสิทธิ์",
@@ -118,47 +131,59 @@ function App() {
     },
     en: {
       brand: "HERZES",
-      brandSub: "Web Studio & Graphic Apparel",
+      brandSub: "Web • Shop • Digital",
       nav: {
         home: "Home",
         webRoom: "Herzes Web",
-        tshirtRoom: "Herzes Shop (T-Shirt)",
+        tshirtRoom: "Herzes Shop",
+        digitalRoom: "Herzes Digital Product",
         founder: "Creator",
         contact: "Contact",
       },
       hero: {
         badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
-        title: "Custom Web Development & Print-on-Demand Graphic Designs",
+        title: "Web Projects, POD T-Shirts & Digital Products Mockup",
         subtitle:
-          "Herzes Shop organizes its work into two dedicated spaces for clarity—separating full-stack web development projects from original graphic t-shirt designs created for Etsy.",
-        btnWeb: "Enter Herzes Web",
-        btnTshirt: "Enter Herzes Shop (T-Shirt)",
+          "HERZES is structured into three separate rooms—Herzes Web, Herzes Shop (t-shirt POD), and Herzes Digital Product (a mockup layout ready for future links).",
+        btnWeb: "1. Herzes Web",
+        btnTshirt: "2. Herzes Shop",
+        btnDigital: "3. Herzes Digital Product",
       },
       rooms: {
-        badge: "DEDICATED COLLECTIONS",
-        title: "Explore Each Collection Room",
+        badge: "THREE DEDICATED ROOMS",
+        title: "Explore Each HERZES Room",
         subtitle:
-          "Two separate spaces tailored for web development projects and graphic apparel designs.",
-        room1Tag: "ROOM 01 • HERZES WEB",
+          "Separate pages for each part so visitors can browse clearly while you prepare upcoming items.",
+        room1Tag: "01 • HERZES WEB",
         room1Title: "Herzes Web",
         room1Desc:
-          "A dedicated web development portfolio featuring custom management systems, web portals, and full-stack e-commerce applications.",
+          "Dedicated space for building and maintaining websites, including management systems, portals, and e-commerce projects.",
         room1Points: [
-          "Full-stack web solutions (Laravel, React, Django)",
-          "Clean, responsive, production-ready interfaces",
-          "Direct live preview links for every project",
+          "Web development & maintenance (Laravel, React, Django)",
+          "Responsive UI/UX across screen sizes",
+          "Live links included where available",
         ],
-        room1Cta: "Open Herzes Web Page",
-        room2Tag: "ROOM 02 • HERZES SHOP (T-SHIRT)",
-        room2Title: "Herzes Shop (T-Shirt)",
+        room1Cta: "Open Herzes Web",
+        room2Tag: "02 • HERZES SHOP",
+        room2Title: "Herzes Shop",
         room2Desc:
-          "A dedicated showcase of 300 DPI graphic t-shirt illustrations created for Print-on-Demand on Etsy via Printify.",
+          "Print-on-Demand t-shirt designs for Etsy via Printify with interactive white and black garment mockups.",
         room2Points: [
-          "Interactive white & black garment mockups",
-          "High-resolution 300 DPI print-ready graphics",
-          "Direct Etsy listing links",
+          "White & black shirt mockup previews",
+          "300 DPI print-ready graphics for POD",
+          "Ready for Etsy listing links",
         ],
-        room2Cta: "Open Herzes Shop (T-Shirt)",
+        room2Cta: "Open Herzes Shop",
+        room3Tag: "03 • HERZES DIGITAL PRODUCT (MOCKUP)",
+        room3Title: "Herzes Digital Product",
+        room3Desc:
+          "A mockup page prepared in advance for digital products—such as templates, worksheets, or kits—ready to link later.",
+        room3Points: [
+          "Prepared as a visual mockup first",
+          "Kept separate from web & shirt rooms",
+          "Easy to attach real links or files later",
+        ],
+        room3Cta: "Open Digital Product Mockup",
       },
       founder: {
         badge: "BEHIND HERZES • CREATOR",
@@ -167,7 +192,7 @@ function App() {
         role: "Full-Stack Web Developer & Graphic Designer",
         name: "Supached Chailert",
         nameEn: "ศุภเชษฐ ชัยเลิศ",
-        bio: "Bridging full-stack software development with graphic design—building practical web applications under Herzes Web and crafting original 300 DPI print-on-demand apparel graphics under Herzes Shop.",
+        bio: "Working across web development (Herzes Web), POD apparel graphics (Herzes Shop), and a mockup space for upcoming digital products (Herzes Digital Product).",
         eduTitle: "Education",
         eduDegree: "Bachelor of Science (B.Sc.)",
         eduMajor: "Information Technology (IT)",
@@ -176,8 +201,8 @@ function App() {
         expTitle: "Experience & Focus",
         exp1Title: "Programmer (Full-Time)",
         exp1Desc: "Developing web applications and information systems.",
-        exp2Title: "Creator @ Herzes Shop",
-        exp2Desc: "Building Herzes Web projects and designing POD t-shirts for Etsy.",
+        exp2Title: "Creator @ HERZES",
+        exp2Desc: "Building Herzes Web, Herzes Shop POD designs, and Herzes Digital Product mockups.",
         skillsTitle: "Tools & Technologies",
       },
       contact: {
@@ -280,6 +305,15 @@ function App() {
               </li>
               <li className="nav-item">
                 <button
+                  className={`herzes-nav-btn ${activePage === "digital" ? "active" : ""}`}
+                  onClick={() => navigateToPage("digital")}
+                >
+                  <i className="fas fa-layer-group me-1"></i>
+                  {t.nav.digitalRoom}
+                </button>
+              </li>
+              <li className="nav-item">
+                <button
                   className="herzes-nav-btn"
                   onClick={() => scrollToHomeSection("founder")}
                 >
@@ -314,6 +348,12 @@ function App() {
         </main>
       )}
 
+      {activePage === "digital" && (
+        <main>
+          <HerzesDigitalPage lang={lang} onNavigate={navigateToPage} />
+        </main>
+      )}
+
       {activePage === "home" && (
         <>
           {/* Hero Section */}
@@ -321,7 +361,7 @@ function App() {
             <div className="container">
               <div className="hero-frame text-center" data-aos="fade-up">
                 <div className="row justify-content-center">
-                  <div className="col-lg-9">
+                  <div className="col-lg-10">
                     <img
                       src="herzes-logo.png"
                       alt="HERZES Emblem"
@@ -350,6 +390,14 @@ function App() {
                         <i className="fas fa-shirt me-2"></i>
                         {t.hero.btnTshirt}
                       </button>
+                      <button
+                        type="button"
+                        onClick={() => navigateToPage("digital")}
+                        className="btn btn-vintage-outline"
+                      >
+                        <i className="fas fa-layer-group me-2"></i>
+                        {t.hero.btnDigital}
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -358,20 +406,20 @@ function App() {
           </header>
 
           <main>
-            {/* Two Dedicated Room Cards */}
+            {/* Three Dedicated Room Cards */}
             <section className="studio-section pt-4">
               <div className="container">
                 <div className="text-center mb-5" data-aos="fade-up">
                   <span className="eyebrow-badge">{t.rooms.badge}</span>
                   <h2 className="section-title mt-2">{t.rooms.title}</h2>
-                  <p className="mx-auto" style={{ maxWidth: "620px" }}>
+                  <p className="mx-auto" style={{ maxWidth: "640px" }}>
                     {t.rooms.subtitle}
                   </p>
                 </div>
 
                 <div className="row g-4">
                   {/* Room 01: Herzes Web */}
-                  <div className="col-lg-6" data-aos="fade-up">
+                  <div className="col-lg-4" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
                       <div className="mb-3">
                         <span className="room-number-pill room-pill-web">
@@ -403,17 +451,13 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Room 02: Herzes Shop (T-Shirt) */}
-                  <div className="col-lg-6" data-aos="fade-up">
+                  {/* Room 02: Herzes Shop */}
+                  <div className="col-lg-4" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
                       <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                         <span className="room-number-pill room-pill-tshirt">
                           <i className="fas fa-shirt"></i>
                           {t.rooms.room2Tag}
-                        </span>
-                        <span className="etsy-badge">
-                          <i className="fab fa-etsy"></i>
-                          Etsy × Printify
                         </span>
                       </div>
                       <h3 className="room-card-title">{t.rooms.room2Title}</h3>
@@ -434,6 +478,39 @@ function App() {
                           className="btn btn-terracotta w-100"
                         >
                           <span>{t.rooms.room2Cta}</span>
+                          <i className="fas fa-arrow-right ms-2"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Room 03: Herzes Digital Product (Mockup) */}
+                  <div className="col-lg-4" data-aos="fade-up">
+                    <div className="room-portal-card h-100 d-flex flex-column">
+                      <div className="mb-3">
+                        <span className="room-number-pill room-pill-web">
+                          <i className="fas fa-layer-group"></i>
+                          {t.rooms.room3Tag}
+                        </span>
+                      </div>
+                      <h3 className="room-card-title">{t.rooms.room3Title}</h3>
+                      <p>{t.rooms.room3Desc}</p>
+
+                      <ul className="mb-4" style={{ paddingLeft: "18px" }}>
+                        {t.rooms.room3Points.map((pt, idx) => (
+                          <li key={idx} className="mb-1">
+                            {pt}
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-auto">
+                        <button
+                          type="button"
+                          onClick={() => navigateToPage("digital")}
+                          className="btn btn-vintage-outline w-100"
+                        >
+                          <span>{t.rooms.room3Cta}</span>
                           <i className="fas fa-arrow-right ms-2"></i>
                         </button>
                       </div>
@@ -492,7 +569,6 @@ function App() {
                         >
                           <i className="fab fa-tiktok"></i>
                         </a>
-                        
                       </div>
                     </div>
 

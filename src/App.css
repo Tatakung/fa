@@ -653,41 +653,50 @@ body {
     padding: 36px 20px;
   }
 }
-/* Kinetic Menu Typography */
+/* Soft Kinetic Menu Typography (Calm & Engaging) */
 .kinetic-nav-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background: transparent;
   border: none;
   color: var(--text-body);
   font-size: 0.92rem;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 15px;
   border-radius: 50px;
   cursor: pointer;
-  transition: color 0.25s ease, background-color 0.25s ease;
-  overflow: hidden;
+  transition: color 0.28s ease, background-color 0.28s ease;
+}
+
+.kinetic-nav-btn i {
+  transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.25s ease;
+}
+
+.kinetic-nav-btn:hover i {
+  transform: translateY(-1.5px);
+  color: var(--terracotta);
 }
 
 .kinetic-nav-btn:hover,
 .kinetic-nav-btn.active {
   color: var(--terracotta);
-  background-color: var(--terracotta-soft);
+  background-color: rgba(184, 74, 45, 0.08);
 }
 
 .kinetic-nav-btn::after {
   content: "";
   position: absolute;
-  left: 14px;
-  right: 14px;
+  left: 18px;
+  right: 18px;
   bottom: 4px;
   height: 1.5px;
-  background-color: var(--terracotta);
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .kinetic-nav-btn:hover::after,
@@ -702,14 +711,10 @@ body {
 
 .kinetic-char {
   display: inline-block;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
+  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.28s ease;
   will-change: transform;
 }
 
 .kinetic-nav-btn:hover .kinetic-char {
-  transform: translateY(-3px) rotate(-2deg);
-}
-
-.kinetic-nav-btn:hover .kinetic-char:nth-child(even) {
-  transform: translateY(2px) rotate(2deg);
+  transform: translateY(-2px);
 }

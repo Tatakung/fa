@@ -28,7 +28,7 @@ function KineticLabel({ text }) {
           key={index}
           className="kinetic-char"
           style={{
-            transitionDelay: `${Math.min(index * 18, 180)}ms`,
+            transitionDelay: `${Math.min(index * 16, 160)}ms`,
             width: char === " " ? "0.28em" : undefined,
           }}
         >
@@ -63,63 +63,87 @@ function App() {
   useEffect(() => {
     if (window.AOS) {
       window.AOS.init({
-        duration: 700,
+        duration: 800,
         easing: "ease-out-cubic",
         once: true,
-        offset: 40,
+        offset: 36,
       });
     }
   }, [lang, activePage, showCreatorInfo]);
 
   useEffect(() => {
     let rafId = null;
+    let currentHero = 0;
+    let currentProgress = 0;
+    const plateValues = new WeakMap();
 
-    const updateEditorialMotion = () => {
-      rafId = null;
+    const lerp = (start, end, factor) => start + (end - start) * factor;
+
+    const tickSmoothMotion = () => {
       const scrollY = window.scrollY || window.pageYOffset || 0;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      const progress =
+      const targetProgress =
         docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
 
-      setIsScrolled(scrollY > 24);
-      setScrollRatio(progress);
+      const targetHero = Math.min(Math.max(scrollY / 460, 0), 1);
 
-      const heroCollapse = Math.min(Math.max(scrollY / 420, 0), 1);
+      currentHero = lerp(currentHero, targetHero, 0.11);
+      currentProgress = lerp(currentProgress, targetProgress, 0.14);
+
+      setIsScrolled(scrollY > 20);
+      setScrollRatio(currentProgress);
+
       document.documentElement.style.setProperty(
         "--hero-collapse",
-        heroCollapse.toFixed(4)
+        currentHero.toFixed(4)
       );
 
       const foldTargets = document.querySelectorAll(
         ".editorial-fold-plate, .contact-banner"
       );
       const viewportH = window.innerHeight || 1;
+      let anyMoving =
+        Math.abs(currentHero - targetHero) > 0.001 ||
+        Math.abs(currentProgress - targetProgress) > 0.001;
 
       foldTargets.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        const rawFold = Math.min(
-          Math.max((viewportH * 0.22 - rect.top) / (viewportH * 0.72), 0),
+        const targetFold = Math.min(
+          Math.max((viewportH * 0.25 - rect.top) / (viewportH * 0.78), 0),
           1
         );
-        el.style.setProperty("--fold-progress", rawFold.toFixed(4));
-      });
-    };
+        const prevFold = plateValues.get(el) ?? targetFold;
+        const nextFold = lerp(prevFold, targetFold, 0.1);
+        plateValues.set(el, nextFold);
+        el.style.setProperty("--fold-progress", nextFold.toFixed(4));
 
-    const handleScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateEditorialMotion);
+        if (Math.abs(nextFold - targetFold) > 0.001) {
+          anyMoving = true;
+        }
+      });
+
+      if (anyMoving) {
+        rafId = window.requestAnimationFrame(tickSmoothMotion);
+      } else {
+        rafId = null;
       }
     };
 
-    updateEditorialMotion();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    const handleScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tickSmoothMotion);
+      }
+    };
+
+    tickSmoothMotion();
+    window.addEventListener("scroll", handleScrollOrResize, { passive: true });
+    window.addEventListener("resize", handleScrollOrResize, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("scroll", handleScrollOrResize);
+      window.removeEventListener("resize", handleScrollOrResize);
     };
   }, [activePage, lang]);
 
@@ -521,14 +545,7 @@ function App() {
                   </div>
 
                   <div className="col-lg-4 text-center">
-                    <div
-                      className="p-4 rounded-4 mx-auto"
-                      style={{
-                        maxWidth: "280px",
-                        backgroundColor: "rgba(255, 255, 255, 0.85)",
-                        border: "1px solid var(--border-vintage)",
-                      }}
-                    >
+                    <div className="hero-emblem-stack mx-auto">
                       <img
                         src="herzes-logo.png"
                         alt="HERZES Emblem"

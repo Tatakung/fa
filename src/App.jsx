@@ -28,7 +28,7 @@ function KineticLabel({ text }) {
           key={index}
           className="kinetic-char"
           style={{
-            transitionDelay: `${Math.min(index * 16, 160)}ms`,
+            transitionDelay: `${Math.min(index * 15, 150)}ms`,
             width: char === " " ? "0.28em" : undefined,
           }}
         >
@@ -63,10 +63,10 @@ function App() {
   useEffect(() => {
     if (window.AOS) {
       window.AOS.init({
-        duration: 800,
+        duration: 850,
         easing: "ease-out-cubic",
         once: true,
-        offset: 36,
+        offset: 32,
       });
     }
   }, [lang, activePage, showCreatorInfo]);
@@ -86,10 +86,10 @@ function App() {
       const targetProgress =
         docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
 
-      const targetHero = Math.min(Math.max(scrollY / 460, 0), 1);
+      const targetHero = Math.min(Math.max(scrollY / 480, 0), 1);
 
-      currentHero = lerp(currentHero, targetHero, 0.11);
-      currentProgress = lerp(currentProgress, targetProgress, 0.14);
+      currentHero = lerp(currentHero, targetHero, 0.095);
+      currentProgress = lerp(currentProgress, targetProgress, 0.12);
 
       setIsScrolled(scrollY > 20);
       setScrollRatio(currentProgress);
@@ -104,21 +104,21 @@ function App() {
       );
       const viewportH = window.innerHeight || 1;
       let anyMoving =
-        Math.abs(currentHero - targetHero) > 0.001 ||
-        Math.abs(currentProgress - targetProgress) > 0.001;
+        Math.abs(currentHero - targetHero) > 0.0008 ||
+        Math.abs(currentProgress - targetProgress) > 0.0008;
 
       foldTargets.forEach((el) => {
         const rect = el.getBoundingClientRect();
         const targetFold = Math.min(
-          Math.max((viewportH * 0.25 - rect.top) / (viewportH * 0.78), 0),
+          Math.max((viewportH * 0.24 - rect.top) / (viewportH * 0.82), 0),
           1
         );
         const prevFold = plateValues.get(el) ?? targetFold;
-        const nextFold = lerp(prevFold, targetFold, 0.1);
+        const nextFold = lerp(prevFold, targetFold, 0.085);
         plateValues.set(el, nextFold);
         el.style.setProperty("--fold-progress", nextFold.toFixed(4));
 
-        if (Math.abs(nextFold - targetFold) > 0.001) {
+        if (Math.abs(nextFold - targetFold) > 0.0008) {
           anyMoving = true;
         }
       });
@@ -208,8 +208,8 @@ function App() {
         title: "HERZES รวมสามส่วนหลักไว้ในที่เดียว ทั้งร้านเสื้อ งานเว็บ และสินค้าดิจิทัล",
         subtitle:
           "หน้าหลักสำหรับดูว่า HERZES มีอะไรบ้าง กดเลือกดูแต่ละส่วนได้ตามความสนใจ",
-        btnTshirt: "เข้าสู่ Herzes Shop",
-        btnWeb: "ดูผลงาน Herzes Web",
+        btnTshirt: "Herzes Shop",
+        btnWeb: "Herzes Web",
         btnDigital: "Herzes Digital Product",
         indexLabel: "01 — 03",
         indexText: "Shop • Web • Digital Product",
@@ -222,17 +222,17 @@ function App() {
         shopDesc:
           "พื้นที่สำหรับงานเสื้อยืดและลายพิมพ์ Print-on-Demand พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
         shopHighlight: "White & Black Preview • 300 DPI POD • Etsy",
-        shopCta: "เปิดหน้า Herzes Shop",
+        shopCta: "Herzes Shop",
         webTag: "02 • WEB & SYSTEMS",
         webTitle: "Herzes Web",
         webDesc:
           "พื้นที่สำหรับงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งเว็บแอปพลิเคชัน ระบบจัดการ และร้านค้าออนไลน์",
-        webCta: "เปิดหน้า Herzes Web",
+        webCta: "Herzes Web",
         digitalTag: "03 • DIGITAL PRODUCT",
         digitalTitle: "Herzes Digital Product",
         digitalDesc:
           "พื้นที่สำหรับสินค้าดิจิทัลของร้าน เตรียมโครงสร้างไว้สำหรับทยอยเพิ่มไฟล์และลิงก์ในอนาคต",
-        digitalCta: "เปิดหน้า Digital Product",
+        digitalCta: "Herzes Digital Product",
       },
       creator: {
         toggleOpen: "ข้อมูลผู้สร้าง HERZES",
@@ -280,8 +280,8 @@ function App() {
         title: "HERZES — Shop, Web & Digital Products in One Place",
         subtitle:
           "A clean overview of what HERZES offers—pick a section to explore the apparel shop, web builds, or digital products.",
-        btnTshirt: "Enter Herzes Shop",
-        btnWeb: "Explore Herzes Web",
+        btnTshirt: "Herzes Shop",
+        btnWeb: "Herzes Web",
         btnDigital: "Herzes Digital Product",
         indexLabel: "01 — 03",
         indexText: "Shop • Web • Digital Product",
@@ -294,17 +294,17 @@ function App() {
         shopDesc:
           "T-shirt and Print-on-Demand apparel linked to the shop, complete with interactive white and black garment previews.",
         shopHighlight: "White & Black Preview • 300 DPI POD • Etsy",
-        shopCta: "Open Herzes Shop",
+        shopCta: "Herzes Shop",
         webTag: "02 • WEB & SYSTEMS",
         webTitle: "Herzes Web",
         webDesc:
           "Web design and development including custom web applications, management systems, and storefront builds.",
-        webCta: "Open Herzes Web",
+        webCta: "Herzes Web",
         digitalTag: "03 • DIGITAL PRODUCT",
         digitalTitle: "Herzes Digital Product",
         digitalDesc:
           "Digital products section structured and ready to add downloadable items and links over time.",
-        digitalCta: "Open Digital Product",
+        digitalCta: "Herzes Digital Product",
       },
       creator: {
         toggleOpen: "Creator profile",

@@ -394,11 +394,13 @@ body {
   padding: 8px 15px;
   border-radius: 50px;
   cursor: pointer;
-  transition: color 0.28s ease, background-color 0.28s ease;
+  transition: color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kinetic-nav-btn i {
-  transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.25s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kinetic-nav-btn:hover i {
@@ -423,7 +425,7 @@ body {
   background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kinetic-nav-btn:hover::after,
@@ -438,7 +440,8 @@ body {
 
 .kinetic-char {
   display: inline-block;
-  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.28s ease;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
@@ -465,7 +468,7 @@ body {
   opacity: 0.55;
   transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kinetic-action-btn:hover::after,
@@ -483,7 +486,7 @@ body {
 .contact-pill-btn:hover i,
 .breadcrumb-back-btn:hover i {
   transform: translateY(-1.5px);
-  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .herzes-hover-wrapper {
@@ -495,30 +498,34 @@ body {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translate(-50%, 6px) scale(0.9);
+  transform: translate(-50%, 8px) scale(0.72);
   opacity: 0;
   pointer-events: none;
   z-index: 999;
-  transition: opacity 0.22s ease, transform 0.25s ease;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
 }
 
 .herzes-upward-pointer.is-visible {
   opacity: 1;
-  transform: translate(-50%, 4px) scale(1);
-}
-.herzes-upward-img {
-  width: 42px; /* ลดหรือเพิ่มความกว้างรูปตรงนี้ เช่น 36px, 42px, 48px */
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 6px 12px rgba(35, 26, 22, 0.2));
-  animation: herzesPointUpBob 1.3s ease-in-out infinite;
+  transform: translate(-50%, 3px) scale(0.82);
 }
 
-@keyframes herzesPointUpBob {
+.herzes-upward-img {
+  width: 30px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(35, 26, 22, 0.16));
+  animation: herzesPointUpSmooth 1.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes herzesPointUpSmooth {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 }

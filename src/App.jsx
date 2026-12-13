@@ -4,8 +4,12 @@ import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 
 function App() {
-  const [lang, setLang] = useState("th");
+  const [lang, setLang] = useState("en"); // เริ่มต้นเป็นภาษาอังกฤษ
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt"
+
+  useEffect(() => {
+    document.title = "HERZES";
+  }, []);
 
   useEffect(() => {
     if (window.AOS) {
@@ -38,73 +42,74 @@ function App() {
 
   const content = {
     th: {
-      brand: "HERZES SHOP",
-      brandSub: "Web Studio & Vintage Apparel",
+      brand: "HERZES",
+      brandSub: "Web Studio & Graphic Apparel",
       nav: {
         home: "หน้าหลัก",
         webRoom: "Herzes Web",
-        tshirtRoom: "Herzes T-Shirt",
-        founder: "ผู้ก่อตั้ง",
-        contact: "ติดต่อร้าน",
+        tshirtRoom: "Herzes Shop (T-Shirt)",
+        founder: "ผู้จัดทำ",
+        contact: "ติดต่อ",
       },
       hero: {
-        badge: "HERZES CREATIVE STUDIO & STOREFRONT",
-        title: "พื้นที่รวบรวมงานออกแบบเว็บไซต์ และแฟชั่นเสื้อยืดวินเทจระดับสากล",
+        badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
+        title: "พื้นที่รวบรวมผลงานออกแบบเว็บไซต์ และงานออกแบบลายเสื้อสำหรับ POD",
         subtitle:
-          "Herzes Shop แบ่งพื้นที่จัดแสดงผลงานออกเป็น 2 ห้องหลักอย่างชัดเจน เพื่อความเป็นมืออาชีพและง่ายต่อการเลือกชม ทั้งงานพัฒนาระบบเว็บไซต์ครบวงจร และคอลเลกชันเสื้อยืดกราฟิกสำหรับตลาด Etsy",
+          "Herzes Shop แบ่งพื้นที่จัดแสดงผลงานออกเป็น 2 ห้องหลักอย่างชัดเจน เพื่อให้เลือกชมได้ง่าย ทั้งงานพัฒนาระบบเว็บไซต์ และผลงานออกแบบกราฟิกเสื้อยืดที่วางจำหน่ายบน Etsy",
         btnWeb: "เข้าห้อง Herzes Web",
-        btnTshirt: "เข้าห้อง Herzes T-Shirt",
+        btnTshirt: "เข้าห้อง Herzes Shop (T-Shirt)",
       },
       rooms: {
         badge: "DEDICATED COLLECTIONS",
-        title: "เลือกเข้าชมแต่ละห้องผลงานของ Herzes Shop",
+        title: "เลือกเข้าชมแต่ละห้องผลงาน",
         subtitle:
-          "แยกหมวดหมู่ผลงานอย่างเป็นสัดส่วน เพื่อให้ลูกค้าและผู้ที่สนใจเข้าถึงข้อมูลที่ต้องการได้อย่างชัดเจน",
+          "แยกหมวดหมู่ผลงานอย่างเป็นสัดส่วน เพื่อให้ผู้ที่สนใจเข้าถึงงานแต่ละประเภทได้อย่างชัดเจน",
         room1Tag: "ห้องที่ 01 • HERZES WEB",
         room1Title: "Herzes Web",
         room1Desc:
-          "ศูนย์รวมผลงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งระบบบริหารจัดการร้านค้า (ERP) ระบบองค์กร และเว็บแอปพลิเคชันพร้อมใช้งานจริง",
+          "ศูนย์รวมผลงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งระบบบริหารจัดการร้านค้า ระบบจัดการข้อมูล และเว็บแอปพลิเคชันที่พัฒนาขึ้นจริง",
         room1Points: [
           "ระบบเว็บแอปพลิเคชัน Full-Stack (Laravel, React, Django)",
           "ออกแบบ UI/UX ทันสมัย รองรับทุกขนาดหน้าจอ",
           "มีลิงก์เข้าชมเว็บไซต์จริงครบทุกโปรเจกต์",
         ],
         room1Cta: "เปิดหน้า Herzes Web",
-        room2Tag: "ห้องที่ 02 • HERZES T-SHIRT",
-        room2Title: "Herzes T-Shirt",
+        room2Tag: "ห้องที่ 02 • HERZES SHOP (T-SHIRT)",
+        room2Title: "Herzes Shop (T-Shirt)",
         room2Desc:
-          "ห้องแสดงผลงานกราฟิกเสื้อยืดสไตล์อเมริกันวินเทจ ความละเอียดสูง 300 DPI สำหรับจัดจำหน่ายบน Etsy ผ่านระบบ Printify",
+          "ห้องแสดงผลงานออกแบบกราฟิกเสื้อยืดความละเอียดสูง 300 DPI สำหรับงาน Print-on-Demand บน Etsy ผ่านระบบ Printify",
         room2Points: [
           "Mockup เสื้อยืดสีขาวและสีดำ พรีวิวลายพิมพ์คมชัด",
-          "ออกแบบเฉพาะแบรนด์ HERZES สำหรับตลาดอเมริกา",
+          "ไฟล์กราฟิกความละเอียดสูง 300 DPI พร้อมพิมพ์",
           "พร้อมเชื่อมต่อลิงก์สั่งซื้อบน Etsy โดยตรง",
         ],
-        room2Cta: "เปิดหน้า Herzes T-Shirt",
+        room2Cta: "เปิดหน้า Herzes Shop (T-Shirt)",
       },
       founder: {
-        badge: "BEHIND HERZES SHOP • FOUNDER",
+        badge: "BEHIND HERZES • CREATOR",
         title: "เบื้องหลังผู้จัดทำ",
-        subtitle: "ทำความรู้จักกับผู้ก่อตั้งและนักออกแบบที่อยู่เบื้องหลังทุกผลงานของ Herzes Shop",
-        role: "ผู้ก่อตั้ง & นักพัฒนาเว็บไซต์ / นักออกแบบกราฟิก (Founder & Creator)",
+        subtitle: "ทำความรู้จักกับนักพัฒนาและนักออกแบบที่อยู่เบื้องหลังทุกผลงาน",
+        role: "นักพัฒนาเว็บไซต์ & นักออกแบบกราฟิก (Web Developer & Graphic Designer)",
         name: "ศุภเชษฐ ชัยเลิศ",
         nameEn: "Supached Chailert",
-        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ผสมผสานความแม่นยำทางเทคโนโลยีเข้ากับงานศิลปะสไตล์คลาสสิก สร้างสรรค์ทั้งระบบเว็บไซต์ระดับองค์กรภายใต้ชื่อ Herzes Web และงานออกแบบกราฟิกเสื้อยืดวินเทจภายใต้แบรนด์ Herzes T-Shirt",
+        bio: "นักพัฒนาซอฟต์แวร์และนักออกแบบที่ผสมผสานการทำงานด้านเทคโนโลยีเข้ากับงานออกแบบกราฟิก พัฒนาทั้งระบบเว็บไซต์ภายใต้ชื่อ Herzes Web และออกแบบลายเสื้อยืด Print-on-Demand ภายใต้ชื่อ Herzes Shop",
         eduTitle: "ประวัติการศึกษา",
         eduDegree: "ปริญญาตรี วิทยาศาสตรบัณฑิต (วท.บ.)",
-        eduMajor: "สาขาวิชาเทคโนโลยีสารสนเทศ (Business Intelligence Technology)",
+        eduMajor: "สาขาวิชาเทคโนโลยีสารสนเทศ (IT)",
+        eduTrack: "Business Intelligence Technology",
         eduFaculty: "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
         expTitle: "ประสบการณ์และความเชี่ยวชาญ",
         exp1Title: "Programmer (Full-Time)",
-        exp1Desc: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชันระดับองค์กร",
-        exp2Title: "Founder @ Herzes Shop",
-        exp2Desc: "ดูแลงานออกแบบเว็บไซต์ (Herzes Web) และแบรนด์เสื้อยืด Etsy (Herzes T-Shirt)",
+        exp1Desc: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน",
+        exp2Title: "Creator @ Herzes Shop",
+        exp2Desc: "พัฒนาเว็บไซต์ (Herzes Web) และออกแบบลายเสื้อ POD บน Etsy (Herzes Shop)",
         skillsTitle: "เครื่องมือและเทคโนโลยี",
       },
       contact: {
         badge: "GET IN TOUCH",
-        title: "ติดต่อ Herzes Shop",
+        title: "ติดต่อพูดคุย",
         subtitle:
-          "สนใจจ้างออกแบบเว็บไซต์ สอบถามรายละเอียดงาน หรือพูดคุยเกี่ยวกับสินค้าของร้าน สามารถติดต่อได้โดยตรง",
+          "สนใจจ้างออกแบบเว็บไซต์ สอบถามรายละเอียดงาน หรือพูดคุยเกี่ยวกับผลงาน สามารถติดต่อได้โดยตรง",
       },
       footer: {
         rights: "สงวนลิขสิทธิ์",
@@ -112,73 +117,74 @@ function App() {
       },
     },
     en: {
-      brand: "HERZES SHOP",
-      brandSub: "Web Studio & Vintage Apparel",
+      brand: "HERZES",
+      brandSub: "Web Studio & Graphic Apparel",
       nav: {
         home: "Home",
         webRoom: "Herzes Web",
-        tshirtRoom: "Herzes T-Shirt",
-        founder: "Founder",
+        tshirtRoom: "Herzes Shop (T-Shirt)",
+        founder: "Creator",
         contact: "Contact",
       },
       hero: {
-        badge: "HERZES CREATIVE STUDIO & STOREFRONT",
-        title: "Where Custom Web Engineering Meets Timeless Vintage Apparel",
+        badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
+        title: "Custom Web Development & Print-on-Demand Graphic Designs",
         subtitle:
-          "Herzes Shop organizes its creative portfolio into two dedicated rooms for clarity and trust—separating our full-stack web development projects from our US Etsy graphic t-shirt collections.",
+          "Herzes Shop organizes its work into two dedicated spaces for clarity—separating full-stack web development projects from original graphic t-shirt designs created for Etsy.",
         btnWeb: "Enter Herzes Web",
-        btnTshirt: "Enter Herzes T-Shirt",
+        btnTshirt: "Enter Herzes Shop (T-Shirt)",
       },
       rooms: {
         badge: "DEDICATED COLLECTIONS",
-        title: "Explore Herzes Shop Rooms",
+        title: "Explore Each Collection Room",
         subtitle:
-          "Two separate, purpose-built spaces tailored for web development clients and vintage apparel shoppers.",
+          "Two separate spaces tailored for web development projects and graphic apparel designs.",
         room1Tag: "ROOM 01 • HERZES WEB",
         room1Title: "Herzes Web",
         room1Desc:
-          "Our dedicated web engineering portfolio featuring custom ERP systems, enterprise portals, and full-stack e-commerce platforms.",
+          "A dedicated web development portfolio featuring custom management systems, web portals, and full-stack e-commerce applications.",
         room1Points: [
           "Full-stack web solutions (Laravel, React, Django)",
           "Clean, responsive, production-ready interfaces",
           "Direct live preview links for every project",
         ],
         room1Cta: "Open Herzes Web Page",
-        room2Tag: "ROOM 02 • HERZES T-SHIRT",
-        room2Title: "Herzes T-Shirt",
+        room2Tag: "ROOM 02 • HERZES SHOP (T-SHIRT)",
+        room2Title: "Herzes Shop (T-Shirt)",
         room2Desc:
-          "Our apparel showcase featuring 300 DPI American vintage graphic designs crafted for Printify and sold on Etsy.",
+          "A dedicated showcase of 300 DPI graphic t-shirt illustrations created for Print-on-Demand on Etsy via Printify.",
         room2Points: [
           "Interactive white & black garment mockups",
-          "Original HERZES vintage illustrations",
-          "Direct Etsy storefront integration",
+          "High-resolution 300 DPI print-ready graphics",
+          "Direct Etsy listing links",
         ],
-        room2Cta: "Open Herzes T-Shirt Page",
+        room2Cta: "Open Herzes Shop (T-Shirt)",
       },
       founder: {
-        badge: "BEHIND HERZES SHOP • FOUNDER",
-        title: "Behind the Brand",
-        subtitle: "Meet the developer and designer behind Herzes Shop",
-        role: "Founder, Full-Stack Developer & Graphic Creator",
+        badge: "BEHIND HERZES • CREATOR",
+        title: "Behind the Work",
+        subtitle: "Meet the developer and designer behind every project",
+        role: "Full-Stack Web Developer & Graphic Designer",
         name: "Supached Chailert",
         nameEn: "ศุภเชษฐ ชัยเลิศ",
-        bio: "Bridging full-stack software engineering with classic vintage aesthetics. Building reliable web platforms under Herzes Web while crafting original 300 DPI graphic apparel under Herzes T-Shirt.",
+        bio: "Bridging full-stack software development with graphic design—building practical web applications under Herzes Web and crafting original 300 DPI print-on-demand apparel graphics under Herzes Shop.",
         eduTitle: "Education",
         eduDegree: "Bachelor of Science (B.Sc.)",
-        eduMajor: "Information Technology — Business Intelligence Technology",
+        eduMajor: "Information Technology (IT)",
+        eduTrack: "Business Intelligence Technology",
         eduFaculty: "College of Computing, Khon Kaen University",
         expTitle: "Experience & Focus",
         exp1Title: "Programmer (Full-Time)",
-        exp1Desc: "Developing enterprise web applications and information systems.",
-        exp2Title: "Founder @ Herzes Shop",
-        exp2Desc: "Leading Herzes Web development and Herzes T-Shirt Etsy collections.",
+        exp1Desc: "Developing web applications and information systems.",
+        exp2Title: "Creator @ Herzes Shop",
+        exp2Desc: "Building Herzes Web projects and designing POD t-shirts for Etsy.",
         skillsTitle: "Tools & Technologies",
       },
       contact: {
         badge: "GET IN TOUCH",
-        title: "Contact Herzes Shop",
+        title: "Get in Touch",
         subtitle:
-          "Interested in a custom website or have questions about our Etsy apparel? Reach out anytime.",
+          "Interested in a custom website or have questions about any of the designs? Reach out anytime.",
       },
       footer: {
         rights: "All rights reserved.",
@@ -206,7 +212,7 @@ function App() {
           >
             <img
               src="herzes-logo.png"
-              alt="Herzes Shop Logo"
+              alt="HERZES Logo"
               className="herzes-brand-logo"
             />
             <div className="d-flex flex-column">
@@ -219,18 +225,18 @@ function App() {
             <div className="lang-switcher" role="group" aria-label="Language Switcher">
               <button
                 type="button"
-                className={`lang-btn ${lang === "th" ? "active" : ""}`}
-                onClick={() => setLang("th")}
-              >
-                TH
-              </button>
-              <span className="lang-divider">/</span>
-              <button
-                type="button"
                 className={`lang-btn ${lang === "en" ? "active" : ""}`}
                 onClick={() => setLang("en")}
               >
                 EN
+              </button>
+              <span className="lang-divider">/</span>
+              <button
+                type="button"
+                className={`lang-btn ${lang === "th" ? "active" : ""}`}
+                onClick={() => setLang("th")}
+              >
+                TH
               </button>
             </div>
 
@@ -397,7 +403,7 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Room 02: Herzes T-Shirt */}
+                  {/* Room 02: Herzes Shop (T-Shirt) */}
                   <div className="col-lg-6" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
                       <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -535,10 +541,16 @@ function App() {
                               {t.founder.eduDegree}
                             </h5>
                             <p
-                              className="small fw-semibold mb-1"
+                              className="small fw-semibold mb-0"
                               style={{ color: "var(--forest)" }}
                             >
                               {t.founder.eduMajor}
+                            </p>
+                            <p
+                              className="small fw-semibold mb-1"
+                              style={{ color: "var(--forest)" }}
+                            >
+                              {t.founder.eduTrack}
                             </p>
                             <p className="small mb-0">
                               <i className="fas fa-university me-1"></i>

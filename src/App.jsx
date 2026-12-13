@@ -632,7 +632,7 @@ function App() {
                   <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
                     <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
                       <i className="fas fa-envelope"></i>
-                      <span>supached.tata@gmail.com</span>
+                      <span>shopherzes@gmail.com</span>
                     </a>
                     <a href="tel:+66993984272" className="contact-pill-btn">
                       <i className="fas fa-phone"></i>

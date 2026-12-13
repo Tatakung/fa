@@ -1,7 +1,3 @@
-
-
-
-
 import { useEffect, useState } from "react";
 import "./App.css";
 import HerzesWebPage from "./HerzesWebPage";

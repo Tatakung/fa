@@ -492,14 +492,8 @@ function App() {
                         >
                           <i className="fab fa-tiktok"></i>
                         </a>
-                        <a
-                          href="https://github.com/Tatakung"
-                          target="_blank"
-                          rel="noreferrer"
-                          className="social-icon-btn"
-                          title="GitHub"
-                        >
-                          <i className="fab fa-github"></i>
+                        
+                          
                         </a>
                       </div>
                     </div>

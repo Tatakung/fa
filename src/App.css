@@ -1,19 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
 
 :root {
-  --bg-page: #fdfbfc;
+  /* Palette extracted from HERZES Vintage Logo */
+  --bg-page: #fbf7f0;
   --bg-surface: #ffffff;
-  --bg-tint: #fff6f8;
-  --rose-primary: #d95d7e;
-  --rose-dark: #be4666;
-  --rose-soft: #fcebf0;
-  --rose-gradient: linear-gradient(135deg, #e57391 0%, #d15274 100%);
-  --text-heading: #1f171a;
-  --text-body: #57494e;
-  --text-muted: #8a797f;
-  --border-subtle: #f1dfe4;
-  --shadow-sm: 0 4px 20px rgba(31, 23, 26, 0.03);
-  --shadow-md: 0 12px 32px rgba(217, 93, 126, 0.08);
+  --bg-cream-tint: #f5ede0;
+  --terracotta: #b84a2d;
+  --terracotta-dark: #963920;
+  --terracotta-soft: #f6e4de;
+  --forest: #2e4d42;
+  --forest-dark: #213830;
+  --forest-soft: #e3ece8;
+  --mustard: #c6923a;
+  --espresso: #231a16;
+  --text-body: #4d3f38;
+  --text-muted: #7c6d65;
+  --border-vintage: #e6dac8;
+  --shadow-sm: 0 6px 24px rgba(35, 26, 22, 0.04);
+  --shadow-md: 0 14px 34px rgba(184, 74, 45, 0.1);
 }
 
 html {
@@ -29,48 +33,67 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.font-editorial {
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+}
+
 /* =========================================
    Navbar
    ========================================= */
-.studio-nav {
-  background: rgba(253, 251, 252, 0.88);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 16px 0;
+.herzes-nav {
+  background: rgba(251, 247, 240, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-vintage);
+  padding: 12px 0;
 }
 
-.studio-logo {
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: 0.08em;
-  color: var(--text-heading) !important;
+.herzes-brand {
   text-decoration: none;
+  color: var(--espresso) !important;
 }
 
-.logo-dot {
-  width: 10px;
-  height: 10px;
+.herzes-brand-logo {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: var(--rose-gradient);
-  display: inline-block;
+  object-fit: cover;
+  border: 1.5px solid var(--mustard);
+  background-color: #ffffff;
 }
 
-.studio-nav-link {
+.herzes-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+  color: var(--terracotta);
+  line-height: 1;
+}
+
+.herzes-brand-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.herzes-nav-btn {
   background: transparent;
   border: none;
   color: var(--text-body);
-  font-size: 0.94rem;
-  font-weight: 500;
-  padding: 8px 14px;
-  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 50px;
   cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.studio-nav-link:hover,
-.studio-nav-link.active {
-  color: var(--rose-primary);
-  background-color: var(--rose-soft);
+.herzes-nav-btn:hover,
+.herzes-nav-btn.active {
+  color: var(--terracotta);
+  background-color: var(--terracotta-soft);
 }
 
 /* Language Switcher */
@@ -78,7 +101,7 @@ body {
   display: inline-flex;
   align-items: center;
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-vintage);
   border-radius: 50px;
   padding: 4px 10px;
 }
@@ -87,164 +110,225 @@ body {
   background: transparent;
   border: none;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
   padding: 2px 6px;
   cursor: pointer;
-  transition: color 0.2s ease;
 }
 
 .lang-btn.active {
-  color: var(--rose-primary);
+  color: var(--terracotta);
 }
 
 .lang-divider {
-  color: var(--border-subtle);
+  color: var(--border-vintage);
   font-size: 0.8rem;
 }
 
 /* =========================================
-   Hero Section
+   Buttons
    ========================================= */
-.studio-hero {
-  padding: 48px 0 32px;
+.btn-terracotta {
+  background-color: var(--terracotta);
+  color: #ffffff;
+  border: 1px solid var(--terracotta);
+  padding: 12px 26px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: all 0.22s ease;
 }
 
-.hero-surface {
-  background: radial-gradient(circle at top right, #fff1f5 0%, #ffffff 55%, #fff8fa 100%);
-  border: 1px solid var(--border-subtle);
+.btn-terracotta:hover {
+  background-color: var(--terracotta-dark);
+  border-color: var(--terracotta-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(184, 74, 45, 0.25);
+}
+
+.btn-forest {
+  background-color: var(--forest);
+  color: #ffffff;
+  border: 1px solid var(--forest);
+  padding: 12px 26px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: all 0.22s ease;
+}
+
+.btn-forest:hover {
+  background-color: var(--forest-dark);
+  border-color: var(--forest-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(46, 77, 66, 0.25);
+}
+
+.btn-vintage-outline {
+  background-color: var(--bg-surface);
+  color: var(--espresso);
+  border: 1px solid var(--border-vintage);
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+}
+
+.btn-vintage-outline:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+  background-color: var(--terracotta-soft);
+}
+
+/* =========================================
+   Hero & Portal Room Cards
+   ========================================= */
+.herzes-hero {
+  padding: 44px 0 36px;
+}
+
+.hero-frame {
+  background: radial-gradient(circle at top right, #f5ead8 0%, #ffffff 55%, #f9f3e8 100%);
+  border: 1px solid var(--border-vintage);
   border-radius: 28px;
-  padding: 72px 32px 56px;
+  padding: 56px 36px;
   box-shadow: var(--shadow-sm);
+  position: relative;
 }
 
-.eyebrow-pill {
+.hero-logo-emblem {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--mustard);
+  padding: 3px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(35, 26, 22, 0.08);
+}
+
+.eyebrow-badge {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--rose-primary);
-  background-color: var(--rose-soft);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background-color: var(--forest-soft);
   padding: 6px 16px;
   border-radius: 50px;
 }
 
-.hero-headline {
-  font-size: 2.75rem;
+.hero-title {
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+  font-size: 2.9rem;
   font-weight: 700;
-  color: var(--text-heading);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  color: var(--espresso);
+  line-height: 1.2;
 }
 
-.hero-subheadline {
-  font-size: 1.08rem;
+.hero-subtitle {
+  font-size: 1.05rem;
   color: var(--text-body);
-  max-width: 660px;
+  max-width: 680px;
 }
 
-.btn-rose-primary {
-  background: var(--rose-gradient);
-  color: #ffffff;
-  border: none;
-  padding: 13px 28px;
-  border-radius: 50px;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+/* Two Dedicated Room Portal Cards */
+.room-portal-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-vintage);
+  border-radius: 24px;
+  padding: 34px;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-sm);
 }
 
-.btn-rose-primary:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(217, 93, 126, 0.28);
+.room-portal-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--mustard);
+  box-shadow: var(--shadow-md);
 }
 
-.btn-rose-outline {
-  background-color: #ffffff;
-  color: var(--text-heading);
-  border: 1px solid var(--border-subtle);
-  padding: 13px 28px;
-  border-radius: 50px;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-}
-
-.btn-rose-outline:hover {
-  border-color: var(--rose-primary);
-  color: var(--rose-primary);
-  background-color: var(--bg-tint);
-}
-
-.hero-trust-bar {
-  border-top: 1px solid var(--border-subtle);
-}
-
-.trust-item {
+.room-number-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  font-weight: 500;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
 }
 
-.trust-item i {
-  color: var(--rose-primary);
+.room-pill-web {
+  background-color: var(--forest-soft);
+  color: var(--forest);
+}
+
+.room-pill-tshirt {
+  background-color: var(--terracotta-soft);
+  color: var(--terracotta);
+}
+
+.room-card-title {
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--espresso);
 }
 
 /* =========================================
-   Sections & Headings
+   Sub-Page Header Banner (Separate Rooms)
    ========================================= */
-.studio-section {
-  padding: 64px 0;
+.room-header-banner {
+  background: linear-gradient(135deg, #ffffff 0%, #f5ede0 100%);
+  border: 1px solid var(--border-vintage);
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-shadow: var(--shadow-sm);
 }
 
-.eyebrow-text {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--rose-primary);
-  text-transform: uppercase;
+.breadcrumb-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-vintage);
+  color: var(--espresso);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.breadcrumb-back-btn:hover {
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+/* =========================================
+   Web Portfolio Cards (Room 01)
+   ========================================= */
+.studio-section {
+  padding: 56px 0;
 }
 
 .section-title {
-  font-size: 2.1rem;
+  font-family: 'Cormorant Garamond', 'Prompt', serif;
+  font-size: 2.3rem;
   font-weight: 700;
-  color: var(--text-heading);
-  letter-spacing: -0.015em;
+  color: var(--espresso);
 }
 
-.section-subtitle {
-  color: var(--text-muted);
-  max-width: 580px;
-  font-size: 1rem;
-}
-
-.category-header {
-  border-left: 3px solid var(--rose-primary);
-  padding-left: 16px;
-}
-
-.category-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-heading);
-  margin-bottom: 4px;
-}
-
-.category-desc {
-  font-size: 0.94rem;
-  color: var(--text-muted);
-}
-
-/* =========================================
-   Product / Showcase Cards
-   ========================================= */
 .product-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-vintage);
   border-radius: 20px;
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -256,23 +340,23 @@ body {
 }
 
 .product-media {
-  background-color: var(--bg-tint);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-cream-tint);
+  border-bottom: 1px solid var(--border-vintage);
 }
 
 .product-img {
-  height: 260px;
+  height: 250px;
   object-fit: cover;
 }
 
 .product-body {
-  padding: 28px;
+  padding: 26px;
 }
 
 .product-title {
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text-heading);
+  color: var(--espresso);
   margin-bottom: 12px;
 }
 
@@ -280,11 +364,6 @@ body {
   padding-left: 18px;
   font-size: 0.92rem;
   color: var(--text-body);
-  margin-bottom: 16px;
-}
-
-.product-features li {
-  margin-bottom: 6px;
 }
 
 .product-tags {
@@ -295,16 +374,11 @@ body {
 
 .product-tags span {
   font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  color: var(--forest);
+  background-color: var(--forest-soft);
   padding: 3px 11px;
   border-radius: 50px;
-}
-
-.border-light-pink {
-  border-color: var(--border-subtle) !important;
 }
 
 .product-link-btn {
@@ -313,62 +387,187 @@ body {
   justify-content: space-between;
   width: 100%;
   text-decoration: none;
-  color: var(--rose-primary);
-  font-weight: 600;
+  color: var(--terracotta);
+  font-weight: 700;
   font-size: 0.92rem;
   padding-top: 8px;
-  transition: color 0.2s ease;
 }
 
 .product-link-btn:hover {
-  color: var(--rose-dark);
-}
-
-/* Digital Product Placeholder */
-.digital-product-placeholder {
-  background: linear-gradient(135deg, #ffffff 0%, #fff4f7 100%);
-  border: 1.5px dashed #e6bcc8;
-  border-radius: 22px;
-  padding: 36px;
-}
-
-.coming-soon-pill {
-  display: inline-flex;
-  align-items: center;
-  background-color: #ffffff;
-  border: 1px solid var(--border-subtle);
-  color: var(--rose-primary);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 5px 14px;
-  border-radius: 50px;
-}
-
-.placeholder-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-heading);
-}
-
-.placeholder-text {
-  color: var(--text-body);
-  font-size: 0.95rem;
-  max-width: 680px;
+  color: var(--terracotta-dark);
 }
 
 /* =========================================
-   Behind the Brand / Founder
+   T-Shirt Mockup Showcase (Room 02)
+   ========================================= */
+.tshirt-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-vintage);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tshirt-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.mockup-stage {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border-vintage);
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+}
+
+.mockup-stage.garment-white {
+  background: radial-gradient(circle, #ffffff 35%, #efe8dc 100%);
+}
+
+.mockup-stage.garment-black {
+  background: radial-gradient(circle, #2b2421 35%, #161210 100%);
+}
+
+.tshirt-silhouette-svg {
+  width: 290px;
+  height: 320px;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.16));
+}
+
+.mockup-artwork-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  width: 118px;
+  max-height: 155px;
+  object-fit: contain;
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+.mockup-placeholder-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  width: 114px;
+  height: 140px;
+  border: 1.5px dashed var(--mustard);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--mustard);
+  background: rgba(198, 146, 58, 0.08);
+}
+
+.garment-toggle-bar {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: inline-flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 5px 8px;
+  border-radius: 50px;
+  border: 1px solid var(--border-vintage);
+}
+
+.swatch-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  padding: 0;
+}
+
+.swatch-btn.swatch-white {
+  background-color: #ffffff;
+}
+
+.swatch-btn.swatch-black {
+  background-color: #1f1a18;
+}
+
+.swatch-btn.active {
+  border-color: var(--terracotta);
+  transform: scale(1.15);
+}
+
+.etsy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #d5641c;
+  background-color: #fdf0e7;
+  border: 1px solid #f4d3bc;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.btn-etsy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: var(--terracotta);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 11px 18px;
+  border-radius: 50px;
+  transition: all 0.2s ease;
+}
+
+.btn-etsy-link:hover {
+  background-color: var(--terracotta-dark);
+  color: #ffffff;
+}
+
+.btn-etsy-disabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: var(--bg-cream-tint);
+  color: var(--text-muted);
+  border: 1px dashed var(--border-vintage);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: default;
+}
+
+/* =========================================
+   Founder & Contact
    ========================================= */
 .founder-section {
-  background-color: var(--bg-tint);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-cream-tint);
+  border-top: 1px solid var(--border-vintage);
+  border-bottom: 1px solid var(--border-vintage);
 }
 
 .founder-card {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-vintage);
   border-radius: 24px;
   padding: 40px;
   box-shadow: var(--shadow-sm);
@@ -378,13 +577,13 @@ body {
   display: inline-block;
   padding: 8px;
   border-radius: 24px;
-  background-color: var(--bg-tint);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-cream-tint);
+  border: 1.5px solid var(--mustard);
 }
 
 .founder-portrait {
-  width: 210px;
-  height: 210px;
+  width: 205px;
+  height: 205px;
   object-fit: cover;
   border-radius: 18px;
 }
@@ -393,9 +592,9 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-vintage);
   background-color: #ffffff;
-  color: var(--text-body);
+  color: var(--espresso);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -404,112 +603,32 @@ body {
 }
 
 .social-icon-btn:hover {
-  background: var(--rose-gradient);
+  background-color: var(--terracotta);
   color: #ffffff;
-  border-color: transparent;
-}
-
-.founder-role-badge {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--rose-primary);
-}
-
-.founder-name {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--text-heading);
-}
-
-.founder-alt-name {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.founder-bio {
-  font-size: 0.96rem;
-  color: var(--text-body);
+  border-color: var(--terracotta);
 }
 
 .credential-box {
   background-color: var(--bg-page);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-vintage);
   border-radius: 16px;
   padding: 20px;
 }
 
-.credential-icon {
-  color: var(--rose-primary);
-  font-size: 1.15rem;
-  margin-bottom: 8px;
-}
-
-.credential-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-}
-
-.credential-heading {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--text-heading);
-}
-
-.credential-major {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--rose-primary);
-}
-
-.credential-org {
-  font-size: 0.85rem;
-  color: var(--text-body);
-}
-
-.exp-item-title {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--text-heading);
-}
-
-.exp-item-desc {
-  font-size: 0.85rem;
-  color: var(--text-body);
-}
-
-.tech-strip {
-  border-top: 1px solid var(--border-subtle);
-}
-
-.tech-strip-label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-heading);
-  white-space: nowrap;
-}
-
 .tech-pill {
   font-size: 0.8rem;
-  font-weight: 500;
-  background-color: var(--bg-tint);
-  color: var(--rose-dark);
-  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  background-color: var(--forest-soft);
+  color: var(--forest);
   padding: 4px 12px;
   border-radius: 50px;
 }
 
-/* =========================================
-   Contact & Footer
-   ========================================= */
 .contact-banner {
-  background: linear-gradient(135deg, #ffffff 0%, #fff4f7 100%);
-  border: 1px solid var(--border-subtle);
+  background: linear-gradient(135deg, #ffffff 0%, #f5ede0 100%);
+  border: 1px solid var(--border-vintage);
   border-radius: 26px;
-  padding: 56px 28px;
+  padding: 52px 28px;
 }
 
 .contact-pill-btn {
@@ -517,90 +636,41 @@ body {
   align-items: center;
   gap: 10px;
   background-color: #ffffff;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-heading);
+  border: 1px solid var(--border-vintage);
+  color: var(--espresso);
   text-decoration: none;
   padding: 12px 22px;
   border-radius: 50px;
   font-size: 0.92rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: all 0.2s ease;
 }
 
 .contact-pill-btn i {
-  color: var(--rose-primary);
+  color: var(--terracotta);
 }
 
 .contact-pill-btn:hover {
-  background: var(--rose-gradient);
+  background-color: var(--terracotta);
   color: #ffffff;
-  border-color: transparent;
-  transform: translateY(-2px);
+  border-color: var(--terracotta);
 }
 
 .contact-pill-btn:hover i {
   color: #ffffff;
 }
 
-.studio-footer {
-  border-top: 1px solid var(--border-subtle);
+.herzes-footer {
+  border-top: 1px solid var(--border-vintage);
   padding: 28px 0;
   background-color: #ffffff;
 }
 
-.footer-brand {
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  color: var(--text-heading);
-}
-
-.footer-sep {
-  color: var(--border-subtle);
-}
-.lock-switcher {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  padding: 6px;
-  border-radius: 50px;
-  box-shadow: var(--shadow-sm);
-}
-
-.lock-tab-btn {
-  background: transparent;
-  border: none;
-  color: var(--text-body);
-  font-size: 0.92rem;
-  font-weight: 600;
-  padding: 10px 22px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.22s ease;
-}
-
-.lock-tab-btn:hover {
-  color: var(--rose-primary);
-  background-color: var(--bg-tint);
-}
-
-.lock-tab-btn.active {
-  background: var(--rose-gradient);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgba(217, 93, 126, 0.25);
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-  .hero-surface {
-    padding: 48px 20px 40px;
+  .hero-title {
+    font-size: 2.1rem;
   }
-  .hero-headline {
-    font-size: 1.95rem;
-  }
-  .founder-card {
-    padding: 24px 20px;
+  .hero-frame {
+    padding: 36px 20px;
   }
 }

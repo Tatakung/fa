@@ -122,7 +122,7 @@ function App() {
         badge: "INTERNATIONAL INQUIRIES",
         title: "ติดต่อพูดคุยและสอบถามงาน",
         subtitle:
-          "รองรับลูกค้าต่างประเทศ สามารถส่งอีเมลหรือทัก WhatsApp ได้โดยตรง",
+          "",
         timezone: "Bangkok, Thailand (GMT+7)",
         responseTime: "ตอบกลับภายใน 24 ชั่วโมง",
       },
@@ -211,7 +211,7 @@ function App() {
         badge: "INTERNATIONAL INQUIRIES",
         title: "Get in Touch",
         subtitle:
-          "Working with international clients. Reach out via email or WhatsApp anytime.",
+          "",
         timezone: "Bangkok, Thailand (GMT+7)",
         responseTime: "Usually responds within 24 hrs",
       },

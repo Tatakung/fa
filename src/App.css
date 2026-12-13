@@ -32,7 +32,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Navbar */
 .herzes-nav {
   background: rgba(251, 247, 240, 0.92);
   backdrop-filter: blur(14px);
@@ -89,7 +88,6 @@ body {
   background-color: var(--terracotta-soft);
 }
 
-/* Language Switcher */
 .lang-switcher {
   display: inline-flex;
   align-items: center;
@@ -118,7 +116,6 @@ body {
   font-size: 0.8rem;
 }
 
-/* Buttons */
 .btn-terracotta {
   background-color: var(--terracotta);
   color: #ffffff;
@@ -174,7 +171,6 @@ body {
   background-color: var(--terracotta-soft);
 }
 
-/* Hero & Portal Room Cards */
 .herzes-hero {
   padding: 44px 0 36px;
 }
@@ -268,7 +264,6 @@ body {
   color: var(--espresso);
 }
 
-/* Sub-Page Header Banner */
 .room-header-banner {
   background: linear-gradient(135deg, #ffffff 0%, #f5ede0 100%);
   border: 1px solid var(--border-vintage);
@@ -297,7 +292,6 @@ body {
   color: var(--terracotta);
 }
 
-/* Studio Sections & Cards */
 .studio-section {
   padding: 56px 0;
 }
@@ -387,7 +381,6 @@ body {
   }
 }
 
-/* Soft Kinetic Menu Typography (Calm & Engaging) */
 .kinetic-nav-btn {
   position: relative;
   display: inline-flex;
@@ -453,7 +446,6 @@ body {
   transform: translateY(-2px);
 }
 
-/* Smooth Kinetic Effect on Action & Link Buttons */
 .kinetic-action-btn,
 .contact-pill-btn,
 .breadcrumb-back-btn {
@@ -494,7 +486,6 @@ body {
   transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
-/* Vintage Pointing Woman Standing Below & Pointing Upward */
 .herzes-hover-wrapper {
   position: relative;
   display: inline-flex;

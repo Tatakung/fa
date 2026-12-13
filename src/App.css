@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Palette extracted from HERZES Vintage Logo */
   --bg-page: #fbf7f0;
   --bg-surface: #ffffff;
   --bg-cream-tint: #f5ede0;
@@ -33,13 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-editorial {
-  font-family: 'Cormorant Garamond', 'Prompt', serif;
-}
-
-/* =========================================
-   Navbar
-   ========================================= */
+/* Navbar */
 .herzes-nav {
   background: rgba(251, 247, 240, 0.92);
   backdrop-filter: blur(14px);
@@ -125,9 +118,7 @@ body {
   font-size: 0.8rem;
 }
 
-/* =========================================
-   Buttons
-   ========================================= */
+/* Buttons */
 .btn-terracotta {
   background-color: var(--terracotta);
   color: #ffffff;
@@ -183,9 +174,7 @@ body {
   background-color: var(--terracotta-soft);
 }
 
-/* =========================================
-   Hero & Portal Room Cards
-   ========================================= */
+/* Hero & Portal Room Cards */
 .herzes-hero {
   padding: 44px 0 36px;
 }
@@ -196,7 +185,6 @@ body {
   border-radius: 28px;
   padding: 56px 36px;
   box-shadow: var(--shadow-sm);
-  position: relative;
 }
 
 .hero-logo-emblem {
@@ -236,7 +224,6 @@ body {
   max-width: 680px;
 }
 
-/* Two Dedicated Room Portal Cards */
 .room-portal-card {
   background-color: var(--bg-surface);
   border: 1.5px solid var(--border-vintage);
@@ -281,9 +268,7 @@ body {
   color: var(--espresso);
 }
 
-/* =========================================
-   Sub-Page Header Banner (Separate Rooms)
-   ========================================= */
+/* Sub-Page Header Banner */
 .room-header-banner {
   background: linear-gradient(135deg, #ffffff 0%, #f5ede0 100%);
   border: 1px solid var(--border-vintage);
@@ -312,9 +297,7 @@ body {
   color: var(--terracotta);
 }
 
-/* =========================================
-   Web Portfolio Cards (Room 01)
-   ========================================= */
+/* Web Portfolio Cards */
 .studio-section {
   padding: 56px 0;
 }
@@ -397,9 +380,7 @@ body {
   color: var(--terracotta-dark);
 }
 
-/* =========================================
-   T-Shirt Mockup Showcase (Room 02)
-   ========================================= */
+/* T-Shirt Mockup Showcase */
 .tshirt-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-vintage);
@@ -556,9 +537,7 @@ body {
   cursor: default;
 }
 
-/* =========================================
-   Founder & Contact
-   ========================================= */
+/* Founder & Contact */
 .founder-section {
   background-color: var(--bg-cream-tint);
   border-top: 1px solid var(--border-vintage);

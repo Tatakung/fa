@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import HerzesWebPage from "./pages/HerzesWebPage";
-import HerzesTshirtPage from "./pages/HerzesTshirtPage";
+import HerzesWebPage from "./HerzesWebPage";
+import HerzesTshirtPage from "./HerzesTshirtPage";
 
 function App() {
   const [lang, setLang] = useState("th");

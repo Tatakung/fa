@@ -4,22 +4,34 @@ import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 
-function KineticLabel({ text }) {
+function KineticLabel({ text, showPointer = false }) {
   const chars = Array.from(text);
   return (
-    <span className="kinetic-letters" aria-label={text}>
-      {chars.map((char, index) => (
-        <span
-          key={index}
-          className="kinetic-char"
-          style={{
-            transitionDelay: `${Math.min(index * 18, 180)}ms`,
-            width: char === " " ? "0.28em" : undefined,
-          }}
-        >
-          {char === " " ? "\u00A0" : char}
+    <span className="d-inline-flex align-items-center gap-1">
+      <span className={`herzes-pointer-badge ${showPointer ? "is-active" : ""}`} aria-hidden="true">
+        <span className="herzes-pointer-crop">
+          <img
+            src="herzes-logo.png"
+            alt=""
+            className="herzes-pointer-avatar"
+          />
         </span>
-      ))}
+        <span className="herzes-pointer-arrow">→</span>
+      </span>
+      <span className="kinetic-letters" aria-label={text}>
+        {chars.map((char, index) => (
+          <span
+            key={index}
+            className="kinetic-char"
+            style={{
+              transitionDelay: `${Math.min(index * 18, 180)}ms`,
+              width: char === " " ? "0.28em" : undefined,
+            }}
+          >
+            {char === " " ? "\u00A0" : char}
+          </span>
+        ))}
+      </span>
     </span>
   );
 }
@@ -28,6 +40,7 @@ function App() {
   const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
   const [showCreatorInfo, setShowCreatorInfo] = useState(false);
+  const [hoveredTarget, setHoveredTarget] = useState(null);
 
   useEffect(() => {
     document.title = "HERZES";
@@ -55,11 +68,13 @@ function App() {
 
   const navigateToPage = (page) => {
     setActivePage(page);
+    setHoveredTarget(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const openCreatorSection = () => {
     setShowCreatorInfo(true);
+    setHoveredTarget(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -75,6 +90,7 @@ function App() {
   };
 
   const scrollToHomeSection = (sectionId) => {
+    setHoveredTarget(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -237,6 +253,13 @@ function App() {
 
   const t = content[lang];
 
+  const hoverHandlers = (key) => ({
+    onMouseEnter: () => setHoveredTarget(key),
+    onMouseLeave: () => setHoveredTarget((prev) => (prev === key ? null : prev)),
+    onFocus: () => setHoveredTarget(key),
+    onBlur: () => setHoveredTarget((prev) => (prev === key ? null : prev)),
+  });
+
   return (
     <div className="herzes-app">
       {/* Navigation Bar */}
@@ -267,16 +290,18 @@ function App() {
                 type="button"
                 className={`lang-btn ${lang === "en" ? "active" : ""}`}
                 onClick={() => setLang("en")}
+                {...hoverHandlers("lang-en")}
               >
-                <KineticLabel text="EN" />
+                <KineticLabel text="EN" showPointer={hoveredTarget === "lang-en"} />
               </button>
               <span className="lang-divider">/</span>
               <button
                 type="button"
                 className={`lang-btn ${lang === "th" ? "active" : ""}`}
                 onClick={() => setLang("th")}
+                {...hoverHandlers("lang-th")}
               >
-                <KineticLabel text="TH" />
+                <KineticLabel text="TH" showPointer={hoveredTarget === "lang-th"} />
               </button>
             </div>
 
@@ -296,35 +321,48 @@ function App() {
                 <button
                   className={`kinetic-nav-btn ${activePage === "home" ? "active" : ""}`}
                   onClick={() => navigateToPage("home")}
+                  {...hoverHandlers("nav-home")}
                 >
-                  <KineticLabel text={t.nav.home} />
+                  <KineticLabel text={t.nav.home} showPointer={hoveredTarget === "nav-home"} />
                 </button>
               </li>
               <li className="nav-item">
                 <button
                   className={`kinetic-nav-btn ${activePage === "tshirt" ? "active" : ""}`}
                   onClick={() => navigateToPage("tshirt")}
+                  {...hoverHandlers("nav-tshirt")}
                 >
                   <i className="fas fa-shirt"></i>
-                  <KineticLabel text={t.nav.tshirtRoom} />
+                  <KineticLabel
+                    text={t.nav.tshirtRoom}
+                    showPointer={hoveredTarget === "nav-tshirt"}
+                  />
                 </button>
               </li>
               <li className="nav-item">
                 <button
                   className={`kinetic-nav-btn ${activePage === "web" ? "active" : ""}`}
                   onClick={() => navigateToPage("web")}
+                  {...hoverHandlers("nav-web")}
                 >
                   <i className="fas fa-laptop-code"></i>
-                  <KineticLabel text={t.nav.webRoom} />
+                  <KineticLabel
+                    text={t.nav.webRoom}
+                    showPointer={hoveredTarget === "nav-web"}
+                  />
                 </button>
               </li>
               <li className="nav-item">
                 <button
                   className={`kinetic-nav-btn ${activePage === "digital" ? "active" : ""}`}
                   onClick={() => navigateToPage("digital")}
+                  {...hoverHandlers("nav-digital")}
                 >
                   <i className="fas fa-layer-group"></i>
-                  <KineticLabel text={t.nav.digitalRoom} />
+                  <KineticLabel
+                    text={t.nav.digitalRoom}
+                    showPointer={hoveredTarget === "nav-digital"}
+                  />
                 </button>
               </li>
               <li className="nav-item">
@@ -332,16 +370,24 @@ function App() {
                   className="kinetic-nav-btn"
                   style={{ fontSize: "0.84rem", opacity: 0.85 }}
                   onClick={openCreatorSection}
+                  {...hoverHandlers("nav-creator")}
                 >
-                  <KineticLabel text={t.nav.creator} />
+                  <KineticLabel
+                    text={t.nav.creator}
+                    showPointer={hoveredTarget === "nav-creator"}
+                  />
                 </button>
               </li>
               <li className="nav-item">
                 <button
                   className="kinetic-nav-btn"
                   onClick={() => scrollToHomeSection("contact")}
+                  {...hoverHandlers("nav-contact")}
                 >
-                  <KineticLabel text={t.nav.contact} />
+                  <KineticLabel
+                    text={t.nav.contact}
+                    showPointer={hoveredTarget === "nav-contact"}
+                  />
                 </button>
               </li>
             </ul>
@@ -385,25 +431,37 @@ function App() {
                         type="button"
                         onClick={() => navigateToPage("tshirt")}
                         className="btn btn-terracotta kinetic-action-btn"
+                        {...hoverHandlers("hero-tshirt")}
                       >
                         <i className="fas fa-shirt me-2"></i>
-                        <KineticLabel text={t.hero.btnTshirt} />
+                        <KineticLabel
+                          text={t.hero.btnTshirt}
+                          showPointer={hoveredTarget === "hero-tshirt"}
+                        />
                       </button>
                       <button
                         type="button"
                         onClick={() => navigateToPage("web")}
                         className="btn btn-forest kinetic-action-btn"
+                        {...hoverHandlers("hero-web")}
                       >
                         <i className="fas fa-laptop-code me-2"></i>
-                        <KineticLabel text={t.hero.btnWeb} />
+                        <KineticLabel
+                          text={t.hero.btnWeb}
+                          showPointer={hoveredTarget === "hero-web"}
+                        />
                       </button>
                       <button
                         type="button"
                         onClick={() => navigateToPage("digital")}
                         className="btn btn-vintage-outline kinetic-action-btn"
+                        {...hoverHandlers("hero-digital")}
                       >
                         <i className="fas fa-layer-group me-2"></i>
-                        <KineticLabel text={t.hero.btnDigital} />
+                        <KineticLabel
+                          text={t.hero.btnDigital}
+                          showPointer={hoveredTarget === "hero-digital"}
+                        />
                       </button>
                     </div>
                   </div>
@@ -478,8 +536,12 @@ function App() {
                         type="button"
                         onClick={() => navigateToPage("tshirt")}
                         className="btn btn-terracotta w-100 kinetic-action-btn"
+                        {...hoverHandlers("card-tshirt")}
                       >
-                        <KineticLabel text={t.rooms.shopCta} />
+                        <KineticLabel
+                          text={t.rooms.shopCta}
+                          showPointer={hoveredTarget === "card-tshirt"}
+                        />
                         <i className="fas fa-arrow-right ms-2"></i>
                       </button>
                     </div>
@@ -503,8 +565,12 @@ function App() {
                           type="button"
                           onClick={() => navigateToPage("web")}
                           className="btn btn-forest w-100 kinetic-action-btn"
+                          {...hoverHandlers("card-web")}
                         >
-                          <KineticLabel text={t.rooms.webCta} />
+                          <KineticLabel
+                            text={t.rooms.webCta}
+                            showPointer={hoveredTarget === "card-web"}
+                          />
                           <i className="fas fa-arrow-right ms-2"></i>
                         </button>
                       </div>
@@ -526,8 +592,12 @@ function App() {
                           type="button"
                           onClick={() => navigateToPage("digital")}
                           className="btn btn-vintage-outline w-100 kinetic-action-btn"
+                          {...hoverHandlers("card-digital")}
                         >
-                          <KineticLabel text={t.rooms.digitalCta} />
+                          <KineticLabel
+                            text={t.rooms.digitalCta}
+                            showPointer={hoveredTarget === "card-digital"}
+                          />
                           <i className="fas fa-arrow-right ms-2"></i>
                         </button>
                       </div>
@@ -573,27 +643,42 @@ function App() {
                   </div>
 
                   <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
-                    <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
+                    <a
+                      href="mailto:shopherzes@gmail.com"
+                      className="contact-pill-btn"
+                      {...hoverHandlers("contact-email")}
+                    >
                       <i className="fas fa-envelope"></i>
-                      <KineticLabel text="shopherzes@gmail.com" />
+                      <KineticLabel
+                        text="shopherzes@gmail.com"
+                        showPointer={hoveredTarget === "contact-email"}
+                      />
                     </a>
                     <a
                       href="https://wa.me/66993984272"
                       target="_blank"
                       rel="noreferrer"
                       className="contact-pill-btn"
+                      {...hoverHandlers("contact-wa")}
                     >
                       <i className="fab fa-whatsapp"></i>
-                      <KineticLabel text="WhatsApp: +66 99-398-4272" />
+                      <KineticLabel
+                        text="WhatsApp: +66 99-398-4272"
+                        showPointer={hoveredTarget === "contact-wa"}
+                      />
                     </a>
                     <a
                       href="https://www.instagram.com/luk__yaaa__/"
                       target="_blank"
                       rel="noreferrer"
                       className="contact-pill-btn"
+                      {...hoverHandlers("contact-ig")}
                     >
                       <i className="fab fa-instagram"></i>
-                      <KineticLabel text="@luk__yaaa__" />
+                      <KineticLabel
+                        text="@luk__yaaa__"
+                        showPointer={hoveredTarget === "contact-ig"}
+                      />
                     </a>
                   </div>
                 </div>
@@ -608,10 +693,12 @@ function App() {
                   className="breadcrumb-back-btn"
                   style={{ fontSize: "0.82rem", padding: "6px 14px" }}
                   onClick={() => setShowCreatorInfo((prev) => !prev)}
+                  {...hoverHandlers("creator-toggle")}
                 >
                   <i className="fas fa-user"></i>
                   <KineticLabel
                     text={showCreatorInfo ? t.creator.toggleClose : t.creator.toggleOpen}
+                    showPointer={hoveredTarget === "creator-toggle"}
                   />
                 </button>
 

@@ -1561,4 +1561,3 @@ body {
     transform: translateY(-2px);
   }
 }
-```[cite: 8]

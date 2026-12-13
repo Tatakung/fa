@@ -94,6 +94,7 @@ function HerzesWebPage({ lang, onNavigate }) {
     th: {
       backHome: "กลับหน้าหลัก",
       switchTshirt: "ไปห้อง Herzes Shop (T-Shirt)",
+      switchDigital: "ไปห้อง Digital Product",
       badge: "ROOM 01 • HERZES WEB",
       title: "Herzes Web — ผลงานออกแบบและพัฒนาระบบเว็บไซต์",
       subtitle:
@@ -103,6 +104,7 @@ function HerzesWebPage({ lang, onNavigate }) {
     en: {
       backHome: "Back to Home",
       switchTshirt: "Switch to Herzes Shop (T-Shirt)",
+      switchDigital: "Switch to Digital Product",
       badge: "ROOM 01 • HERZES WEB",
       title: "Herzes Web — Web Design & Full-Stack Solutions",
       subtitle:
@@ -124,14 +126,24 @@ function HerzesWebPage({ lang, onNavigate }) {
             <span>{copy.backHome}</span>
           </button>
 
-          <button
-            type="button"
-            className="btn btn-vintage-outline btn-sm"
-            onClick={() => onNavigate("tshirt")}
-          >
-            <i className="fas fa-shirt me-2"></i>
-            {copy.switchTshirt}
-          </button>
+          <div className="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="btn btn-vintage-outline btn-sm"
+              onClick={() => onNavigate("tshirt")}
+            >
+              <i className="fas fa-shirt me-1"></i>
+              {copy.switchTshirt}
+            </button>
+            <button
+              type="button"
+              className="btn btn-vintage-outline btn-sm"
+              onClick={() => onNavigate("digital")}
+            >
+              <i className="fas fa-layer-group me-1"></i>
+              {copy.switchDigital}
+            </button>
+          </div>
         </div>
 
         <div className="room-header-banner mb-5" data-aos="fade-up">

@@ -8,6 +8,7 @@ function App() {
   const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
   const [showCreatorInfo, setShowCreatorInfo] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState(null);
 
   useEffect(() => {
     document.title = "HERZES";
@@ -35,11 +36,13 @@ function App() {
 
   const navigateToPage = (page) => {
     setActivePage(page);
+    setHoveredNav(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const openCreatorSection = () => {
     setShowCreatorInfo(true);
+    setHoveredNav(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -55,6 +58,7 @@ function App() {
   };
 
   const scrollToHomeSection = (sectionId) => {
+    setHoveredNav(null);
     if (activePage !== "home") {
       setActivePage("home");
       setTimeout(() => {
@@ -78,6 +82,18 @@ function App() {
         digitalRoom: "Herzes Digital Product",
         creator: "ผู้สร้าง",
         contact: "ติดต่อ",
+      },
+      navHints: {
+        defaultHome: "ชี้ที่เมนูด้านบนเพื่อดูคำแนะนำแต่ละส่วนของ HERZES",
+        defaultTshirt: "กำลังอยู่ใน Herzes Shop — โซนเสื้อยืดและลายพิมพ์ POD",
+        defaultWeb: "กำลังอยู่ใน Herzes Web — โซนงานเว็บและระบบ",
+        defaultDigital: "กำลังอยู่ใน Herzes Digital Product — โครงสร้าง Mockup สินค้าดิจิทัล",
+        home: "ภาพรวมทั้งหมดของ HERZES ที่แบ่งเป็น 3 ส่วนชัดเจน",
+        tshirt: "ช็อปสำหรับเสื้อ — ลายเสื้อ POD และตัวพรีวิวเสื้อขาว/ดำ",
+        web: "สำหรับเว็บ — ผลงานออกแบบและพัฒนาระบบเว็บไซต์",
+        digital: "สินค้าดิจิทัล — หน้า Mockup เตรียมโครงสร้างสำหรับไฟล์/ลิงก์ในอนาคต",
+        creator: "ประวัติสั้นๆ ของผู้ดูแลและพัฒนาพื้นที่ HERZES",
+        contact: "ช่องทางติดต่อโดยตรงสำหรับลูกค้าต่างประเทศ (Email / WhatsApp / IG)",
       },
       hero: {
         badge: "HERZES • THREE SEPARATE SPACES",
@@ -142,7 +158,6 @@ function App() {
         exp1Desc: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน",
         exp2Title: "Creator @ HERZES",
         exp2Desc: "ดูแล Herzes Shop, Herzes Web และเตรียม Herzes Digital Product",
-        skillsTitle: "เครื่องมือและเทคโนโลยี",
       },
       contact: {
         badge: "CONTACT & SUPPORT",
@@ -167,6 +182,18 @@ function App() {
         digitalRoom: "Herzes Digital Product",
         creator: "Creator",
         contact: "Contact",
+      },
+      navHints: {
+        defaultHome: "Hover any top item to see what each part of HERZES is for",
+        defaultTshirt: "In Herzes Shop — Apparel shop for POD t-shirts & previews",
+        defaultWeb: "In Herzes Web — For websites, web apps & systems",
+        defaultDigital: "In Herzes Digital Product — Mockup layout for upcoming digital items",
+        home: "Overview of all three dedicated parts under HERZES",
+        tshirt: "Shop for t-shirts — POD graphics with white & black shirt previews",
+        web: "For websites — Web design, web apps & full-stack builds",
+        digital: "Digital products — Mockup space prepared for future links or files",
+        creator: "Background of the person behind HERZES",
+        contact: "Direct channels for international inquiries (Email / WhatsApp / IG)",
       },
       hero: {
         badge: "HERZES • THREE SEPARATE SPACES",
@@ -231,7 +258,6 @@ function App() {
         exp1Desc: "Developing web applications and information systems.",
         exp2Title: "Creator @ HERZES",
         exp2Desc: "Running Herzes Shop, Herzes Web, and Herzes Digital Product mockups.",
-        skillsTitle: "Tools & Technologies",
       },
       contact: {
         badge: "CONTACT & SUPPORT",
@@ -250,11 +276,21 @@ function App() {
 
   const t = content[lang];
 
+  const getActiveHintText = () => {
+    if (hoveredNav && t.navHints[hoveredNav]) {
+      return t.navHints[hoveredNav];
+    }
+    if (activePage === "tshirt") return t.navHints.defaultTshirt;
+    if (activePage === "web") return t.navHints.defaultWeb;
+    if (activePage === "digital") return t.navHints.defaultDigital;
+    return t.navHints.defaultHome;
+  };
+
   return (
     <div className="herzes-app">
-      {/* Navigation Bar */}
-      <nav className="navbar navbar-expand-lg sticky-top herzes-nav">
-        <div className="container">
+      {/* Navigation Bar + Live Contextual Guide */}
+      <nav className="navbar navbar-expand-lg sticky-top herzes-nav flex-column p-0">
+        <div className="container py-2">
           <a
             href="#top"
             className="navbar-brand herzes-brand d-flex align-items-center gap-2"
@@ -304,10 +340,15 @@ function App() {
           </div>
 
           <div className="collapse navbar-collapse justify-content-center" id="herzesNavbar">
-            <ul className="navbar-nav gap-1 gap-lg-2 my-2 my-lg-0 align-items-lg-center">
+            <ul
+              className="navbar-nav gap-1 gap-lg-2 my-2 my-lg-0 align-items-lg-center"
+              onMouseLeave={() => setHoveredNav(null)}
+            >
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "home" ? "active" : ""}`}
+                  onMouseEnter={() => setHoveredNav("home")}
+                  onFocus={() => setHoveredNav("home")}
                   onClick={() => navigateToPage("home")}
                 >
                   {t.nav.home}
@@ -316,6 +357,8 @@ function App() {
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "tshirt" ? "active" : ""}`}
+                  onMouseEnter={() => setHoveredNav("tshirt")}
+                  onFocus={() => setHoveredNav("tshirt")}
                   onClick={() => navigateToPage("tshirt")}
                 >
                   <i className="fas fa-shirt me-1"></i>
@@ -325,6 +368,8 @@ function App() {
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "web" ? "active" : ""}`}
+                  onMouseEnter={() => setHoveredNav("web")}
+                  onFocus={() => setHoveredNav("web")}
                   onClick={() => navigateToPage("web")}
                 >
                   <i className="fas fa-laptop-code me-1"></i>
@@ -334,6 +379,8 @@ function App() {
               <li className="nav-item">
                 <button
                   className={`herzes-nav-btn ${activePage === "digital" ? "active" : ""}`}
+                  onMouseEnter={() => setHoveredNav("digital")}
+                  onFocus={() => setHoveredNav("digital")}
                   onClick={() => navigateToPage("digital")}
                 >
                   <i className="fas fa-layer-group me-1"></i>
@@ -344,6 +391,8 @@ function App() {
                 <button
                   className="herzes-nav-btn"
                   style={{ fontSize: "0.84rem", opacity: 0.85 }}
+                  onMouseEnter={() => setHoveredNav("creator")}
+                  onFocus={() => setHoveredNav("creator")}
                   onClick={openCreatorSection}
                 >
                   {t.nav.creator}
@@ -352,6 +401,8 @@ function App() {
               <li className="nav-item">
                 <button
                   className="herzes-nav-btn"
+                  onMouseEnter={() => setHoveredNav("contact")}
+                  onFocus={() => setHoveredNav("contact")}
                   onClick={() => scrollToHomeSection("contact")}
                 >
                   {t.nav.contact}
@@ -359,6 +410,35 @@ function App() {
               </li>
             </ul>
           </div>
+        </div>
+
+        {/* Contextual Hint Strip */}
+        <div
+          className="w-100 py-1 px-3 text-center small"
+          style={{
+            backgroundColor: hoveredNav ? "var(--terracotta-soft)" : "var(--bg-cream-tint)",
+            borderTop: "1px solid var(--border-vintage)",
+            color: hoveredNav ? "var(--terracotta-dark)" : "var(--text-muted)",
+            fontWeight: hoveredNav ? 600 : 500,
+            transition: "all 0.2s ease",
+          }}
+        >
+          <i
+            className={`fas ${
+              hoveredNav === "tshirt"
+                ? "fa-shirt"
+                : hoveredNav === "web"
+                ? "fa-laptop-code"
+                : hoveredNav === "digital"
+                ? "fa-layer-group"
+                : hoveredNav === "creator"
+                ? "fa-user"
+                : hoveredNav === "contact"
+                ? "fa-envelope"
+                : "fa-compass"
+            } me-2`}
+          ></i>
+          <span>{getActiveHintText()}</span>
         </div>
       </nav>
 
@@ -610,7 +690,7 @@ function App() {
               </div>
             </section>
 
-            {/* Quiet Creator Profile (Original Details in Understated Layout) */}
+            {/* Quiet Creator Profile (Without Tools & Technologies) */}
             <section id="creator-note" className="py-4">
               <div className="container text-center">
                 <button
@@ -751,42 +831,6 @@ function App() {
                               </div>
                             </div>
                           </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      className="mt-3 pt-3"
-                      style={{ borderTop: "1px solid var(--border-vintage)" }}
-                    >
-                      <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
-                        <span
-                          className="fw-bold small"
-                          style={{ color: "var(--espresso)" }}
-                        >
-                          {t.creator.skillsTitle}:
-                        </span>
-                        <div className="d-flex flex-wrap gap-1">
-                          {[
-                            "React",
-                            "JavaScript",
-                            "HTML5 / CSS3",
-                            "PHP (Laravel)",
-                            "Node.js",
-                            "Python (Django)",
-                            "MySQL / MariaDB",
-                            "MongoDB",
-                            "Printify & Etsy POD",
-                            "Figma",
-                          ].map((skill, idx) => (
-                            <span
-                              className="tech-pill"
-                              key={idx}
-                              style={{ fontSize: "0.75rem", padding: "3px 10px" }}
-                            >
-                              {skill}
-                            </span>
-                          ))}
                         </div>
                       </div>
                     </div>

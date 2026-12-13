@@ -718,3 +718,44 @@ body {
 .kinetic-nav-btn:hover .kinetic-char {
   transform: translateY(-2px);
 }
+/* Smooth Kinetic Effect on Action & Link Buttons */
+.kinetic-action-btn,
+.contact-pill-btn,
+.breadcrumb-back-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.kinetic-action-btn::after,
+.contact-pill-btn::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 5px;
+  height: 1.5px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.34s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.kinetic-action-btn:hover::after,
+.contact-pill-btn:hover::after {
+  transform: scaleX(1);
+}
+
+.kinetic-action-btn:hover .kinetic-char,
+.contact-pill-btn:hover .kinetic-char,
+.breadcrumb-back-btn:hover .kinetic-char {
+  transform: translateY(-1.5px);
+}
+
+.kinetic-action-btn:hover i,
+.contact-pill-btn:hover i,
+.breadcrumb-back-btn:hover i {
+  transform: translateY(-1.5px);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}

@@ -11,14 +11,13 @@ function PointingWomanUpward({ visible }) {
       aria-hidden="true"
     >
       <img
-        src="/หญิงวินเทจชี้ขึ้นอย่างสง่างาม.png"
+        src="/pointing-woman.png"
         alt=""
         className="herzes-upward-img"
       />
     </span>
   );
 }
-
 function KineticLabel({ text }) {
   const chars = Array.from(text);
   return (

@@ -84,66 +84,51 @@ function App() {
         contact: "ติดต่อ",
       },
       navHints: {
-        defaultHome: "ชี้ที่เมนูด้านบนเพื่อดูคำแนะนำแต่ละส่วนของ HERZES",
-        defaultTshirt: "กำลังอยู่ใน Herzes Shop — โซนเสื้อยืดและลายพิมพ์ POD",
-        defaultWeb: "กำลังอยู่ใน Herzes Web — โซนงานเว็บและระบบ",
-        defaultDigital: "กำลังอยู่ใน Herzes Digital Product — โครงสร้าง Mockup สินค้าดิจิทัล",
-        home: "ภาพรวมทั้งหมดของ HERZES ที่แบ่งเป็น 3 ส่วนชัดเจน",
+        defaultHome: "เลื่อนเมาส์ไปที่เมนูเพื่อดูว่าแต่ละส่วนคืออะไร",
+        defaultTshirt: "Herzes Shop — ร้านเสื้อยืดและลายพิมพ์ POD",
+        defaultWeb: "Herzes Web — งานออกแบบและพัฒนาระบบเว็บไซต์",
+        defaultDigital: "Herzes Digital Product — โครงสร้าง Mockup สินค้าดิจิทัล",
+        home: "ภาพรวมทั้ง 3 ส่วนของ HERZES ในหน้าเดียว",
         tshirt: "ช็อปสำหรับเสื้อ — ลายเสื้อ POD และตัวพรีวิวเสื้อขาว/ดำ",
-        web: "สำหรับเว็บ — ผลงานออกแบบและพัฒนาระบบเว็บไซต์",
-        digital: "สินค้าดิจิทัล — หน้า Mockup เตรียมโครงสร้างสำหรับไฟล์/ลิงก์ในอนาคต",
-        creator: "ประวัติสั้นๆ ของผู้ดูแลและพัฒนาพื้นที่ HERZES",
-        contact: "ช่องทางติดต่อโดยตรงสำหรับลูกค้าต่างประเทศ (Email / WhatsApp / IG)",
+        web: "สำหรับเว็บ — ผลงานเว็บไซต์และเว็บแอปพลิเคชัน",
+        digital: "สินค้าดิจิทัล — หน้า Mockup เตรียมโครงสร้างไว้ก่อน",
+        creator: "ประวัติผู้สร้าง HERZES (เปิดดูได้)",
+        contact: "ช่องทางติดต่อโดยตรง (Email • WhatsApp • IG)",
       },
       hero: {
-        badge: "HERZES • THREE SEPARATE SPACES",
-        title: "HERZES แบ่งออกเป็น 3 ส่วนชัดเจน ทั้งร้านเสื้อ งานเว็บ และสินค้าดิจิทัล",
+        kicker: "THREE DISTINCT SPACES UNDER ONE NAME",
+        title: "HERZES — ร้านเสื้อ งานเว็บ และสินค้าดิจิทัล ที่แยกสัดส่วนชัดเจน",
         subtitle:
-          "หน้าหลักสำหรับดูภาพรวมว่า HERZES มีอะไรบ้าง แยกสัดส่วนแต่ละส่วนออกจากกันอย่างเป็นระเบียบ เพื่อให้กดเลือกดูได้ตรงกับสิ่งที่สนใจ",
-        btnTshirt: "Herzes Shop (เสื้อยืด)",
-        btnWeb: "Herzes Web (เว็บไซต์)",
-        btnDigital: "Herzes Digital Product",
+          "หน้าบ้านสำหรับดูภาพรวมว่า HERZES มีอะไรบ้าง แยกแต่ละส่วนออกเป็นของใครของมัน เพื่อให้กดเลือกดูได้ง่ายและไม่ปนกัน",
+        btnTshirt: "เข้าสู่ Herzes Shop",
+        btnWeb: "ดูผลงาน Herzes Web",
+        btnDigital: "ดู Mockup สินค้าดิจิทัล",
+        indexLabel: "01 — 03",
+        indexText: "Shop • Web • Digital Product",
       },
       rooms: {
-        badge: "WHAT'S INSIDE HERZES",
-        title: "3 ส่วนของ HERZES แบ่งเป็นของใครของมันชัดเจน",
-        subtitle:
-          "แต่ละส่วนทำหน้าที่แยกกัน เพื่อความเป็นระเบียบและรองรับการขยายงานในอนาคต",
-        shopTag: "01 • HERZES SHOP",
+        kicker: "CURATED STRUCTURE",
+        title: "3 ส่วนหลักของ HERZES",
+        featuredBadge: "01 • APPAREL & POD STOREFRONT",
         shopTitle: "Herzes Shop",
         shopDesc:
-          "โซนหลักสำหรับงานเสื้อยืดและลายพิมพ์ Print-on-Demand ที่เชื่อมกับหน้าร้านจริง พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
-        shopPoints: [
-          "ลายกราฟิกเสื้อยืดสำหรับงาน POD",
-          "พรีวิวตัวอย่างบนเสื้อสีขาวและสีดำ",
-          "เชื่อมต่อไปยังหน้าร้านสินค้าได้โดยตรง",
-        ],
-        shopCta: "เข้าดู Herzes Shop",
-        webTag: "02 • HERZES WEB",
+          "โซนหลักสำหรับงานเสื้อยืดและลายพิมพ์ Print-on-Demand ที่เชื่อมกับหน้าร้าน พร้อมตัวพรีวิวเสื้อสีขาวและสีดำ",
+        shopHighlight: "White & Black Mockup • 300 DPI POD • Etsy Ready",
+        shopCta: "เปิดหน้า Herzes Shop",
+        webTag: "02 • WEB & SYSTEMS",
         webTitle: "Herzes Web",
         webDesc:
-          "โซนสำหรับงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งเว็บแอปพลิเคชัน ระบบจัดการ และร้านค้าออนไลน์ที่ทำไว้",
-        webPoints: [
-          "ผลงานเว็บไซต์และระบบที่พัฒนาขึ้นจริง",
-          "รองรับการใช้งานหลายขนาดหน้าจอ",
-          "แยกสัดส่วนชัดเจนจากโซนสินค้าหน้าร้าน",
-        ],
-        webCta: "เข้าดู Herzes Web",
-        digitalTag: "03 • HERZES DIGITAL PRODUCT (MOCKUP)",
+          "โซนงานออกแบบและพัฒนาระบบเว็บไซต์ ทั้งระบบจัดการ ร้านค้าออนไลน์ และเว็บแอปพลิเคชัน",
+        webCta: "เปิดหน้า Herzes Web",
+        digitalTag: "03 • DIGITAL MOCKUP",
         digitalTitle: "Herzes Digital Product",
         digitalDesc:
-          "โซนเตรียมโครงสร้างสำหรับสินค้าดิจิทัลของร้าน ทำเป็น Mockup ไว้ก่อนเพื่อจัดหมวดหมู่และรอทยอยเพิ่มของจริง",
-        digitalPoints: [
-          "วางโครง Mockup ไว้ให้เห็นภาพรวมของหมวด",
-          "แยกห้องชัดเจนไม่ปนกับงานอื่น",
-          "พร้อมใส่ลิงก์หรือไฟล์เพิ่มเติมในอนาคต",
-        ],
-        digitalCta: "เปิดดูหน้า Mockup",
+          "หน้า Mockup ที่เตรียมโครงสร้างหมวดสินค้าดิจิทัลไว้ล่วงหน้า รอทยอยเพิ่มลิงก์หรือไฟล์จริงในอนาคต",
+        digitalCta: "เปิดหน้า Mockup",
       },
       creator: {
-        toggleOpen: "ดูประวัติผู้สร้าง",
-        toggleClose: "ซ่อนประวัติผู้สร้าง",
-        badge: "CREATOR",
+        toggleOpen: "ข้อมูลผู้สร้าง HERZES",
+        toggleClose: "ซ่อนข้อมูลผู้สร้าง",
         role: "นักพัฒนาเว็บไซต์ & นักออกแบบกราฟิก (Web Developer & Graphic Designer)",
         name: "ศุภเชษฐ ชัยเลิศ",
         nameEn: "Supached Chailert",
@@ -160,10 +145,9 @@ function App() {
         exp2Desc: "ดูแล Herzes Shop, Herzes Web และเตรียม Herzes Digital Product",
       },
       contact: {
-        badge: "CONTACT & SUPPORT",
-        title: "ติดต่อสอบถาม",
-        subtitle:
-          "มีคำถามเกี่ยวกับสินค้าหรือต้องการพูดคุยเรื่องงาน สามารถติดต่อผ่านช่องทางด้านล่างได้เลย",
+        kicker: "DIRECT CHANNELS",
+        title: "ติดต่อพูดคุยและสอบถาม",
+        subtitle: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้โดยตรง",
         timezone: "Bangkok, Thailand (GMT+7)",
         responseTime: "Usually responds within 24 hrs",
       },
@@ -184,66 +168,51 @@ function App() {
         contact: "Contact",
       },
       navHints: {
-        defaultHome: "Hover any top item to see what each part of HERZES is for",
-        defaultTshirt: "In Herzes Shop — Apparel shop for POD t-shirts & previews",
-        defaultWeb: "In Herzes Web — For websites, web apps & systems",
-        defaultDigital: "In Herzes Digital Product — Mockup layout for upcoming digital items",
-        home: "Overview of all three dedicated parts under HERZES",
-        tshirt: "Shop for t-shirts — POD graphics with white & black shirt previews",
-        web: "For websites — Web design, web apps & full-stack builds",
-        digital: "Digital products — Mockup space prepared for future links or files",
-        creator: "Background of the person behind HERZES",
-        contact: "Direct channels for international inquiries (Email / WhatsApp / IG)",
+        defaultHome: "Hover a menu item to preview each space",
+        defaultTshirt: "Herzes Shop — Apparel shop for POD t-shirts",
+        defaultWeb: "Herzes Web — Websites, web apps & systems",
+        defaultDigital: "Herzes Digital Product — Mockup layout for digital items",
+        home: "Overview of all three spaces under HERZES",
+        tshirt: "Shop for t-shirts — POD graphics & white/black previews",
+        web: "For websites — Web design & full-stack builds",
+        digital: "Digital products — Mockup space prepared for future links",
+        creator: "Background of the creator behind HERZES",
+        contact: "Direct channels (Email • WhatsApp • Instagram)",
       },
       hero: {
-        badge: "HERZES • THREE SEPARATE SPACES",
-        title: "Three Dedicated Parts Under HERZES: Shop, Web & Digital Products",
+        kicker: "THREE DISTINCT SPACES UNDER ONE NAME",
+        title: "HERZES — Shop, Web & Digital Products in Clear Separation",
         subtitle:
-          "An overview hub showing how HERZES is organized into three separate spaces so visitors can see what each part is for at a glance.",
-        btnTshirt: "Herzes Shop (T-Shirts)",
-        btnWeb: "Herzes Web (Websites)",
-        btnDigital: "Herzes Digital Product",
+          "A clean studio & storefront hub showing how HERZES is divided into three dedicated parts so visitors can explore each one without clutter.",
+        btnTshirt: "Enter Herzes Shop",
+        btnWeb: "Explore Herzes Web",
+        btnDigital: "View Digital Mockup",
+        indexLabel: "01 — 03",
+        indexText: "Shop • Web • Digital Product",
       },
       rooms: {
-        badge: "WHAT'S INSIDE HERZES",
-        title: "How the Three Parts of HERZES Are Organized",
-        subtitle:
-          "Each part has its own dedicated space to keep everything clean and easy to navigate.",
-        shopTag: "01 • HERZES SHOP",
+        kicker: "CURATED STRUCTURE",
+        title: "Three Parts of HERZES",
+        featuredBadge: "01 • APPAREL & POD STOREFRONT",
         shopTitle: "Herzes Shop",
         shopDesc:
-          "The t-shirt and Print-on-Demand apparel space connected to the shop, complete with interactive white and black shirt previews.",
-        shopPoints: [
-          "Graphic t-shirt designs for POD",
-          "White & black garment mockup previews",
-          "Connected with shop product listings",
-        ],
-        shopCta: "Explore Herzes Shop",
-        webTag: "02 • HERZES WEB",
+          "Dedicated t-shirt and Print-on-Demand apparel space linked to the shop, with interactive white and black garment previews.",
+        shopHighlight: "White & Black Mockup • 300 DPI POD • Etsy Ready",
+        shopCta: "Open Herzes Shop",
+        webTag: "02 • WEB & SYSTEMS",
         webTitle: "Herzes Web",
         webDesc:
-          "The web development space showcasing custom web applications, management systems, and storefront builds.",
-        webPoints: [
-          "Built web systems & applications",
-          "Responsive layouts across devices",
-          "Separated cleanly from the shop space",
-        ],
-        webCta: "Explore Herzes Web",
-        digitalTag: "03 • HERZES DIGITAL PRODUCT (MOCKUP)",
+          "Dedicated space for web design and development, including management systems, portals, and e-commerce builds.",
+        webCta: "Open Herzes Web",
+        digitalTag: "03 • DIGITAL MOCKUP",
         digitalTitle: "Herzes Digital Product",
         digitalDesc:
-          "A mockup space set up in advance for digital products, organizing categories before real links or files are added.",
-        digitalPoints: [
-          "Structured as a visual mockup first",
-          "Dedicated room apart from shop & web",
-          "Ready for future digital product links",
-        ],
-        digitalCta: "View Digital Mockup",
+          "A mockup space prepared in advance for digital products, organizing categories before live links or files are added.",
+        digitalCta: "Open Mockup",
       },
       creator: {
         toggleOpen: "Creator profile",
         toggleClose: "Hide creator profile",
-        badge: "CREATOR",
         role: "Full-Stack Web Developer & Graphic Designer",
         name: "Supached Chailert",
         nameEn: "ศุภเชษฐ ชัยเลิศ",
@@ -260,10 +229,10 @@ function App() {
         exp2Desc: "Running Herzes Shop, Herzes Web, and Herzes Digital Product mockups.",
       },
       contact: {
-        badge: "CONTACT & SUPPORT",
+        kicker: "DIRECT CHANNELS",
         title: "Get in Touch",
         subtitle:
-          "Have a question about an item or project? Reach out directly via email or WhatsApp.",
+          "Working with international clients. Reach out via email, WhatsApp, or Instagram.",
         timezone: "Bangkok, Thailand (GMT+7)",
         responseTime: "Usually responds within 24 hrs",
       },
@@ -288,9 +257,9 @@ function App() {
 
   return (
     <div className="herzes-app">
-      {/* Navigation Bar + Live Contextual Guide */}
-      <nav className="navbar navbar-expand-lg sticky-top herzes-nav flex-column p-0">
-        <div className="container py-2">
+      {/* Navigation Bar */}
+      <nav className="navbar navbar-expand-lg sticky-top herzes-nav">
+        <div className="container">
           <a
             href="#top"
             className="navbar-brand herzes-brand d-flex align-items-center gap-2"
@@ -411,36 +380,54 @@ function App() {
             </ul>
           </div>
         </div>
+      </nav>
 
-        {/* Contextual Hint Strip */}
-        <div
-          className="w-100 py-1 px-3 text-center small"
+      {/* Floating Companion Pill (Shows Contextual Guidance on Hover / Current Space) */}
+      <div
+        className="d-none d-md-flex align-items-center gap-2 px-3 py-2 rounded-pill shadow-sm"
+        style={{
+          position: "fixed",
+          bottom: "22px",
+          right: "22px",
+          zIndex: 1040,
+          backgroundColor: hoveredNav ? "var(--espresso)" : "rgba(255, 255, 255, 0.94)",
+          color: hoveredNav ? "#fbf7f0" : "var(--espresso)",
+          border: "1px solid var(--border-vintage)",
+          backdropFilter: "blur(10px)",
+          fontSize: "0.78rem",
+          fontWeight: 600,
+          transition: "all 0.22s ease",
+          maxWidth: "360px",
+        }}
+      >
+        <span
+          className="d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
           style={{
-            backgroundColor: hoveredNav ? "var(--terracotta-soft)" : "var(--bg-cream-tint)",
-            borderTop: "1px solid var(--border-vintage)",
-            color: hoveredNav ? "var(--terracotta-dark)" : "var(--text-muted)",
-            fontWeight: hoveredNav ? 600 : 500,
-            transition: "all 0.2s ease",
+            width: "22px",
+            height: "22px",
+            backgroundColor: hoveredNav ? "var(--terracotta)" : "var(--terracotta-soft)",
+            color: hoveredNav ? "#ffffff" : "var(--terracotta)",
+            fontSize: "0.7rem",
           }}
         >
           <i
             className={`fas ${
-              hoveredNav === "tshirt"
+              hoveredNav === "tshirt" || activePage === "tshirt"
                 ? "fa-shirt"
-                : hoveredNav === "web"
+                : hoveredNav === "web" || activePage === "web"
                 ? "fa-laptop-code"
-                : hoveredNav === "digital"
+                : hoveredNav === "digital" || activePage === "digital"
                 ? "fa-layer-group"
                 : hoveredNav === "creator"
                 ? "fa-user"
                 : hoveredNav === "contact"
                 ? "fa-envelope"
-                : "fa-compass"
-            } me-2`}
+                : "fa-sparkles"
+            }`}
           ></i>
-          <span>{getActiveHintText()}</span>
-        </div>
-      </nav>
+        </span>
+        <span className="text-truncate">{getActiveHintText()}</span>
+      </div>
 
       {/* Page Router */}
       {activePage === "web" && (
@@ -463,24 +450,17 @@ function App() {
 
       {activePage === "home" && (
         <>
-          {/* Hero Section */}
+          {/* Editorial Hero Split */}
           <header id="top" className="herzes-hero">
             <div className="container">
-              <div className="hero-frame text-center" data-aos="fade-up">
-                <div className="row justify-content-center">
-                  <div className="col-lg-10">
-                    <img
-                      src="herzes-logo.png"
-                      alt="HERZES Emblem"
-                      className="hero-logo-emblem mb-3"
-                    />
-                    <div>
-                      <span className="eyebrow-badge">{t.hero.badge}</span>
-                    </div>
+              <div className="hero-frame" data-aos="fade-up">
+                <div className="row g-4 align-items-center">
+                  <div className="col-lg-8 text-center text-lg-start">
+                    <span className="eyebrow-badge">{t.hero.kicker}</span>
                     <h1 className="hero-title mt-3">{t.hero.title}</h1>
-                    <p className="hero-subtitle mx-auto mt-3">{t.hero.subtitle}</p>
+                    <p className="hero-subtitle mt-3 mb-0">{t.hero.subtitle}</p>
 
-                    <div className="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-1">
+                    <div className="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 mt-4 pt-1">
                       <button
                         type="button"
                         onClick={() => navigateToPage("tshirt")}
@@ -507,59 +487,85 @@ function App() {
                       </button>
                     </div>
                   </div>
+
+                  <div className="col-lg-4 text-center">
+                    <div
+                      className="p-4 rounded-4 mx-auto"
+                      style={{
+                        maxWidth: "280px",
+                        backgroundColor: "rgba(255, 255, 255, 0.85)",
+                        border: "1px solid var(--border-vintage)",
+                      }}
+                    >
+                      <img
+                        src="herzes-logo.png"
+                        alt="HERZES Emblem"
+                        className="hero-logo-emblem mb-3"
+                      />
+                      <div
+                        className="small fw-bold"
+                        style={{
+                          color: "var(--terracotta)",
+                          letterSpacing: "0.14em",
+                        }}
+                      >
+                        {t.hero.indexLabel}
+                      </div>
+                      <div className="small fw-semibold mt-1" style={{ color: "var(--espresso)" }}>
+                        {t.hero.indexText}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </header>
 
           <main>
-            {/* Three Dedicated Parts of HERZES */}
-            <section className="studio-section pt-4">
+            {/* Asymmetric 3-Part Editorial Grid (1 Featured Shop + 2 Secondary Spaces) */}
+            <section className="studio-section pt-3">
               <div className="container">
-                <div className="text-center mb-5" data-aos="fade-up">
-                  <span className="eyebrow-badge">{t.rooms.badge}</span>
-                  <h2 className="section-title mt-2">{t.rooms.title}</h2>
-                  <p className="mx-auto" style={{ maxWidth: "640px" }}>
-                    {t.rooms.subtitle}
-                  </p>
+                <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2" data-aos="fade-up">
+                  <div>
+                    <span className="eyebrow-badge">{t.rooms.kicker}</span>
+                    <h2 className="section-title mt-2 mb-0">{t.rooms.title}</h2>
+                  </div>
+                  <div className="small text-muted">{t.hero.indexText}</div>
                 </div>
 
-                <div className="row g-4">
-                  {/* 01: Herzes Shop */}
-                  <div className="col-lg-4" data-aos="fade-up">
-                    <div className="room-portal-card h-100 d-flex flex-column">
-                      <div className="mb-3">
-                        <span className="room-number-pill room-pill-tshirt">
-                          <i className="fas fa-shirt"></i>
-                          {t.rooms.shopTag}
-                        </span>
-                      </div>
+                {/* Featured 01: Herzes Shop */}
+                <div className="room-portal-card mb-4" data-aos="fade-up">
+                  <div className="row g-4 align-items-center">
+                    <div className="col-lg-8">
+                      <span className="room-number-pill room-pill-tshirt mb-3">
+                        <i className="fas fa-shirt"></i>
+                        {t.rooms.featuredBadge}
+                      </span>
                       <h3 className="room-card-title">{t.rooms.shopTitle}</h3>
-                      <p>{t.rooms.shopDesc}</p>
-
-                      <ul className="mb-4" style={{ paddingLeft: "18px" }}>
-                        {t.rooms.shopPoints.map((pt, idx) => (
-                          <li key={idx} className="mb-1">
-                            {pt}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div className="mt-auto">
-                        <button
-                          type="button"
-                          onClick={() => navigateToPage("tshirt")}
-                          className="btn btn-terracotta w-100"
-                        >
-                          <span>{t.rooms.shopCta}</span>
-                          <i className="fas fa-arrow-right ms-2"></i>
-                        </button>
+                      <p className="mb-2">{t.rooms.shopDesc}</p>
+                      <div
+                        className="small fw-semibold"
+                        style={{ color: "var(--terracotta)" }}
+                      >
+                        {t.rooms.shopHighlight}
                       </div>
                     </div>
+                    <div className="col-lg-4 text-lg-end">
+                      <button
+                        type="button"
+                        onClick={() => navigateToPage("tshirt")}
+                        className="btn btn-terracotta w-100"
+                      >
+                        <span>{t.rooms.shopCta}</span>
+                        <i className="fas fa-arrow-right ms-2"></i>
+                      </button>
+                    </div>
                   </div>
+                </div>
 
-                  {/* 02: Herzes Web */}
-                  <div className="col-lg-4" data-aos="fade-up">
+                {/* Secondary Row: 02 Herzes Web & 03 Herzes Digital Product */}
+                <div className="row g-4">
+                  <div className="col-md-6" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
                       <div className="mb-3">
                         <span className="room-number-pill room-pill-web">
@@ -568,16 +574,7 @@ function App() {
                         </span>
                       </div>
                       <h3 className="room-card-title">{t.rooms.webTitle}</h3>
-                      <p>{t.rooms.webDesc}</p>
-
-                      <ul className="mb-4" style={{ paddingLeft: "18px" }}>
-                        {t.rooms.webPoints.map((pt, idx) => (
-                          <li key={idx} className="mb-1">
-                            {pt}
-                          </li>
-                        ))}
-                      </ul>
-
+                      <p className="mb-4">{t.rooms.webDesc}</p>
                       <div className="mt-auto">
                         <button
                           type="button"
@@ -591,8 +588,7 @@ function App() {
                     </div>
                   </div>
 
-                  {/* 03: Herzes Digital Product (Mockup) */}
-                  <div className="col-lg-4" data-aos="fade-up">
+                  <div className="col-md-6" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
                       <div className="mb-3">
                         <span className="room-number-pill room-pill-web">
@@ -601,16 +597,7 @@ function App() {
                         </span>
                       </div>
                       <h3 className="room-card-title">{t.rooms.digitalTitle}</h3>
-                      <p>{t.rooms.digitalDesc}</p>
-
-                      <ul className="mb-4" style={{ paddingLeft: "18px" }}>
-                        {t.rooms.digitalPoints.map((pt, idx) => (
-                          <li key={idx} className="mb-1">
-                            {pt}
-                          </li>
-                        ))}
-                      </ul>
-
+                      <p className="mb-4">{t.rooms.digitalDesc}</p>
                       <div className="mt-auto">
                         <button
                           type="button"
@@ -631,9 +618,9 @@ function App() {
             <section id="contact" className="studio-section pt-2">
               <div className="container">
                 <div className="contact-banner text-center" data-aos="fade-up">
-                  <span className="eyebrow-badge">{t.contact.badge}</span>
+                  <span className="eyebrow-badge">{t.contact.kicker}</span>
                   <h2 className="section-title mt-2">{t.contact.title}</h2>
-                  <p className="mx-auto mb-3" style={{ maxWidth: "580px" }}>
+                  <p className="mx-auto mb-3" style={{ maxWidth: "560px" }}>
                     {t.contact.subtitle}
                   </p>
 
@@ -690,7 +677,7 @@ function App() {
               </div>
             </section>
 
-            {/* Quiet Creator Profile (Without Tools & Technologies) */}
+            {/* Quiet Creator Profile (Original Details Without Tools & Tech) */}
             <section id="creator-note" className="py-4">
               <div className="container text-center">
                 <button

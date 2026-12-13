@@ -506,9 +506,8 @@ body {
   opacity: 1;
   transform: translate(-50%, 4px) scale(1);
 }
-
 .herzes-upward-img {
-  width: 64px;
+  width: 42px; /* ลดหรือเพิ่มความกว้างรูปตรงนี้ เช่น 36px, 42px, 48px */
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 12px rgba(35, 26, 22, 0.2));

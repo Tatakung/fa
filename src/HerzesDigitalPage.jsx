@@ -10,8 +10,8 @@ const digitalMockups = [
       en: "UI & Layout Template Pack (Mockup)",
     },
     desc: {
-      th: "ตัวอย่างการ์ดสำหรับวางเทมเพลตหน้าเว็บ โมดอล หรือเลย์เอาต์พร้อมใช้งาน เดี๋ยวค่อยอัปโหลดไฟล์หรือลิงก์จริงมาใส่ทีหลัง",
-      en: "Placeholder card for web layouts, UI components, or ready-to-use templates. Real assets and links can be added later.",
+      th: "ตัวอย่างการ์ดสำหรับวางเทมเพลตหน้าเว็บหรือเลย์เอาต์พร้อมใช้งาน เดี๋ยวค่อยอัปโหลดไฟล์หรือลิงก์จริงมาใส่ทีหลัง",
+      en: "Placeholder card for web layouts or ready-to-use templates. Real assets and links can be added later.",
     },
     tags: ["Mockup Preview", "Templates", "Coming Soon"],
     actionUrl: "",
@@ -53,11 +53,11 @@ function HerzesDigitalPage({ lang, onNavigate }) {
     th: {
       backHome: "กลับหน้าหลัก",
       goWeb: "Herzes Web",
-      goShop: "Herzes Shop",
+      goShop: "Herzes Shop (T-Shirt)",
       badge: "ROOM 03 • HERZES DIGITAL PRODUCT (MOCKUP)",
       title: "Herzes Digital Product — หน้า Mockup สินค้าดิจิทัล",
       subtitle:
-        "หน้าจำลอง (Mockup) สำหรับจัดหมวดหมู่สินค้าดิจิทัลแยกจากงานเว็บและงานเสื้อ เพื่อวางโครงสร้างและดูความน่าเชื่อถือก่อนนำลิงก์หรือไฟล์จริงมาใส่",
+        "หน้าจำลอง (Mockup) สำหรับจัดหมวดหมู่สินค้าดิจิทัลแยกจากงานเว็บและงานเสื้อ เพื่อวางโครงสร้างและดูภาพรวมก่อนนำลิงก์หรือไฟล์จริงมาใส่",
       note: "สถานะปัจจุบัน: Mockup โครงสร้างหน้าเว็บ — สามารถแก้ไขชื่อ รายละเอียด และลิงก์ในไฟล์ HerzesDigitalPage.jsx ได้ทุกเมื่อ",
       pendingBtn: "รอเชื่อมต่อลิงก์ / ไฟล์จริง (Mockup)",
       openBtn: "เปิดดูสินค้าดิจิทัล",
@@ -65,7 +65,7 @@ function HerzesDigitalPage({ lang, onNavigate }) {
     en: {
       backHome: "Back to Home",
       goWeb: "Herzes Web",
-      goShop: "Herzes Shop",
+      goShop: "Herzes Shop (T-Shirt)",
       badge: "ROOM 03 • HERZES DIGITAL PRODUCT (MOCKUP)",
       title: "Herzes Digital Product — Digital Products Mockup",
       subtitle:

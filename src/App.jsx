@@ -52,6 +52,9 @@ function App() {
         founder: "ผู้จัดทำ",
         contact: "ติดต่อ",
       },
+
+
+      
       hero: {
         badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
         title: "พื้นที่รวบรวมผลงานออกแบบเว็บไซต์ และงานออกแบบลายเสื้อสำหรับ POD",

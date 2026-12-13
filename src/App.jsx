@@ -711,9 +711,9 @@ function App() {
                       <span>shopherzes@gmail.com</span>
                     </a>
                     <a href="tel:+66993984272" className="contact-pill-btn">
-                      <i className="fas fa-phone"></i>
-                      <span>099-398-4272</span>
-                    </a>
+  <i className="fas fa-phone"></i>
+  <span>+66 99-398-4272</span>
+</a>
                     <a
                       href="https://line.me/ti/p/~supached111"
                       target="_blank"

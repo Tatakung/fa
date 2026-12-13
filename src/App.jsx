@@ -7,7 +7,6 @@ function App() {
   const [lang, setLang] = useState("en"); // เริ่มต้นเป็นภาษาอังกฤษ
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt"
 
-  
   useEffect(() => {
     document.title = "HERZES";
   }, []);
@@ -52,9 +51,6 @@ function App() {
         founder: "ผู้จัดทำ",
         contact: "ติดต่อ",
       },
-
-
-      
       hero: {
         badge: "HERZES CREATIVE STUDIO & PORTFOLIO",
         title: "พื้นที่รวบรวมผลงานออกแบบเว็บไซต์ และงานออกแบบลายเสื้อสำหรับ POD",
@@ -488,7 +484,7 @@ function App() {
                           <i className="fab fa-facebook-f"></i>
                         </a>
                         <a
-                          href="https://www.tiktok.com/@italers."
+                          href="https://www.tiktok.com/@italers"
                           target="_blank"
                           rel="noreferrer"
                           className="social-icon-btn"
@@ -497,8 +493,6 @@ function App() {
                           <i className="fab fa-tiktok"></i>
                         </a>
                         
-                          
-                        </a>
                       </div>
                     </div>
 
@@ -636,7 +630,7 @@ function App() {
                   </p>
 
                   <div className="d-flex justify-content-center flex-wrap gap-3 mt-4">
-                    <a href="mailto:supached.tata@gmail.com" className="contact-pill-btn">
+                    <a href="mailto:shopherzes@gmail.com" className="contact-pill-btn">
                       <i className="fas fa-envelope"></i>
                       <span>supached.tata@gmail.com</span>
                     </a>

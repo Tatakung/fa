@@ -7,6 +7,7 @@ function App() {
   const [lang, setLang] = useState("en"); // เริ่มต้นเป็นภาษาอังกฤษ
   const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt"
 
+  
   useEffect(() => {
     document.title = "HERZES";
   }, []);

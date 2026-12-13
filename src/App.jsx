@@ -4,12 +4,6 @@ import HerzesWebPage from "./HerzesWebPage";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 
-const POINTING_WOMAN_IMG =
-  "/%E0%B8%AB%E0%B8%8D%E0%B8%B4%E0%B8%87%E0%B8%A7%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%88%E0%B8%8A%E0%B8%B5%E0%B9%89%E0%B8%82%E0%B8%B6%E0%B9%89%E0%B8%99%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%87%E0%B8%B2%E0%B8%A8%E0%B8%87%E0%B8%B2%E0%B8%A1.png".replace(
-    "%E0%B8%8A%E0%B8%B2%E0%B8%A8%E0%B8%AA%E0%B8%87%E0%B8%B2%E0%B8%A1",
-    "%E0%B8%AA%E0%B8%87%E0%B8%B2%E0%B8%A3%E0%B8%A1"
-  );
-
 function PointingWomanUpward({ visible }) {
   return (
     <span
@@ -47,7 +41,7 @@ function KineticLabel({ text }) {
 
 function App() {
   const [lang, setLang] = useState("en");
-  const [activePage, setActivePage] = useState("home"); // "home" | "web" | "tshirt" | "digital"
+  const [activePage, setActivePage] = useState("home");
   const [showCreatorInfo, setShowCreatorInfo] = useState(false);
   const [hoveredKey, setHoveredKey] = useState(null);
 
@@ -271,7 +265,6 @@ function App() {
 
   return (
     <div className="herzes-app">
-      {/* Navigation Bar */}
       <nav className="navbar navbar-expand-lg sticky-top herzes-nav">
         <div className="container">
           <a
@@ -393,7 +386,6 @@ function App() {
         </div>
       </nav>
 
-      {/* Page Router */}
       {activePage === "web" && (
         <main>
           <HerzesWebPage lang={lang} onNavigate={navigateToPage} />
@@ -414,7 +406,6 @@ function App() {
 
       {activePage === "home" && (
         <>
-          {/* Editorial Hero Split */}
           <header id="top" className="herzes-hero">
             <div className="container">
               <div className="hero-frame" data-aos="fade-up">
@@ -498,7 +489,6 @@ function App() {
           </header>
 
           <main>
-            {/* Asymmetric 3-Part Editorial Grid */}
             <section className="studio-section pt-3">
               <div className="container">
                 <div
@@ -512,7 +502,6 @@ function App() {
                   <div className="small text-muted">{t.hero.indexText}</div>
                 </div>
 
-                {/* Featured 01: Herzes Shop */}
                 <div className="room-portal-card mb-4" data-aos="fade-up">
                   <div className="row g-4 align-items-center">
                     <div className="col-lg-8">
@@ -546,7 +535,6 @@ function App() {
                   </div>
                 </div>
 
-                {/* Secondary Row: 02 Herzes Web & 03 Herzes Digital Product */}
                 <div className="row g-4">
                   <div className="col-md-6" data-aos="fade-up">
                     <div className="room-portal-card h-100 d-flex flex-column">
@@ -605,7 +593,6 @@ function App() {
               </div>
             </section>
 
-            {/* Contact Section */}
             <section id="contact" className="studio-section pt-2">
               <div className="container">
                 <div className="contact-banner text-center" data-aos="fade-up">
@@ -683,7 +670,6 @@ function App() {
               </div>
             </section>
 
-            {/* Quiet Creator Profile */}
             <section id="creator-note" className="py-4">
               <div className="container text-center">
                 <span className="herzes-hover-wrapper">
@@ -841,7 +827,6 @@ function App() {
         </>
       )}
 
-      {/* Footer */}
       <footer className="herzes-footer">
         <div className="container">
           <div className="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
@@ -867,4 +852,3 @@ function App() {
 }
 
 export default App;
-

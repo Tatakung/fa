@@ -1,7 +1,20 @@
 import React, { useState, useEffect } from "react";
 import {
-  ArrowRight, ArrowUpRight, Check, Clock, Globe, Mail, MessageCircle,
-  Instagram, Menu, X, User, GraduationCap, Briefcase, Minus, Plus,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Clock,
+  Globe,
+  Mail,
+  MessageCircle,
+  Instagram,
+  Menu,
+  X,
+  User,
+  GraduationCap,
+  Briefcase,
+  Minus,
+  Plus,
 } from "lucide-react";
 import "./App.css";
 import { KineticText, HerzesLogoImage, LOGO_SRC } from "./HerzesBrandMarks";
@@ -17,7 +30,7 @@ export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    document.title = "HERZES — Editorial Flagship";
+    document.title = "HERZES";
     let link = document.querySelector("link[rel~='icon']");
     if (!link) {
       link = document.createElement("link");
@@ -57,54 +70,144 @@ export default function App() {
 
   const copy = {
     en: {
-      brand: "HERZES", indexMeta: "US & EU EDITION",
-      nav: { home: "Index", shop: "Herzes Shop", web: "Herzes Web", digital: "Digital", creator: "Creator", contact: "Contact" },
+      brand: "HERZES",
+      nav: {
+        home: "Overview",
+        shop: "Herzes Shop",
+        web: "Herzes Web",
+        digital: "Digital",
+        creator: "About",
+        contact: "Contact",
+      },
       hero: {
-        eyebrow: "ISSUE 01 — INTERNATIONAL BRAND & SYSTEMS HOUSE",
-        headline: "Quietly authoritative craft across apparel, software, and digital goods.",
-        sub: "Engineered in Bangkok for clients and collectors across the United States and Europe. Three disciplined pillars under one house mark.",
-        ctaPrimary: "Explore Herzes Shop", ctaSecondary: "View Web Engineering",
-        captionLeft: "FIG. 01 — CLASSIC NAVY & CHAMPAGNE GOLD", captionRight: "HERZES ARCHIVE",
+        eyebrow: "STUDIO & ARCHIVE",
+        headline: "Custom websites, apparel drops, and digital products.",
+        sub: "Three focused practices under HERZES: commissioned web development, Print-on-Demand apparel for Etsy and Printify, and ready-to-use digital goods.",
+        ctaPrimary: "Explore Herzes Shop",
+        ctaSecondary: "View Herzes Web",
+        captionLeft: "HERZES EMBLEM",
+        captionRight: "THREE PRACTICES",
       },
       pillars: {
-        eyebrow: "THREE PILLARS", title: "Selected Divisions",
-        p1: { num: "01", name: "Herzes Shop", tag: "POD APPAREL • ETSY × PRINTIFY", desc: "300 DPI graphic t-shirts with dual-tone garment previews in ivory white and classic navy.", cta: "Enter Shop" },
-        p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & COMMERCE", desc: "Production web applications, rental ERP suites, grant portals, and API-driven storefronts.", cta: "View Case Studies" },
-        p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "Structured digital archive for UI layouts, math worksheets, and operational kits.", cta: "Open Archive" },
+        eyebrow: "WHAT WE DO",
+        title: "Core Offerings",
+        p1: {
+          num: "01",
+          name: "Herzes Shop",
+          tag: "ETSY • PRINTIFY",
+          desc: "Graphic t-shirt concepts and Print-on-Demand designs made for international storefronts.",
+          cta: "Open Shop",
+        },
+        p2: {
+          num: "02",
+          name: "Herzes Web",
+          tag: "WEB BUILDS",
+          desc: "Tailored websites, business portals, and online stores built for clean performance.",
+          cta: "See Projects",
+        },
+        p3: {
+          num: "03",
+          name: "Digital Product",
+          tag: "TEMPLATES • SHEETS",
+          desc: "Downloadable templates, printable worksheets, and practical digital kits.",
+          cta: "Browse Digital",
+        },
       },
-      contact: { eyebrow: "DIRECT INQUIRIES", title: "Commission & Trade Desk", sub: "Direct communication for US & European partners, custom web builds, and wholesale inquiries.", tz: "Bangkok (GMT+7)", sla: "Response < 24h", copy: "Copy", copied: "Copied" },
+      contact: {
+        eyebrow: "GET IN TOUCH",
+        title: " Inquiries & Commissions",
+        sub: "Reach out for custom web builds, collaborations, or store inquiries.",
+        tz: "GMT+7",
+        sla: "Replies within 24h",
+        copy: "Copy",
+        copied: "Copied",
+      },
       creator: {
-        toggleOpen: "Creator Dossier — Supached Chailert", toggleClose: "Close Creator Dossier",
-        role: "Full-Stack Web Developer & Graphic Designer", name: "Supached Chailert", nameAlt: "ศุภเชษฐ ชัยเลิศ",
-        bio: "Bridging software architecture and graphic design across HERZES — covering Herzes Shop, Herzes Web, and Herzes Digital Product.",
-        eduLabel: "Education", degree: "B.Sc. Information Technology (IT)", track: "Business Intelligence Technology Track", school: "College of Computing, Khon Kaen University",
-        expLabel: "Experience", exp1: "Programmer (Full-Time)", exp1Sub: "Web applications & enterprise information systems", exp2: "Creator @ HERZES", exp2Sub: "Herzes Shop, Herzes Web & Digital Archive",
+        toggleOpen: "Founder Profile — Supached Chailert",
+        toggleClose: "Hide Founder Profile",
+        role: "Web Developer & Graphic Designer",
+        name: "Supached Chailert",
+        bio: "Founder behind HERZES, working across custom web development, Print-on-Demand apparel, and digital products.",
+        eduLabel: "Education",
+        degree: "B.Sc. Information Technology",
+        track: "Business Intelligence Track",
+        school: "Khon Kaen University",
+        expLabel: "Practice",
+        exp1: "Software & Web Development",
+        exp1Sub: "Production web apps and portals",
+        exp2: "HERZES",
+        exp2Sub: "Apparel graphics, web builds & digital goods",
       },
       footer: "All rights reserved.",
     },
     th: {
-      brand: "HERZES", indexMeta: "ฉบับสากล US & EU",
-      nav: { home: "หน้าหลัก", shop: "Herzes Shop", web: "Herzes Web", digital: "Digital", creator: "ผู้สร้าง", contact: "ติดต่อ" },
+      brand: "HERZES",
+      nav: {
+        home: "ภาพรวม",
+        shop: "Herzes Shop",
+        web: "Herzes Web",
+        digital: "Digital",
+        creator: "ผู้สร้าง",
+        contact: "ติดต่อ",
+      },
       hero: {
-        eyebrow: "ฉบับที่ 01 — แบรนด์และระบบดิจิทัลระดับสากล",
-        headline: "ความประณีตที่เรียบขรึม ทั้งเสื้อผ้า ระบบเว็บ และสินค้าดิจิทัล",
-        sub: "พัฒนาจากกรุงเทพฯ เพื่อลูกค้าในสหรัฐอเมริกาและยุโรป รวม 3 แกนหลักไว้ภายใต้เอกลักษณ์เดียว",
-        ctaPrimary: "เข้าสู่ Herzes Shop", ctaSecondary: "ดูผลงาน Herzes Web",
-        captionLeft: "ภาพที่ 01 — กรมท่าคลาสสิกและทองแชมเปญ", captionRight: "คลังผลงาน HERZES",
+        eyebrow: "สตูดิโอและคลังผลงาน",
+        headline: "รับทำเว็บไซต์ ลายเสื้อ POD และสินค้าดิจิทัล",
+        sub: "รวม 3 งานหลักภายใต้ HERZES ทั้งรับทำเว็บไซต์ ออกแบบลายเสื้อ POD บน Etsy/Printify และสินค้าดิจิทัลพร้อมใช้",
+        ctaPrimary: "ดู Herzes Shop",
+        ctaSecondary: "ดู Herzes Web",
+        captionLeft: "ตราสัญลักษณ์ HERZES",
+        captionRight: "3 หมวดหลัก",
       },
       pillars: {
-        eyebrow: "3 แกนหลัก", title: "หมวดหมู่หลักของแบรนด์",
-        p1: { num: "01", name: "Herzes Shop", tag: "เสื้อ POD • ETSY × PRINTIFY", desc: "ลายเสื้อ 300 DPI พร้อมพรีวิวสลับเสื้อสีขาวและสีกรมท่า", cta: "เข้าสู่ร้านเสื้อ" },
-        p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & E-COMMERCE", desc: "ระบบเว็บที่ใช้งานจริง ทั้ง ERP ร้านเช่าชุด ระบบยื่นคำร้อง และอีคอมเมิร์ซ", cta: "ดูผลงานเว็บไซต์" },
-        p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "โครงสร้างสินค้าดิจิทัลสำหรับเทมเพลต ใบงาน และชุดคู่มือ", cta: "เปิดหน้า Digital" },
+        eyebrow: "ขอบเขตงาน",
+        title: "หมวดหมู่หลัก",
+        p1: {
+          num: "01",
+          name: "Herzes Shop",
+          tag: "ETSY • PRINTIFY",
+          desc: "ออกแบบลายเสื้อผ้า POD สำหรับร้านค้าบน Etsy และ Printify",
+          cta: "เข้าสู่ร้านเสื้อ",
+        },
+        p2: {
+          num: "02",
+          name: "Herzes Web",
+          tag: "รับทำเว็บ",
+          desc: "รับออกแบบและพัฒนาระบบเว็บไซต์ พอร์ทัล และร้านค้าออนไลน์",
+          cta: "ดูผลงานเว็บ",
+        },
+        p3: {
+          num: "03",
+          name: "Digital Product",
+          tag: "เทมเพลต • ใบงาน",
+          desc: "เทมเพลต ใบงานแบบพิมพ์ได้ และชุดสินค้าดิจิทัล",
+          cta: "เปิดหน้า Digital",
+        },
       },
-      contact: { eyebrow: "ช่องทางติดต่อโดยตรง", title: "ติดต่อและสอบถามงาน", sub: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้ทันที", tz: "กรุงเทพฯ (GMT+7)", sla: "ตอบกลับภายใน 24 ชม.", copy: "คัดลอก", copied: "คัดลอกแล้ว" },
+      contact: {
+        eyebrow: "ติดต่อโดยตรง",
+        title: "สอบถามงานและสั่งทำ",
+        sub: "ติดต่อพูดคุยเรื่องทำเว็บ งานออกแบบ หรือสอบถามสินค้าได้โดยตรง",
+        tz: "GMT+7",
+        sla: "ตอบกลับภายใน 24 ชม.",
+        copy: "คัดลอก",
+        copied: "คัดลอกแล้ว",
+      },
       creator: {
-        toggleOpen: "ข้อมูลผู้สร้าง — ศุภเชษฐ ชัยเลิศ", toggleClose: "ซ่อนข้อมูลผู้สร้าง",
-        role: "นักพัฒนาเว็บไซต์และนักออกแบบกราฟิก", name: "ศุภเชษฐ ชัยเลิศ", nameAlt: "Supached Chailert",
-        bio: "ดูแลทั้งงานพัฒนาระบบและกราฟิกภายใต้ HERZES ครบทั้ง Herzes Shop, Herzes Web และ Herzes Digital Product",
-        eduLabel: "การศึกษา", degree: "วท.บ. เทคโนโลยีสารสนเทศ (IT)", track: "แขนงเทคโนโลยีสารสนเทศทางธุรกิจ (BI)", school: "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
-        expLabel: "ประสบการณ์", exp1: "Programmer (Full-Time)", exp1Sub: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน", exp2: "Creator @ HERZES", exp2Sub: "ดูแล Herzes Shop, Herzes Web และ Digital Product",
+        toggleOpen: "ข้อมูลผู้สร้าง — ศุภเชษฐ ชัยเลิศ",
+        toggleClose: "ซ่อนข้อมูลผู้สร้าง",
+        role: "นักพัฒนาเว็บและนักออกแบบกราฟิก",
+        name: "ศุภเชษฐ ชัยเลิศ",
+        bio: "ผู้ดูแล HERZES ทั้งงานรับทำเว็บไซต์ ลายเสื้อ POD และสินค้าดิจิทัล",
+        eduLabel: "การศึกษา",
+        degree: "วท.บ. เทคโนโลยีสารสนเทศ",
+        track: "แขนงเทคโนโลยีสารสนเทศทางธุรกิจ",
+        school: "มหาวิทยาลัยขอนแก่น",
+        expLabel: "การทำงาน",
+        exp1: "พัฒนาเว็บและระบบงาน",
+        exp1Sub: "เว็บแอปพลิเคชันและระบบใช้งานจริง",
+        exp2: "HERZES",
+        exp2Sub: "ลายเสื้อ POD งานเว็บ และสินค้าดิจิทัล",
       },
       footer: "สงวนลิขสิทธิ์",
     },
@@ -116,8 +219,7 @@ export default function App() {
         <div className="hz-container hz-header-inner">
           <button type="button" className="hz-brand-btn" onClick={() => navigateTo("home")}>
             <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" className="hz-brand-logo" />
-            <KineticText text={copy.brand} as="span" variant="lift" className="hz-brand-title" />
-            <span className="hz-brand-meta">{copy.indexMeta}</span>
+            <KineticText text={copy.brand} as="span" className="hz-brand-title" />
           </button>
 
           <nav className="hz-nav">
@@ -127,20 +229,38 @@ export default function App() {
               { id: "web", label: copy.nav.web },
               { id: "digital", label: copy.nav.digital },
             ].map((item) => (
-              <button key={item.id} type="button" className={`hz-nav-btn ${activePage === item.id ? "is-active" : ""}`} onClick={() => navigateTo(item.id)}>
-                <KineticText text={item.label} variant="lift" />
+              <button
+                key={item.id}
+                type="button"
+                className={`hz-nav-btn ${activePage === item.id ? "is-active" : ""}`}
+                onClick={() => navigateTo(item.id)}
+              >
+                <KineticText text={item.label} />
               </button>
             ))}
-            <button type="button" className="hz-nav-btn" onClick={openCreatorProfile}><KineticText text={copy.nav.creator} variant="lift" /></button>
-            <button type="button" className="hz-nav-btn" onClick={() => scrollToSection("contact-desk")}><KineticText text={copy.nav.contact} variant="lift" /></button>
+            <button type="button" className="hz-nav-btn" onClick={openCreatorProfile}>
+              <KineticText text={copy.nav.creator} />
+            </button>
+            <button type="button" className="hz-nav-btn" onClick={() => scrollToSection("contact-desk")}>
+              <KineticText text={copy.nav.contact} />
+            </button>
           </nav>
 
           <div className="hz-controls">
             <div className="hz-lang">
-              <button type="button" className={lang === "en" ? "is-active" : ""} onClick={() => setLang("en")}>EN</button>
-              <button type="button" className={lang === "th" ? "is-active" : ""} onClick={() => setLang("th")}>TH</button>
+              <button type="button" className={lang === "en" ? "is-active" : ""} onClick={() => setLang("en")}>
+                EN
+              </button>
+              <button type="button" className={lang === "th" ? "is-active" : ""} onClick={() => setLang("th")}>
+                TH
+              </button>
             </div>
-            <button type="button" className="hz-menu-btn" onClick={() => setMobileMenuOpen((v) => !v)} aria-label="Menu">
+            <button
+              type="button"
+              className="hz-menu-btn"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Menu"
+            >
               {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
@@ -165,33 +285,49 @@ export default function App() {
               <div className="hz-container hz-hero-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>
                 <div className="hz-hero-left">
                   <div>
-                    <div className="hz-eyebrow"><span className="hz-eyebrow-dot" />{copy.hero.eyebrow}</div>
-                    <h1 className="hz-hero-title"><KineticText text={copy.hero.headline} variant="lift" staggerMs={12} maxDelayMs={240} /></h1>
+                    <div className="hz-eyebrow">
+                      <span className="hz-eyebrow-dot" />
+                      {copy.hero.eyebrow}
+                    </div>
+                    <h1 className="hz-hero-title">
+                      <KineticText text={copy.hero.headline} staggerMs={14} maxDelayMs={240} />
+                    </h1>
                     <p className="hz-hero-sub">{copy.hero.sub}</p>
                   </div>
                   <div className="hz-hero-actions">
                     <button type="button" className="hz-btn-primary" onClick={() => navigateTo("tshirt")}>
-                      <KineticText text={copy.hero.ctaPrimary} variant="lift" />
+                      <KineticText text={copy.hero.ctaPrimary} />
                       <ArrowRight size={16} color="#D4AF37" />
                     </button>
                     <button type="button" className="hz-btn-outline" onClick={() => navigateTo("web")}>
-                      <KineticText text={copy.hero.ctaSecondary} variant="lift" />
+                      <KineticText text={copy.hero.ctaSecondary} />
                       <ArrowUpRight size={16} />
                     </button>
                   </div>
                 </div>
                 <div className="hz-hero-right">
-                  <div className="hz-plate-top"><span>{copy.hero.captionLeft}</span><span>01/03</span></div>
-                  <div className="hz-plate-box"><HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" /></div>
-                  <div className="hz-plate-bottom"><span>{copy.hero.captionRight}</span><span style={{ color: "#D4AF37" }}>SHOP • WEB • DIGITAL</span></div>
+                  <div className="hz-plate-top">
+                    <span>{copy.hero.captionLeft}</span>
+                    <span>01/03</span>
+                  </div>
+                  <div className="hz-plate-box">
+                    <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" />
+                  </div>
+                  <div className="hz-plate-bottom">
+                    <span>{copy.hero.captionRight}</span>
+                    <span style={{ color: "#9E7B1E", fontWeight: 600 }}>SHOP • WEB • DIGITAL</span>
+                  </div>
                 </div>
               </div>
             </section>
 
             <section>
               <div className="hz-container hz-section-head">
-                <div><div className="hz-kicker">{copy.pillars.eyebrow}</div><h2 className="hz-section-title">{copy.pillars.title}</h2></div>
-                <div style={{ fontSize: 11, letterSpacing: "0.18em", opacity: 0.55 }}>01 — 03 INDEX</div>
+                <div>
+                  <div className="hz-kicker">{copy.pillars.eyebrow}</div>
+                  <h2 className="hz-section-title">{copy.pillars.title}</h2>
+                </div>
+                <div style={{ fontSize: 11, letterSpacing: "0.18em", opacity: 0.55 }}>01 — 03</div>
               </div>
               <div className="hz-container hz-pillars-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>
                 {[
@@ -201,11 +337,19 @@ export default function App() {
                 ].map(({ data, page }) => (
                   <article key={data.num} className="hz-pillar-card" onClick={() => navigateTo(page)}>
                     <div>
-                      <div className="hz-pillar-top"><span className="hz-pillar-num">{data.num}</span><span className="hz-pillar-tag">{data.tag}</span></div>
-                      <h3 className="hz-pillar-title"><KineticText text={data.name} variant="sweep" /></h3>
+                      <div className="hz-pillar-top">
+                        <span className="hz-pillar-num">{data.num}</span>
+                        <span className="hz-pillar-tag">{data.tag}</span>
+                      </div>
+                      <h3 className="hz-pillar-title">
+                        <KineticText text={data.name} />
+                      </h3>
                       <p className="hz-pillar-desc">{data.desc}</p>
                     </div>
-                    <div className="hz-pillar-cta"><span>{data.cta}</span><ArrowRight size={16} /></div>
+                    <div className="hz-pillar-cta">
+                      <KineticText text={data.cta} />
+                      <ArrowRight size={16} />
+                    </div>
                   </article>
                 ))}
               </div>
@@ -218,25 +362,41 @@ export default function App() {
                   <h2 className="hz-section-title">{copy.contact.title}</h2>
                   <p className="hz-hero-sub" style={{ marginTop: 14 }}>{copy.contact.sub}</p>
                   <div className="hz-contact-meta">
-                    <span><Globe size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.contact.tz}</span>
-                    <span><Clock size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.contact.sla}</span>
+                    <span>
+                      <Globe size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />
+                      {copy.contact.tz}
+                    </span>
+                    <span>
+                      <Clock size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />
+                      {copy.contact.sla}
+                    </span>
                   </div>
                 </div>
                 <div>
                   <div className="hz-contact-row">
-                    <a href="mailto:shopherzes@gmail.com" style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "inherit", textDecoration: "none", fontWeight: 500 }}>
-                      <Mail size={16} /> shopherzes@gmail.com
+                    <a
+                      href="mailto:shopherzes@gmail.com"
+                      style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "inherit", textDecoration: "none", fontWeight: 500 }}
+                    >
+                      <Mail size={16} />
+                      <KineticText text="shopherzes@gmail.com" />
                     </a>
                     <button type="button" className="hz-copy-btn" onClick={handleCopyEmail}>
                       {copiedEmail ? <><Check size={14} />{copy.contact.copied}</> : copy.contact.copy}
                     </button>
                   </div>
                   <a href="https://wa.me/66993984272" target="_blank" rel="noreferrer" className="hz-contact-row">
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 500 }}><MessageCircle size={16} /> WhatsApp — +66 99-398-4272</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 500 }}>
+                      <MessageCircle size={16} />
+                      <KineticText text="WhatsApp — +66 99-398-4272" />
+                    </span>
                     <ArrowUpRight size={16} />
                   </a>
                   <a href="https://www.instagram.com/luk__yaaa__/" target="_blank" rel="noreferrer" className="hz-contact-row">
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 500 }}><Instagram size={16} /> Instagram — @luk__yaaa__</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 500 }}>
+                      <Instagram size={16} />
+                      <KineticText text="Instagram — @luk__yaaa__" />
+                    </span>
                     <ArrowUpRight size={16} />
                   </a>
                 </div>
@@ -245,28 +405,50 @@ export default function App() {
 
             <section id="creator-index" className="hz-container hz-creator-wrap">
               <button type="button" className="hz-creator-toggle" onClick={() => setCreatorOpen((v) => !v)}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}><User size={16} color="#D4AF37" />{creatorOpen ? copy.creator.toggleClose : copy.creator.toggleOpen}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+                  <User size={16} color="#D4AF37" />
+                  <KineticText text={creatorOpen ? copy.creator.toggleClose : copy.creator.toggleOpen} />
+                </span>
                 {creatorOpen ? <Minus size={16} /> : <Plus size={16} />}
               </button>
               {creatorOpen && (
                 <div className="hz-creator-panel">
                   <div className="hz-creator-col">
                     <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>
-                      <img src="/enjoyjune.jpg" alt={copy.creator.name} style={{ width: 56, height: 56, objectFit: "cover", border: "1px solid rgba(11,31,64,0.2)" }} />
-                      <div><div className="hz-kicker">{copy.creator.role}</div><h3 className="hz-pillar-title" style={{ fontSize: 24, margin: 0 }}>{copy.creator.name}</h3></div>
+                      <img
+                        src="/enjoyjune.jpg"
+                        alt={copy.creator.name}
+                        style={{ width: 56, height: 56, objectFit: "cover", border: "1px solid rgba(11,31,64,0.2)" }}
+                      />
+                      <div>
+                        <div className="hz-kicker">{copy.creator.role}</div>
+                        <h3 className="hz-pillar-title" style={{ fontSize: 24, margin: 0 }}>{copy.creator.name}</h3>
+                      </div>
                     </div>
                     <p className="hz-pillar-desc">{copy.creator.bio}</p>
                   </div>
                   <div className="hz-creator-col">
-                    <div className="hz-pillar-tag" style={{ marginBottom: 12 }}><GraduationCap size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.creator.eduLabel}</div>
+                    <div className="hz-pillar-tag" style={{ marginBottom: 12 }}>
+                      <GraduationCap size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />
+                      {copy.creator.eduLabel}
+                    </div>
                     <div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.degree}</div>
                     <div style={{ fontSize: 13, opacity: 0.78, marginTop: 4 }}>{copy.creator.track}</div>
                     <div style={{ fontSize: 13, opacity: 0.65, marginTop: 10 }}>{copy.creator.school}</div>
                   </div>
                   <div className="hz-creator-col">
-                    <div className="hz-pillar-tag" style={{ marginBottom: 12 }}><Briefcase size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.creator.expLabel}</div>
-                    <div style={{ marginBottom: 14 }}><div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.exp1}</div><div style={{ fontSize: 13, opacity: 0.68 }}>{copy.creator.exp1Sub}</div></div>
-                    <div><div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.exp2}</div><div style={{ fontSize: 13, opacity: 0.68 }}>{copy.creator.exp2Sub}</div></div>
+                    <div className="hz-pillar-tag" style={{ marginBottom: 12 }}>
+                      <Briefcase size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />
+                      {copy.creator.expLabel}
+                    </div>
+                    <div style={{ marginBottom: 14 }}>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.exp1}</div>
+                      <div style={{ fontSize: 13, opacity: 0.68 }}>{copy.creator.exp1Sub}</div>
+                    </div>
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.exp2}</div>
+                      <div style={{ fontSize: 13, opacity: 0.68 }}>{copy.creator.exp2Sub}</div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -314,18 +496,11 @@ export default function App() {
               HERZES
             </span>
             <span style={{ color: "#D4AF37" }}>/</span>
-            <span
-              style={{
-                fontSize: "10px",
-                letterSpacing: "0.2em",
-                opacity: 0.7,
-                whiteSpace: "nowrap",
-              }}
-            >
+            <span style={{ fontSize: "10px", letterSpacing: "0.2em", opacity: 0.72, whiteSpace: "nowrap" }}>
               SHOP • WEB • DIGITAL
             </span>
           </div>
-          <div style={{ fontSize: "11px", opacity: 0.7 }}>
+          <div style={{ fontSize: "11px", opacity: 0.72 }}>
             &copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert
           </div>
         </div>

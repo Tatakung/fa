@@ -281,19 +281,51 @@ export default function App() {
 
       <footer className="hz-footer">
         <div className="hz-container hz-footer-inner">
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <img
-              src={LOGO_SRC}
-              alt="HERZES"
-              width={24}
-              height={24}
-              className="hz-footer-logo"
-            />
-            <span className="hz-brand-title" style={{ fontSize: 20 }}>HERZES</span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+            <span
+              style={{
+                display: "inline-block",
+                width: "24px",
+                height: "24px",
+                minWidth: "24px",
+                maxWidth: "24px",
+                minHeight: "24px",
+                maxHeight: "24px",
+                overflow: "hidden",
+                borderRadius: "50%",
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src={LOGO_SRC}
+                alt="HERZES"
+                width={24}
+                height={24}
+                style={{
+                  display: "block",
+                  width: "24px",
+                  height: "24px",
+                  maxWidth: "none",
+                  objectFit: "cover",
+                }}
+              />
+            </span>
+            <span className="hz-brand-title" style={{ fontSize: "20px", lineHeight: 1 }}>
+              HERZES
+            </span>
             <span style={{ color: "#D4AF37" }}>/</span>
-            <span style={{ fontSize: 10, letterSpacing: "0.2em", opacity: 0.7 }}>SHOP • WEB • DIGITAL</span>
+            <span
+              style={{
+                fontSize: "10px",
+                letterSpacing: "0.2em",
+                opacity: 0.7,
+                whiteSpace: "nowrap",
+              }}
+            >
+              SHOP • WEB • DIGITAL
+            </span>
           </div>
-          <div style={{ fontSize: 11, opacity: 0.7 }}>
+          <div style={{ fontSize: "11px", opacity: 0.7 }}>
             &copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert
           </div>
         </div>

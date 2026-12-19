@@ -20,6 +20,7 @@ import { KineticText, HerzesLogoImage, LOGO_SRC } from "./HerzesBrandMarks";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesWebPage from "./HerzesWebPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
+import "./App.css";
 
 export default function App() {
   const [lang, setLang] = useState("en");

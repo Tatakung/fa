@@ -13,217 +13,13 @@ import {
   User,
   GraduationCap,
   Briefcase,
-  ExternalLink,
   Minus,
   Plus,
 } from "lucide-react";
-
-const LOGO_SRC = "/logo.jpeg";
-
-function KineticText({ text, as: Tag = "span", variant = "lift", staggerMs = 16, maxDelayMs = 220, className = "" }) {
-  const chars = Array.from(text);
-  return (
-    <Tag className={`hz-kinetic hz-kinetic--${variant} ${className}`} aria-label={text}>
-      {chars.map((char, idx) => (
-        <span
-          key={idx}
-          className="hz-kinetic__char"
-          style={{
-            "--hz-delay": `${Math.min(idx * staggerMs, maxDelayMs)}ms`,
-            width: char === " " ? "0.28em" : undefined,
-          }}
-        >
-          {char === " " ? "\u00A0" : char}
-        </span>
-      ))}
-    </Tag>
-  );
-}
-
-function HerzesLogoImage({ src = LOGO_SRC, alt = "HERZES", className = "" }) {
-  return (
-    <img
-      src={src}
-      alt={alt}
-      className={className}
-      onError={(e) => {
-        if (e.currentTarget.dataset.fallback) return;
-        e.currentTarget.dataset.fallback = "1";
-        e.currentTarget.src = LOGO_SRC;
-      }}
-    />
-  );
-}
-
-function GarmentSilhouette({ variant = "white" }) {
-  const isNavy = variant === "navy";
-  return (
-    <svg viewBox="0 0 320 350" className="w-56 h-60" aria-hidden="true">
-      <path
-        d="M105 32 L128 24 Q160 44 192 24 L215 32 L292 78 L264 132 L232 114 L232 322 Q160 330 88 322 L88 114 L56 132 L28 78 Z"
-        fill={isNavy ? "#0B1F40" : "#FDFBF7"}
-        stroke={isNavy ? "#D4AF37" : "#0B1F40"}
-        strokeOpacity={isNavy ? "0.45" : "0.22"}
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-const webProjects = [
-  {
-    id: 1,
-    code: "WEB / 01",
-    year: "2025",
-    title: { th: "ระบบบริหารจัดการร้านชุดและเครื่องประดับ (ERP)", en: "Boutique & Jewelry Rental ERP System" },
-    description: {
-      th: [
-        "ระบบจัดการสต็อกสินค้า ติดตามออเดอร์เช่าชุด ตัดชุด และออกใบเสร็จรับเงิน PDF อัตโนมัติ",
-        "แดชบอร์ดสรุปรายรับ-รายจ่าย รายเดือนและรายปี พร้อมกราฟวิเคราะห์ยอดขาย",
-      ],
-      en: [
-        "Comprehensive inventory tracking for garment rentals, tailoring orders, and automated PDF receipts.",
-        "Financial dashboard visualizing monthly and annual revenue-expense analytics.",
-      ],
-    },
-    tech: ["Laravel", "PHP", "Bootstrap", "MySQL", "Chart.js"],
-    link: "https://bitit0367.cpkkuhost.com",
-    images: ["/one1.png", "/one3.png", "/one44.png", "/one55.png", "/one66.png", "/one777.png", "/one878.png"],
-  },
-  {
-    id: 2,
-    code: "WEB / 02",
-    year: "2025",
-    title: { th: "ระบบยื่นขอรับเงินสนับสนุนเกษตรกรชาวสวนยาง (กยท. ขอนแก่น)", en: "Rubber Farmer Grant Portal (RAOT Khon Kaen)" },
-    description: {
-      th: [
-        "แพลตฟอร์มยื่นแบบฟอร์มออนไลน์ แนบเอกสาร และติดตามสถานะคำขอแบบเรียลไทม์",
-        "ระบบตรวจสอบและอนุมัติโครงการสำหรับเจ้าหน้าที่ พร้อมส่งออกเอกสาร PDF",
-      ],
-      en: [
-        "Online grant application portal with document uploads and real-time status tracking.",
-        "Administrative review and approval workflow with instant PDF report generation.",
-      ],
-    },
-    tech: ["Laravel", "PHP", "Bootstrap", "MySQL"],
-    link: "",
-    images: ["/15.png"],
-  },
-  {
-    id: 3,
-    code: "WEB / 03",
-    year: "2025",
-    title: { th: "แพลตฟอร์มร้านค้าออนไลน์ (E-Commerce Storefront)", en: "Modern Full-Stack E-Commerce Platform" },
-    description: {
-      th: [
-        "พัฒนาระบบหน้าร้านและ RESTful API สำหรับจัดการสินค้า ตะกร้า และคำสั่งซื้อ",
-        "ยืนยันตัวตนด้วย JWT Token พร้อมระบบออกใบเสร็จรับเงินอัตโนมัติ",
-      ],
-      en: [
-        "Full-stack storefront and RESTful API managing product catalogs, carts, and orders.",
-        "Secured with JWT authentication and automated PDF invoice generation.",
-      ],
-    },
-    tech: ["React.js", "Node.js", "Express.js", "MySQL", "Prisma ORM"],
-    link: "https://ecom-shop-user.vercel.app/",
-    images: ["/16.png", "/17.png", "/18.png", "/20.png", "/21.png", "/22.png"],
-  },
-  {
-    id: 4,
-    code: "WEB / 04",
-    year: "2024",
-    title: { th: "แพลตฟอร์มบทความและบล็อกออนไลน์ (Publishing Platform)", en: "Editorial Blog & Publishing Platform" },
-    description: {
-      th: [
-        "ออกแบบประสบการณ์การอ่านและการเขียนที่สะอาดตา แยกสิทธิ์ผู้อ่านและผู้เขียนชัดเจน",
-        "รองรับการจัดหมวดหมู่บทความ ระบบค้นหา และการแสดงความคิดเห็น",
-      ],
-      en: [
-        "Clean editorial reading and writing experience with role-based access control.",
-        "Structured content categorization, search, and interactive reader discussions.",
-      ],
-    },
-    tech: ["Python", "Django", "HTML/CSS/JS", "Bootstrap"],
-    link: "https://tatakung.pythonanywhere.com/",
-    images: ["/joyta1.png", "/joyta2.png", "/joyta3.png"],
-  },
-];
-
-const tshirtDesigns = [
-  {
-    id: "wanderlust-grace",
-    code: "HZ-001",
-    edition: "EDITION 01",
-    title: { th: "Wanderlust & Grace — Silhouette Edition", en: "Wanderlust & Grace — Silhouette Edition" },
-    subtitle: {
-      th: "ลายผู้หญิงเดินหันข้างพร้อมเงาซ้อน 2 เฉดสี ไฟล์พิมพ์ 300 DPI",
-      en: "Side-profile woman illustration with dual-tone shadow silhouette, 300 DPI print-ready.",
-    },
-    specs: ["Printify DTG 300 DPI", "100% Ring-Spun Cotton", "White & Navy Editions"],
-    artworkImg: "/design-wanderlust.png",
-    etsyUrl: "",
-    defaultGarment: "white",
-  },
-  {
-    id: "herzes-emblem-tee",
-    code: "HZ-002",
-    edition: "EDITION 02",
-    title: { th: "HERZES Crest — Signature Graphic Tee", en: "HERZES Crest — Signature Graphic Tee" },
-    subtitle: {
-      th: "ลายตราประทับซิลูเอต HERZES โทนกรมท่าและทองแชมเปญ",
-      en: "Signature HERZES crest graphic in classic navy and champagne gold tones.",
-    },
-    specs: ["Printify DTG 300 DPI", "Unisex Classic Fit", "Etsy POD Edition"],
-    artworkImg: LOGO_SRC,
-    etsyUrl: "",
-    defaultGarment: "navy",
-  },
-  {
-    id: "upcoming-collection-03",
-    code: "HZ-003",
-    edition: "DROP 03",
-    title: { th: "Graphic Series — Drop 03", en: "Graphic Series — Drop 03" },
-    subtitle: {
-      th: "พื้นที่สำหรับลายกราฟิกชุดถัดไป เตรียมอัปโหลดและใส่ลิงก์ Etsy",
-      en: "Reserved slot for upcoming graphic design release prepared for Etsy.",
-    },
-    specs: ["300 DPI Transparent PNG", "Printify Fulfillment", "Coming Soon"],
-    artworkImg: null,
-    etsyUrl: "",
-    defaultGarment: "white",
-  },
-];
-
-const digitalMockups = [
-  {
-    id: "dig-01",
-    code: "DIG / 01",
-    category: { th: "TEMPLATES", en: "TEMPLATES" },
-    title: { th: "UI & Layout Template Pack (Mockup)", en: "UI & Layout Template Pack (Mockup)" },
-    desc: { th: "ตัวอย่างการ์ดสำหรับวางเทมเพลตหน้าเว็บหรือเลย์เอาต์", en: "Placeholder module for editorial web layouts and ready-to-deploy UI systems." },
-    tags: ["Mockup Preview", "Templates", "Coming Soon"],
-    actionUrl: "",
-  },
-  {
-    id: "dig-02",
-    code: "DIG / 02",
-    category: { th: "WORKSHEETS", en: "WORKSHEETS" },
-    title: { th: "Printable Learning & Math Sheets (Mockup)", en: "Printable Learning & Math Sheets (Mockup)" },
-    desc: { th: "ตัวอย่างการ์ดสำหรับวางชุดใบงาน PDF หรือสื่อการเรียนรู้", en: "Placeholder module for printable PDF math worksheets and structured study packs." },
-    tags: ["Mockup Preview", "Printable PDF", "Coming Soon"],
-    actionUrl: "",
-  },
-  {
-    id: "dig-03",
-    code: "DIG / 03",
-    category: { th: "GUIDES & TOOLS", en: "GUIDES & TOOLS" },
-    title: { th: "Digital Guides & Prompt Kits (Mockup)", en: "Digital Guides & Prompt Kits (Mockup)" },
-    desc: { th: "ตัวอย่างการ์ดสำหรับวางคู่มือดิจิทัล เช็กลิสต์ หรือชุดเครื่องมือ", en: "Placeholder module for editorial guides, operational checklists, and workflow kits." },
-    tags: ["Mockup Preview", "Digital Kit", "Coming Soon"],
-    actionUrl: "",
-  },
-];
+import { KineticText, HerzesLogoImage, LOGO_SRC } from "./HerzesBrandMarks";
+import HerzesTshirtPage from "./HerzesTshirtPage";
+import HerzesWebPage from "./HerzesWebPage";
+import HerzesDigitalPage from "./HerzesDigitalPage";
 
 export default function App() {
   const [lang, setLang] = useState("en");
@@ -231,13 +27,6 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [creatorOpen, setCreatorOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [garmentColors, setGarmentColors] = useState({
-    "wanderlust-grace": "white",
-    "herzes-emblem-tee": "navy",
-    "upcoming-collection-03": "white",
-  });
-  const [carouselIdx, setCarouselIdx] = useState({});
-  const [activeProjectModal, setActiveProjectModal] = useState(null);
 
   useEffect(() => {
     document.title = "HERZES — Editorial Flagship";
@@ -278,13 +67,6 @@ export default function App() {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const stepCarousel = (id, total, delta) => {
-    setCarouselIdx((prev) => ({
-      ...prev,
-      [id]: ((prev[id] || 0) + delta + total) % total,
-    }));
-  };
-
   const copy = {
     en: {
       brand: "HERZES",
@@ -306,9 +88,6 @@ export default function App() {
         p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & COMMERCE", desc: "Production web applications, rental ERP suites, grant portals, and API-driven storefronts.", cta: "View Case Studies" },
         p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "Structured digital archive for UI layouts, math worksheets, and operational kits.", cta: "Open Archive" },
       },
-      shop: { back: "Return to Index", eyebrow: "DIVISION 01 / PRINT-ON-DEMAND", title: "Herzes Shop", sub: "Original 300 DPI graphic editions fulfilled via Printify for Etsy.", white: "White", navy: "Navy", buy: "Acquire on Etsy", pending: "Etsy Listing Pending", slot: "Upcoming Drop\n300 DPI" },
-      web: { back: "Return to Index", eyebrow: "DIVISION 02 / WEB ENGINEERING", title: "Herzes Web", sub: "Selected full-stack systems, enterprise portals, and commerce platforms shipped to production.", live: "Live Deployment", inspect: "Inspect Dossier" },
-      digital: { back: "Return to Index", eyebrow: "DIVISION 03 / DIGITAL ARCHIVE", title: "Herzes Digital Product", sub: "Editorial mockup index reserved for downloadable templates, printable worksheets, and kits.", pending: "Binding Pending", open: "Open Asset" },
       contact: { eyebrow: "DIRECT INQUIRIES", title: "Commission & Trade Desk", sub: "Direct communication for US & European partners, custom web builds, and wholesale inquiries.", tz: "Bangkok (GMT+7)", sla: "Response < 24h", copy: "Copy", copied: "Copied" },
       creator: {
         toggleOpen: "Creator Dossier — Supached Chailert",
@@ -349,9 +128,6 @@ export default function App() {
         p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & E-COMMERCE", desc: "ระบบเว็บที่ใช้งานจริง ทั้ง ERP ร้านเช่าชุด ระบบยื่นคำร้อง และอีคอมเมิร์ซ", cta: "ดูผลงานเว็บไซต์" },
         p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "โครงสร้างสินค้าดิจิทัลสำหรับเทมเพลต ใบงาน และชุดคู่มือ", cta: "เปิดหน้า Digital" },
       },
-      shop: { back: "กลับหน้า Index", eyebrow: "หมวด 01 / PRINT-ON-DEMAND", title: "Herzes Shop", sub: "ผลงานลายเสื้อ 300 DPI สำหรับ Etsy ผ่าน Printify", white: "สีขาว", navy: "กรมท่า", buy: "สั่งซื้อบน Etsy", pending: "รอเชื่อมลิงก์ Etsy", slot: "ลายชุดถัดไป\n300 DPI" },
-      web: { back: "กลับหน้า Index", eyebrow: "หมวด 02 / WEB ENGINEERING", title: "Herzes Web", sub: "รวมผลงานออกแบบและพัฒนาระบบเว็บไซต์ที่ใช้งานจริง", live: "เข้าชมเว็บจริง", inspect: "ดูรายละเอียด" },
-      digital: { back: "กลับหน้า Index", eyebrow: "หมวด 03 / DIGITAL ARCHIVE", title: "Herzes Digital Product", sub: "หน้า Mockup สำหรับจัดหมวดหมู่สินค้าดิจิทัลก่อนผูกไฟล์หรือลิงก์จริง", pending: "รอผูกไฟล์ / ลิงก์", open: "เปิดดูสินค้า" },
       contact: { eyebrow: "ช่องทางติดต่อโดยตรง", title: "ติดต่อและสอบถามงาน", sub: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้ทันที", tz: "กรุงเทพฯ (GMT+7)", sla: "ตอบกลับภายใน 24 ชม.", copy: "คัดลอก", copied: "คัดลอกแล้ว" },
       creator: {
         toggleOpen: "ข้อมูลผู้สร้าง — ศุภเชษฐ ชัยเลิศ",
@@ -605,28 +381,22 @@ export default function App() {
           </>
         )}
 
-        {activePage === "tshirt" && (
-          <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-12">
-            <button type="button" onClick={() => navigateTo("home")} className="text-xs tracking-[0.18em] uppercase inline-flex items-center gap-2 mb-8">
-              <ArrowLeft className="w-4 h-4" />{copy.shop.back}
-            </button>
-            <div className="border border-[#0B1F40]/15 bg-white p-8 sm:p-10 mb-10">
-              <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">{copy.shop.eyebrow}</div>
-              <h1 className="font-editorial text-4xl sm:text-5xl mt-2">{copy.shop.title}</h1>
-              <p className="text-sm text-[#0B1F40]/70 mt-3 max-w-2xl">{copy.shop.sub}</p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#0B1F40]/15">
-              {tshirtDesigns.map((item) => {
-                const variant = garmentColors[item.id] || item.defaultGarment;
-                return (
-                  <article key={item.id} className="border-r border-b border-[#0B1F40]/15 bg-white flex flex-col">
-                    <div className={`relative h-80 flex items-center justify-center border-b border-[#0B1F40]/15 ${variant === "navy" ? "bg-[#0B1F40]" : "bg-[#F4EFE6]"}`}>
-                      <span className="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase px-2.5 py-1 bg-[#0B1F40] text-[#FBF8F3]">{item.code}</span>
-                      <GarmentSilhouette variant={variant} />
-                      {item.artworkImg ? (
-                        <HerzesLogoImage src={item.artworkImg} alt={item.title[lang]} className="absolute w-24 h-24 object-contain" />
-                      ) : (
-                        <div className="absolute border border-dashed border-[#D4AF37] text-[#D4AF37] px-4 py-3 text-xs text-center whitespace-pre-line">{copy.shop.slot}</div>
-                      )}
-                      <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#FBF8F3] border border-[#0B1F40]/20 px-3 py-1.5 text-[11px]">
-                        <button type="
+        {activePage === "tshirt" && <HerzesTshirtPage lang={lang} onNavigate={navigateTo} />}
+        {activePage === "web" && <HerzesWebPage lang={lang} onNavigate={navigateTo} />}
+        {activePage === "digital" && <HerzesDigitalPage lang={lang} onNavigate={navigateTo} />}
+      </main>
+
+      <footer className="bg-[#0B1F40] text-[#FBF8F3] mt-auto">
+        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-[0.14em]">
+          <div className="flex items-center gap-3">
+            <HerzesLogoImage src={LOGO_SRC} alt="HERZES" className="w-6 h-6 object-cover" />
+            <span className="font-editorial text-xl tracking-[0.22em]">{copy.brand}</span>
+            <span className="text-[#D4AF37]">/</span>
+            <span className="text-[#FBF8F3]/65 uppercase text-[10px] tracking-[0.2em]">Shop • Web • Digital</span>
+          </div>
+          <div className="text-[#FBF8F3]/65 text-[11px]">&copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert</div>
+        </div>
+      </footer>
+    </div>
+  );
+}

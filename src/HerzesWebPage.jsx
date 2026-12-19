@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
+import { KineticText, HerzesLogoImage } from "./HerzesBrandMarks";
 
-const webProjects = [
+const WEB_PROJECTS = [
   {
     id: 1,
+    code: "WEB / 01",
     title: {
       th: "ระบบบริหารจัดการร้านชุดและเครื่องประดับ (ERP)",
       en: "Boutique & Jewelry Rental ERP System",
@@ -21,10 +23,19 @@ const webProjects = [
     },
     tech: ["Laravel", "PHP", "Bootstrap", "MySQL", "Chart.js"],
     link: "https://bitit0367.cpkkuhost.com",
-    images: ["one1.png", "one3.png", "one44.png", "one55.png", "one66.png", "one777.png", "one878.png"],
+    images: [
+      "/one1.png",
+      "/one3.png",
+      "/one44.png",
+      "/one55.png",
+      "/one66.png",
+      "/one777.png",
+      "/one878.png",
+    ],
   },
   {
     id: 2,
+    code: "WEB / 02",
     title: {
       th: "ระบบยื่นขอรับเงินสนับสนุนเกษตรกรชาวสวนยาง (กยท. ขอนแก่น)",
       en: "Rubber Farmer Grant Portal (RAOT Khon Kaen)",
@@ -43,10 +54,11 @@ const webProjects = [
     },
     tech: ["Laravel", "PHP", "Bootstrap", "MySQL"],
     link: "",
-    images: ["15.png"],
+    images: ["/15.png"],
   },
   {
     id: 3,
+    code: "WEB / 03",
     title: {
       th: "แพลตฟอร์มร้านค้าออนไลน์ (E-Commerce Storefront)",
       en: "Modern Full-Stack E-Commerce Platform",
@@ -65,10 +77,11 @@ const webProjects = [
     },
     tech: ["React.js", "Node.js", "Express.js", "MySQL", "Prisma ORM"],
     link: "https://ecom-shop-user.vercel.app/",
-    images: ["16.png", "17.png", "18.png", "20.png", "21.png", "22.png"],
+    images: ["/16.png", "/17.png", "/18.png", "/20.png", "/21.png", "/22.png"],
   },
   {
     id: 4,
+    code: "WEB / 04",
     title: {
       th: "แพลตฟอร์มบทความและบล็อกออนไลน์ (Publishing Platform)",
       en: "Editorial Blog & Publishing Platform",
@@ -85,161 +98,229 @@ const webProjects = [
     },
     tech: ["Python", "Django", "HTML/CSS/JS", "Bootstrap"],
     link: "https://tatakung.pythonanywhere.com/",
-    images: ["joyta1.png", "joyta2.png", "joyta3.png"],
+    images: ["/joyta1.png", "/joyta2.png", "/joyta3.png"],
   },
 ];
 
-function HerzesWebPage({ lang, onNavigate }) {
+export default function HerzesWebPage({ lang, onNavigate }) {
+  const [slideIndex, setSlideIndex] = useState({});
+  const [activeProject, setActiveProject] = useState(null);
+
   const copy = {
     th: {
       backHome: "กลับหน้าหลัก",
-      switchTshirt: "ไปห้อง Herzes Shop (T-Shirt)",
-      switchDigital: "ไปห้อง Digital Product",
-      badge: "ROOM 01 • HERZES WEB",
+      switchTshirt: "Herzes Shop",
+      switchDigital: "Digital Product",
+      kicker: "ROOM 01 • WEB & SYSTEMS ARCHIVE",
       title: "Herzes Web — ผลงานออกแบบและพัฒนาระบบเว็บไซต์",
       subtitle:
         "รวมผลงานเว็บไซต์ ระบบบริหารจัดการร้านค้า ระบบยื่นคำร้องออนไลน์ และร้านค้าอีคอมเมิร์ซที่พัฒนาขึ้นจริง",
       viewLive: "เข้าชมเว็บไซต์จริง",
+      inspect: "ดูรายละเอียด",
+      close: "ปิด",
     },
     en: {
-      backHome: "Back to Home",
-      switchTshirt: "Switch to Herzes Shop (T-Shirt)",
-      switchDigital: "Switch to Digital Product",
-      badge: "ROOM 01 • HERZES WEB",
+      backHome: "Back to Index",
+      switchTshirt: "Herzes Shop",
+      switchDigital: "Digital Product",
+      kicker: "ROOM 01 • WEB & SYSTEMS ARCHIVE",
       title: "Herzes Web — Web Design & Full-Stack Solutions",
       subtitle:
         "A dedicated showcase of custom-engineered web applications, ERP management systems, web portals, and e-commerce platforms.",
       viewLive: "Visit Live Website",
+      inspect: "Inspect Case",
+      close: "Close",
     },
   }[lang];
 
+  const stepSlide = (id, total, delta) => {
+    setSlideIndex((prev) => {
+      const current = prev[id] || 0;
+      return { ...prev, [id]: (current + delta + total) % total };
+    });
+  };
+
   return (
-    <div className="studio-section pt-4">
-      <div className="container">
-        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div className="hz-page-wrap">
+      <div className="hz-container">
+        <div className="hz-subnav-bar">
           <button
             type="button"
-            className="breadcrumb-back-btn"
+            className="hz-ghost-btn"
             onClick={() => onNavigate("home")}
           >
-            <i className="fas fa-arrow-left"></i>
-            <span>{copy.backHome}</span>
+            <span>←</span>
+            <KineticText text={copy.backHome} />
           </button>
 
-          <div className="d-flex flex-wrap gap-2">
+          <div className="hz-subnav-actions">
             <button
               type="button"
-              className="btn btn-vintage-outline btn-sm"
+              className="hz-ghost-btn"
               onClick={() => onNavigate("tshirt")}
             >
-              <i className="fas fa-shirt me-1"></i>
-              {copy.switchTshirt}
+              <KineticText text={copy.switchTshirt} />
             </button>
             <button
               type="button"
-              className="btn btn-vintage-outline btn-sm"
+              className="hz-ghost-btn"
               onClick={() => onNavigate("digital")}
             >
-              <i className="fas fa-layer-group me-1"></i>
-              {copy.switchDigital}
+              <KineticText text={copy.switchDigital} />
             </button>
           </div>
         </div>
 
-        <div className="room-header-banner mb-5" data-aos="fade-up">
-          <span className="room-number-pill room-pill-web mb-3">
-            <i className="fas fa-laptop-code"></i>
-            {copy.badge}
-          </span>
-          <h1 className="section-title mb-2">{copy.title}</h1>
-          <p className="mb-0" style={{ maxWidth: "700px" }}>
-            {copy.subtitle}
-          </p>
-        </div>
+        <header className="hz-room-header">
+          <span className="hz-kicker">{copy.kicker}</span>
+          <h1 className="hz-room-title">{copy.title}</h1>
+          <p className="hz-room-sub">{copy.subtitle}</p>
+        </header>
 
-        <div className="row g-4">
-          {webProjects.map((project) => (
-            <div className="col-md-6" key={project.id} data-aos="fade-up">
-              <article className="product-card h-100 d-flex flex-column">
-                <div
-                  id={`carouselProject${project.id}`}
-                  className="carousel slide product-media"
-                  data-bs-ride="carousel"
-                >
-                  <div className="carousel-inner">
-                    {project.images.map((img, i) => (
-                      <div
-                        className={`carousel-item ${i === 0 ? "active" : ""}`}
-                        key={i}
-                      >
-                        <img
-                          src={img}
-                          className="d-block w-100 product-img"
-                          alt={project.title[lang]}
-                        />
-                      </div>
-                    ))}
-                  </div>
+        <div className="hz-web-grid">
+          {WEB_PROJECTS.map((project) => {
+            const idx = slideIndex[project.id] || 0;
+            const currentImg = project.images[idx] || "/logo.jpeg";
+            return (
+              <article className="hz-web-card" key={project.id}>
+                <div className="hz-web-media">
+                  <HerzesLogoImage
+                    src={currentImg}
+                    alt={project.title[lang]}
+                    className="hz-web-img"
+                  />
+                  <span className="hz-code-tag">{project.code}</span>
+
                   {project.images.length > 1 && (
-                    <>
+                    <div className="hz-carousel-controls">
                       <button
-                        className="carousel-control-prev"
                         type="button"
-                        data-bs-target={`#carouselProject${project.id}`}
-                        data-bs-slide="prev"
+                        className="hz-carousel-btn"
+                        onClick={() => stepSlide(project.id, project.images.length, -1)}
+                        aria-label="Previous screenshot"
                       >
-                        <span className="carousel-control-prev-icon"></span>
+                        ‹
                       </button>
+                      <span className="hz-carousel-count">
+                        {idx + 1} / {project.images.length}
+                      </span>
                       <button
-                        className="carousel-control-next"
                         type="button"
-                        data-bs-target={`#carouselProject${project.id}`}
-                        data-bs-slide="next"
+                        className="hz-carousel-btn"
+                        onClick={() => stepSlide(project.id, project.images.length, 1)}
+                        aria-label="Next screenshot"
                       >
-                        <span className="carousel-control-next-icon"></span>
+                        ›
                       </button>
-                    </>
+                    </div>
                   )}
                 </div>
 
-                <div className="product-body d-flex flex-column flex-grow-1">
-                  <h3 className="product-title">{project.title[lang]}</h3>
-                  <ul className="product-features">
-                    {project.description[lang].map((line, idx) => (
-                      <li key={idx}>{line}</li>
+                <div className="hz-card-body">
+                  <h2 className="hz-card-title">{project.title[lang]}</h2>
+                  <ul className="hz-feature-list">
+                    {project.description[lang].map((line, i) => (
+                      <li key={i}>{line}</li>
                     ))}
                   </ul>
 
-                  <div className="product-tags mt-auto pt-3">
-                    {project.tech.map((techItem, idx) => (
-                      <span key={idx}>{techItem}</span>
+                  <div className="hz-tag-row">
+                    {project.tech.map((techItem, i) => (
+                      <span key={i} className="hz-tag">
+                        {techItem}
+                      </span>
                     ))}
                   </div>
 
-                  {project.link && (
-                    <div
-                      className="mt-4 pt-2"
-                      style={{ borderTop: "1px solid var(--border-vintage)" }}
+                  <div className="hz-card-actions">
+                    <button
+                      type="button"
+                      className="hz-ghost-btn"
+                      onClick={() => setActiveProject(project)}
                     >
+                      <KineticText text={copy.inspect} />
+                    </button>
+                    {project.link && (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noreferrer"
-                        className="product-link-btn"
+                        className="hz-inline-link"
                       >
-                        <span>{copy.viewLive}</span>
-                        <i className="fas fa-arrow-up-right-from-square"></i>
+                        <KineticText text={copy.viewLive} />
+                        <span>↗</span>
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </article>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
+
+      {activeProject && (
+        <div
+          className="hz-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setActiveProject(null)}
+        >
+          <div className="hz-modal-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="hz-modal-head">
+              <div>
+                <span className="hz-kicker">{activeProject.code}</span>
+                <h3 className="hz-modal-title">{activeProject.title[lang]}</h3>
+              </div>
+              <button
+                type="button"
+                className="hz-ghost-btn"
+                onClick={() => setActiveProject(null)}
+              >
+                {copy.close} ✕
+              </button>
+            </div>
+
+            <div className="hz-modal-gallery">
+              {activeProject.images.map((img, i) => (
+                <HerzesLogoImage
+                  key={i}
+                  src={img}
+                  alt={`${activeProject.title[lang]} ${i + 1}`}
+                  className="hz-modal-thumb"
+                />
+              ))}
+            </div>
+
+            <ul className="hz-feature-list">
+              {activeProject.description[lang].map((line, i) => (
+                <li key={i}>{line}</li>
+              ))}
+            </ul>
+
+            <div className="hz-modal-foot">
+              <div className="hz-tag-row">
+                {activeProject.tech.map((techItem, i) => (
+                  <span key={i} className="hz-tag">
+                    {techItem}
+                  </span>
+                ))}
+              </div>
+              {activeProject.link && (
+                <a
+                  href={activeProject.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hz-btn-primary"
+                >
+                  <KineticText text={copy.viewLive} />
+                  <span>↗</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-
-export default HerzesWebPage;

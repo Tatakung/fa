@@ -1,26 +1,13 @@
 import React, { useState, useEffect } from "react";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  Clock,
-  Globe,
-  Mail,
-  MessageCircle,
-  Instagram,
-  Menu,
-  X,
-  User,
-  GraduationCap,
-  Briefcase,
-  Minus,
-  Plus,
+  ArrowRight, ArrowUpRight, Check, Clock, Globe, Mail, MessageCircle,
+  Instagram, Menu, X, User, GraduationCap, Briefcase, Minus, Plus,
 } from "lucide-react";
+import "./App.css";
 import { KineticText, HerzesLogoImage, LOGO_SRC } from "./HerzesBrandMarks";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesWebPage from "./HerzesWebPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
-import "./App.css";
 
 export default function App() {
   const [lang, setLang] = useState("en");
@@ -51,10 +38,7 @@ export default function App() {
     setMobileMenuOpen(false);
     if (activePage !== "home") {
       setActivePage("home");
-      setTimeout(
-        () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
-        80
-      );
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80);
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
@@ -73,562 +57,216 @@ export default function App() {
 
   const copy = {
     en: {
-      brand: "HERZES",
-      indexMeta: "US & EU EDITION",
-      nav: {
-        home: "Index",
-        shop: "Herzes Shop",
-        web: "Herzes Web",
-        digital: "Digital",
-        creator: "Creator",
-        contact: "Contact",
-      },
+      brand: "HERZES", indexMeta: "US & EU EDITION",
+      nav: { home: "Index", shop: "Herzes Shop", web: "Herzes Web", digital: "Digital", creator: "Creator", contact: "Contact" },
       hero: {
         eyebrow: "ISSUE 01 — INTERNATIONAL BRAND & SYSTEMS HOUSE",
-        headline:
-          "Quietly authoritative craft across apparel, software, and digital goods.",
+        headline: "Quietly authoritative craft across apparel, software, and digital goods.",
         sub: "Engineered in Bangkok for clients and collectors across the United States and Europe. Three disciplined pillars under one house mark.",
-        ctaPrimary: "Explore Herzes Shop",
-        ctaSecondary: "View Web Engineering",
-        captionLeft: "FIG. 01 — CLASSIC NAVY & CHAMPAGNE GOLD",
-        captionRight: "HERZES ARCHIVE",
+        ctaPrimary: "Explore Herzes Shop", ctaSecondary: "View Web Engineering",
+        captionLeft: "FIG. 01 — CLASSIC NAVY & CHAMPAGNE GOLD", captionRight: "HERZES ARCHIVE",
       },
       pillars: {
-        eyebrow: "THREE PILLARS",
-        title: "Selected Divisions",
-        p1: {
-          num: "01",
-          name: "Herzes Shop",
-          tag: "POD APPAREL • ETSY × PRINTIFY",
-          desc: "300 DPI graphic t-shirts with dual-tone garment previews in ivory white and classic navy.",
-          cta: "Enter Shop",
-        },
-        p2: {
-          num: "02",
-          name: "Herzes Web",
-          tag: "FULL-STACK • ERP & COMMERCE",
-          desc: "Production web applications, rental ERP suites, grant portals, and API-driven storefronts.",
-          cta: "View Case Studies",
-        },
-        p3: {
-          num: "03",
-          name: "Herzes Digital",
-          tag: "TEMPLATES • PRINTABLES",
-          desc: "Structured digital archive for UI layouts, math worksheets, and operational kits.",
-          cta: "Open Archive",
-        },
+        eyebrow: "THREE PILLARS", title: "Selected Divisions",
+        p1: { num: "01", name: "Herzes Shop", tag: "POD APPAREL • ETSY × PRINTIFY", desc: "300 DPI graphic t-shirts with dual-tone garment previews in ivory white and classic navy.", cta: "Enter Shop" },
+        p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & COMMERCE", desc: "Production web applications, rental ERP suites, grant portals, and API-driven storefronts.", cta: "View Case Studies" },
+        p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "Structured digital archive for UI layouts, math worksheets, and operational kits.", cta: "Open Archive" },
       },
-      contact: {
-        eyebrow: "DIRECT INQUIRIES",
-        title: "Commission & Trade Desk",
-        sub: "Direct communication for US & European partners, custom web builds, and wholesale inquiries.",
-        tz: "Bangkok (GMT+7)",
-        sla: "Response < 24h",
-        copy: "Copy",
-        copied: "Copied",
-      },
+      contact: { eyebrow: "DIRECT INQUIRIES", title: "Commission & Trade Desk", sub: "Direct communication for US & European partners, custom web builds, and wholesale inquiries.", tz: "Bangkok (GMT+7)", sla: "Response < 24h", copy: "Copy", copied: "Copied" },
       creator: {
-        toggleOpen: "Creator Dossier — Supached Chailert",
-        toggleClose: "Close Creator Dossier",
-        role: "Full-Stack Web Developer & Graphic Designer",
-        name: "Supached Chailert",
-        nameAlt: "ศุภเชษฐ ชัยเลิศ",
+        toggleOpen: "Creator Dossier — Supached Chailert", toggleClose: "Close Creator Dossier",
+        role: "Full-Stack Web Developer & Graphic Designer", name: "Supached Chailert", nameAlt: "ศุภเชษฐ ชัยเลิศ",
         bio: "Bridging software architecture and graphic design across HERZES — covering Herzes Shop, Herzes Web, and Herzes Digital Product.",
-        eduLabel: "Education",
-        degree: "B.Sc. Information Technology (IT)",
-        track: "Business Intelligence Technology Track",
-        school: "College of Computing, Khon Kaen University",
-        expLabel: "Experience",
-        exp1: "Programmer (Full-Time)",
-        exp1Sub: "Web applications & enterprise information systems",
-        exp2: "Creator @ HERZES",
-        exp2Sub: "Herzes Shop, Herzes Web & Digital Archive",
+        eduLabel: "Education", degree: "B.Sc. Information Technology (IT)", track: "Business Intelligence Technology Track", school: "College of Computing, Khon Kaen University",
+        expLabel: "Experience", exp1: "Programmer (Full-Time)", exp1Sub: "Web applications & enterprise information systems", exp2: "Creator @ HERZES", exp2Sub: "Herzes Shop, Herzes Web & Digital Archive",
       },
       footer: "All rights reserved.",
     },
     th: {
-      brand: "HERZES",
-      indexMeta: "ฉบับสากล US & EU",
-      nav: {
-        home: "หน้าหลัก",
-        shop: "Herzes Shop",
-        web: "Herzes Web",
-        digital: "Digital",
-        creator: "ผู้สร้าง",
-        contact: "ติดต่อ",
-      },
+      brand: "HERZES", indexMeta: "ฉบับสากล US & EU",
+      nav: { home: "หน้าหลัก", shop: "Herzes Shop", web: "Herzes Web", digital: "Digital", creator: "ผู้สร้าง", contact: "ติดต่อ" },
       hero: {
         eyebrow: "ฉบับที่ 01 — แบรนด์และระบบดิจิทัลระดับสากล",
-        headline:
-          "ความประณีตที่เรียบขรึม ทั้งเสื้อผ้า ระบบเว็บ และสินค้าดิจิทัล",
+        headline: "ความประณีตที่เรียบขรึม ทั้งเสื้อผ้า ระบบเว็บ และสินค้าดิจิทัล",
         sub: "พัฒนาจากกรุงเทพฯ เพื่อลูกค้าในสหรัฐอเมริกาและยุโรป รวม 3 แกนหลักไว้ภายใต้เอกลักษณ์เดียว",
-        ctaPrimary: "เข้าสู่ Herzes Shop",
-        ctaSecondary: "ดูผลงาน Herzes Web",
-        captionLeft: "ภาพที่ 01 — กรมท่าคลาสสิกและทองแชมเปญ",
-        captionRight: "คลังผลงาน HERZES",
+        ctaPrimary: "เข้าสู่ Herzes Shop", ctaSecondary: "ดูผลงาน Herzes Web",
+        captionLeft: "ภาพที่ 01 — กรมท่าคลาสสิกและทองแชมเปญ", captionRight: "คลังผลงาน HERZES",
       },
       pillars: {
-        eyebrow: "3 แกนหลัก",
-        title: "หมวดหมู่หลักของแบรนด์",
-        p1: {
-          num: "01",
-          name: "Herzes Shop",
-          tag: "เสื้อ POD • ETSY × PRINTIFY",
-          desc: "ลายเสื้อ 300 DPI พร้อมพรีวิวสลับเสื้อสีขาวและสีกรมท่า",
-          cta: "เข้าสู่ร้านเสื้อ",
-        },
-        p2: {
-          num: "02",
-          name: "Herzes Web",
-          tag: "FULL-STACK • ERP & E-COMMERCE",
-          desc: "ระบบเว็บที่ใช้งานจริง ทั้ง ERP ร้านเช่าชุด ระบบยื่นคำร้อง และอีคอมเมิร์ซ",
-          cta: "ดูผลงานเว็บไซต์",
-        },
-        p3: {
-          num: "03",
-          name: "Herzes Digital",
-          tag: "TEMPLATES • PRINTABLES",
-          desc: "โครงสร้างสินค้าดิจิทัลสำหรับเทมเพลต ใบงาน และชุดคู่มือ",
-          cta: "เปิดหน้า Digital",
-        },
+        eyebrow: "3 แกนหลัก", title: "หมวดหมู่หลักของแบรนด์",
+        p1: { num: "01", name: "Herzes Shop", tag: "เสื้อ POD • ETSY × PRINTIFY", desc: "ลายเสื้อ 300 DPI พร้อมพรีวิวสลับเสื้อสีขาวและสีกรมท่า", cta: "เข้าสู่ร้านเสื้อ" },
+        p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & E-COMMERCE", desc: "ระบบเว็บที่ใช้งานจริง ทั้ง ERP ร้านเช่าชุด ระบบยื่นคำร้อง และอีคอมเมิร์ซ", cta: "ดูผลงานเว็บไซต์" },
+        p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "โครงสร้างสินค้าดิจิทัลสำหรับเทมเพลต ใบงาน และชุดคู่มือ", cta: "เปิดหน้า Digital" },
       },
-      contact: {
-        eyebrow: "ช่องทางติดต่อโดยตรง",
-        title: "ติดต่อและสอบถามงาน",
-        sub: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้ทันที",
-        tz: "กรุงเทพฯ (GMT+7)",
-        sla: "ตอบกลับภายใน 24 ชม.",
-        copy: "คัดลอก",
-        copied: "คัดลอกแล้ว",
-      },
+      contact: { eyebrow: "ช่องทางติดต่อโดยตรง", title: "ติดต่อและสอบถามงาน", sub: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้ทันที", tz: "กรุงเทพฯ (GMT+7)", sla: "ตอบกลับภายใน 24 ชม.", copy: "คัดลอก", copied: "คัดลอกแล้ว" },
       creator: {
-        toggleOpen: "ข้อมูลผู้สร้าง — ศุภเชษฐ ชัยเลิศ",
-        toggleClose: "ซ่อนข้อมูลผู้สร้าง",
-        role: "นักพัฒนาเว็บไซต์และนักออกแบบกราฟิก",
-        name: "ศุภเชษฐ ชัยเลิศ",
-        nameAlt: "Supached Chailert",
+        toggleOpen: "ข้อมูลผู้สร้าง — ศุภเชษฐ ชัยเลิศ", toggleClose: "ซ่อนข้อมูลผู้สร้าง",
+        role: "นักพัฒนาเว็บไซต์และนักออกแบบกราฟิก", name: "ศุภเชษฐ ชัยเลิศ", nameAlt: "Supached Chailert",
         bio: "ดูแลทั้งงานพัฒนาระบบและกราฟิกภายใต้ HERZES ครบทั้ง Herzes Shop, Herzes Web และ Herzes Digital Product",
-        eduLabel: "การศึกษา",
-        degree: "วท.บ. เทคโนโลยีสารสนเทศ (IT)",
-        track: "แขนงเทคโนโลยีสารสนเทศทางธุรกิจ (BI)",
-        school: "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
-        expLabel: "ประสบการณ์",
-        exp1: "Programmer (Full-Time)",
-        exp1Sub: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน",
-        exp2: "Creator @ HERZES",
-        exp2Sub: "ดูแล Herzes Shop, Herzes Web และ Digital Product",
+        eduLabel: "การศึกษา", degree: "วท.บ. เทคโนโลยีสารสนเทศ (IT)", track: "แขนงเทคโนโลยีสารสนเทศทางธุรกิจ (BI)", school: "วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยขอนแก่น",
+        expLabel: "ประสบการณ์", exp1: "Programmer (Full-Time)", exp1Sub: "พัฒนาระบบสารสนเทศและเว็บแอปพลิเคชัน", exp2: "Creator @ HERZES", exp2Sub: "ดูแล Herzes Shop, Herzes Web และ Digital Product",
       },
       footer: "สงวนลิขสิทธิ์",
     },
   }[lang];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF8F3] text-[#0B1F40] selection:bg-[#0B1F40] selection:text-[#D4AF37]">
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-        .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; background-color: #FBF8F3; color: #0B1F40; margin: 0; }
-        .hz-kinetic { display: inline-flex; flex-wrap: wrap; align-items: baseline; position: relative; }
-        .hz-kinetic__char { display: inline-block; transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--hz-delay, 0ms), color 260ms ease var(--hz-delay, 0ms); will-change: transform; }
-        .group:hover .hz-kinetic--lift .hz-kinetic__char, button:hover .hz-kinetic--lift .hz-kinetic__char, a:hover .hz-kinetic--lift .hz-kinetic__char { transform: translateY(-2.5px) skewX(-2deg); }
-        .group:hover .hz-kinetic--kerning .hz-kinetic__char, button:hover .hz-kinetic--kerning .hz-kinetic__char { transform: translateY(-1.5px); letter-spacing: 0.04em; }
-        .hz-kinetic--sweep { padding-bottom: 2px; }
-        .hz-kinetic--sweep::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, #D4AF37, #0B1F40 70%, transparent); transform: scaleX(0); transform-origin: left center; transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1); }
-        .group:hover .hz-kinetic--sweep::after, button:hover .hz-kinetic--sweep::after, a:hover .hz-kinetic--sweep::after { transform: scaleX(1); }
-        .hz-btn-sweep { position: relative; overflow: hidden; }
-        .hz-btn-sweep::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background-color: #D4AF37; transform: scaleX(0); transform-origin: left center; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1); }
-        .hz-btn-sweep:hover::after { transform: scaleX(1); }
-        @keyframes hzViewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .hz-view-enter { animation: hzViewEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-      `}</style>
-
-      <header className="sticky top-0 z-40 bg-[#FBF8F3]/95 backdrop-blur-sm border-b border-[#0B1F40]/15">
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => navigateTo("home")}
-            className="flex items-center gap-3 text-left group"
-          >
-            <HerzesLogoImage
-              src={LOGO_SRC}
-              alt="HERZES Emblem"
-              className="w-8 h-8 object-cover"
-            />
-            <div className="flex items-baseline gap-2.5">
-              <KineticText
-                text={copy.brand}
-                as="span"
-                variant="kerning"
-                className="font-editorial text-2xl font-semibold tracking-[0.2em] text-[#0B1F40]"
-              />
-              <span className="hidden sm:inline-block text-[10px] tracking-[0.22em] uppercase text-[#0B1F40]/55 border-l border-[#0B1F40]/20 pl-2.5">
-                {copy.indexMeta}
-              </span>
-            </div>
+    <div className="hz-shell">
+      <header className="hz-header">
+        <div className="hz-container hz-header-inner">
+          <button type="button" className="hz-brand-btn" onClick={() => navigateTo("home")}>
+            <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" className="hz-brand-logo" />
+            <KineticText text={copy.brand} as="span" variant="lift" className="hz-brand-title" />
+            <span className="hz-brand-meta">{copy.indexMeta}</span>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-8 text-xs tracking-[0.14em] uppercase">
+          <nav className="hz-nav">
             {[
               { id: "home", label: copy.nav.home },
               { id: "tshirt", label: copy.nav.shop },
               { id: "web", label: copy.nav.web },
               { id: "digital", label: copy.nav.digital },
             ].map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => navigateTo(item.id)}
-                className={`py-1 relative group ${
-                  activePage === item.id
-                    ? "text-[#0B1F40] font-semibold after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[19px] after:h-[2px] after:bg-[#D4AF37]"
-                    : "text-[#0B1F40]/65 hover:text-[#0B1F40]"
-                }`}
-              >
-                <KineticText text={item.label} variant="lift" staggerMs={16} />
+              <button key={item.id} type="button" className={`hz-nav-btn ${activePage === item.id ? "is-active" : ""}`} onClick={() => navigateTo(item.id)}>
+                <KineticText text={item.label} variant="lift" />
               </button>
             ))}
-            <button
-              type="button"
-              onClick={openCreatorProfile}
-              className="text-[#0B1F40]/65 hover:text-[#0B1F40] group"
-            >
-              <KineticText text={copy.nav.creator} variant="lift" staggerMs={16} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("contact-desk")}
-              className="text-[#0B1F40]/65 hover:text-[#0B1F40] group"
-            >
-              <KineticText text={copy.nav.contact} variant="lift" staggerMs={16} />
-            </button>
+            <button type="button" className="hz-nav-btn" onClick={openCreatorProfile}><KineticText text={copy.nav.creator} variant="lift" /></button>
+            <button type="button" className="hz-nav-btn" onClick={() => scrollToSection("contact-desk")}><KineticText text={copy.nav.contact} variant="lift" /></button>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <div className="inline-flex border border-[#0B1F40]/25 text-[11px] tracking-[0.15em] uppercase">
-              <button
-                type="button"
-                onClick={() => setLang("en")}
-                className={`px-2.5 py-1 ${
-                  lang === "en" ? "bg-[#0B1F40] text-[#FBF8F3]" : "text-[#0B1F40]/70"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang("th")}
-                className={`px-2.5 py-1 border-l border-[#0B1F40]/25 ${
-                  lang === "th" ? "bg-[#0B1F40] text-[#FBF8F3]" : "text-[#0B1F40]/70"
-                }`}
-              >
-                TH
-              </button>
+          <div className="hz-controls">
+            <div className="hz-lang">
+              <button type="button" className={lang === "en" ? "is-active" : ""} onClick={() => setLang("en")}>EN</button>
+              <button type="button" className={lang === "th" ? "is-active" : ""} onClick={() => setLang("th")}>TH</button>
             </div>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="lg:hidden p-1.5 border border-[#0B1F40]/25 text-[#0B1F40]"
-              aria-label="Toggle navigation"
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            <button type="button" className="hz-menu-btn" onClick={() => setMobileMenuOpen((v) => !v)} aria-label="Menu">
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-[#0B1F40]/15 bg-[#FBF8F3] px-5 py-4 space-y-2 text-xs tracking-[0.14em] uppercase">
-            <button
-              type="button"
-              onClick={() => navigateTo("home")}
-              className="block w-full text-left py-2"
-            >
-              {copy.nav.home}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo("tshirt")}
-              className="block w-full text-left py-2"
-            >
-              {copy.nav.shop}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo("web")}
-              className="block w-full text-left py-2"
-            >
-              {copy.nav.web}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTo("digital")}
-              className="block w-full text-left py-2"
-            >
-              {copy.nav.digital}
-            </button>
-            <button
-              type="button"
-              onClick={openCreatorProfile}
-              className="block w-full text-left py-2"
-            >
-              {copy.nav.creator}
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("contact-desk")}
-              className="block w-full text-left py-2"
-            >
-              {copy.nav.contact}
-            </button>
+          <div className="hz-drawer">
+            <button type="button" onClick={() => navigateTo("home")}>{copy.nav.home}</button>
+            <button type="button" onClick={() => navigateTo("tshirt")}>{copy.nav.shop}</button>
+            <button type="button" onClick={() => navigateTo("web")}>{copy.nav.web}</button>
+            <button type="button" onClick={() => navigateTo("digital")}>{copy.nav.digital}</button>
+            <button type="button" onClick={openCreatorProfile}>{copy.nav.creator}</button>
+            <button type="button" onClick={() => scrollToSection("contact-desk")}>{copy.nav.contact}</button>
           </div>
         )}
       </header>
 
-      <main key={activePage} className="flex-grow hz-view-enter">
+      <main key={activePage} className="hz-main hz-view-enter">
         {activePage === "home" && (
           <>
-            <section className="border-b border-[#0B1F40]/15">
-              <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-7 px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24 lg:border-r border-[#0B1F40]/15 flex flex-col justify-between">
+            <section className="hz-hero-section">
+              <div className="hz-container hz-hero-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>
+                <div className="hz-hero-left">
                   <div>
-                    <div className="inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[#0B1F40]/70 mb-8">
-                      <span className="w-2 h-2 bg-[#D4AF37]" />
-                      {copy.hero.eyebrow}
-                    </div>
-                    <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[4.25rem] font-normal leading-[1.03] text-[#0B1F40] max-w-2xl group">
-                      <KineticText
-                        text={copy.hero.headline}
-                        variant="kerning"
-                        staggerMs={12}
-                        maxDelayMs={260}
-                      />
-                    </h1>
-                    <p className="mt-7 text-sm sm:text-base text-[#0B1F40]/70 max-w-xl">
-                      {copy.hero.sub}
-                    </p>
+                    <div className="hz-eyebrow"><span className="hz-eyebrow-dot" />{copy.hero.eyebrow}</div>
+                    <h1 className="hz-hero-title"><KineticText text={copy.hero.headline} variant="lift" staggerMs={12} maxDelayMs={240} /></h1>
+                    <p className="hz-hero-sub">{copy.hero.sub}</p>
                   </div>
-                  <div className="mt-12 pt-8 border-t border-[#0B1F40]/12 flex flex-wrap gap-4">
-                    <button
-                      type="button"
-                      onClick={() => navigateTo("tshirt")}
-                      className="hz-btn-sweep group px-7 py-3.5 bg-[#0B1F40] text-[#FBF8F3] text-xs tracking-[0.18em] uppercase inline-flex items-center gap-3"
-                    >
+                  <div className="hz-hero-actions">
+                    <button type="button" className="hz-btn-primary" onClick={() => navigateTo("tshirt")}>
                       <KineticText text={copy.hero.ctaPrimary} variant="lift" />
-                      <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
+                      <ArrowRight size={16} color="#D4AF37" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateTo("web")}
-                      className="hz-btn-sweep group px-7 py-3.5 border border-[#0B1F40]/30 text-[#0B1F40] text-xs tracking-[0.18em] uppercase inline-flex items-center gap-3"
-                    >
+                    <button type="button" className="hz-btn-outline" onClick={() => navigateTo("web")}>
                       <KineticText text={copy.hero.ctaSecondary} variant="lift" />
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight size={16} />
                     </button>
                   </div>
                 </div>
-
-                <div className="lg:col-span-5 bg-[#0B1F40] text-[#FBF8F3] px-5 sm:px-8 lg:px-12 py-14 sm:py-20 flex flex-col justify-between">
-                  <div className="flex items-center justify-between text-[10px] tracking-[0.24em] uppercase text-[#D4AF37]">
-                    <span>{copy.hero.captionLeft}</span>
-                    <span>01/03</span>
-                  </div>
-                  <div className="my-12 flex items-center justify-center">
-                    <div className="w-52 h-52 sm:w-60 sm:h-60 border border-[#D4AF37]/45 p-4 bg-[#FBF8F3]">
-                      <HerzesLogoImage
-                        src={LOGO_SRC}
-                        alt="HERZES Emblem"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between pt-6 border-t border-[#FBF8F3]/15 text-[11px] tracking-[0.2em] uppercase text-[#FBF8F3]/75">
-                    <span>{copy.hero.captionRight}</span>
-                    <span className="text-[#D4AF37]">SHOP • WEB • DIGITAL</span>
-                  </div>
+                <div className="hz-hero-right">
+                  <div className="hz-plate-top"><span>{copy.hero.captionLeft}</span><span>01/03</span></div>
+                  <div className="hz-plate-box"><HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" /></div>
+                  <div className="hz-plate-bottom"><span>{copy.hero.captionRight}</span><span style={{ color: "#D4AF37" }}>SHOP • WEB • DIGITAL</span></div>
                 </div>
               </div>
             </section>
 
-            <section className="border-b border-[#0B1F40]/15">
-              <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10 flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#0B1F40]/15">
-                <div>
-                  <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
-                    {copy.pillars.eyebrow}
-                  </div>
-                  <h2 className="font-editorial text-3xl sm:text-4xl text-[#0B1F40] mt-1">
-                    {copy.pillars.title}
-                  </h2>
-                </div>
-                <div className="text-[11px] tracking-[0.18em] uppercase text-[#0B1F40]/55">
-                  01 — 03 INDEX
-                </div>
+            <section>
+              <div className="hz-container hz-section-head">
+                <div><div className="hz-kicker">{copy.pillars.eyebrow}</div><h2 className="hz-section-title">{copy.pillars.title}</h2></div>
+                <div style={{ fontSize: 11, letterSpacing: "0.18em", opacity: 0.55 }}>01 — 03 INDEX</div>
               </div>
-
-              <div className="max-w-[1380px] mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0B1F40]/15">
+              <div className="hz-container hz-pillars-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>
                 {[
                   { data: copy.pillars.p1, page: "tshirt" },
                   { data: copy.pillars.p2, page: "web" },
                   { data: copy.pillars.p3, page: "digital" },
                 ].map(({ data, page }) => (
-                  <article
-                    key={data.num}
-                    onClick={() => navigateTo(page)}
-                    className="group cursor-pointer p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FBF8F3] hover:bg-white transition-colors"
-                  >
+                  <article key={data.num} className="hz-pillar-card" onClick={() => navigateTo(page)}>
                     <div>
-                      <div className="flex items-center justify-between mb-10">
-                        <span className="font-editorial text-4xl text-[#0B1F40] group-hover:text-[#B8952B]">
-                          {data.num}
-                        </span>
-                        <span className="text-[10px] tracking-[0.2em] uppercase text-[#0B1F40]/60">
-                          {data.tag}
-                        </span>
-                      </div>
-                      <h3 className="font-editorial text-3xl text-[#0B1F40] mb-3">
-                        <KineticText text={data.name} variant="sweep" staggerMs={18} />
-                      </h3>
-                      <p className="text-sm text-[#0B1F40]/70">{data.desc}</p>
+                      <div className="hz-pillar-top"><span className="hz-pillar-num">{data.num}</span><span className="hz-pillar-tag">{data.tag}</span></div>
+                      <h3 className="hz-pillar-title"><KineticText text={data.name} variant="sweep" /></h3>
+                      <p className="hz-pillar-desc">{data.desc}</p>
                     </div>
-                    <div className="mt-10 pt-5 border-t border-[#0B1F40]/12 flex items-center justify-between text-xs tracking-[0.18em] uppercase">
-                      <KineticText text={data.cta} variant="lift" staggerMs={14} />
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 group-hover:text-[#D4AF37] transition-all" />
-                    </div>
+                    <div className="hz-pillar-cta"><span>{data.cta}</span><ArrowRight size={16} /></div>
                   </article>
                 ))}
               </div>
             </section>
 
-            <section id="contact-desk" className="border-b border-[#0B1F40]/15">
-              <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:border-r border-[#0B1F40]/15">
-                  <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
-                    {copy.contact.eyebrow}
-                  </div>
-                  <h2 className="font-editorial text-3xl sm:text-5xl text-[#0B1F40] mt-2">
-                    {copy.contact.title}
-                  </h2>
-                  <p className="text-sm text-[#0B1F40]/70 mt-4 max-w-md">
-                    {copy.contact.sub}
-                  </p>
-                  <div className="flex flex-wrap gap-4 mt-7 text-[11px] tracking-[0.16em] uppercase text-[#0B1F40]/65">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      {copy.contact.tz}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      {copy.contact.sla}
-                    </span>
+            <section id="contact-desk" className="hz-contact-section">
+              <div className="hz-container hz-contact-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>
+                <div className="hz-contact-left">
+                  <div className="hz-kicker">{copy.contact.eyebrow}</div>
+                  <h2 className="hz-section-title">{copy.contact.title}</h2>
+                  <p className="hz-hero-sub" style={{ marginTop: 14 }}>{copy.contact.sub}</p>
+                  <div className="hz-contact-meta">
+                    <span><Globe size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.contact.tz}</span>
+                    <span><Clock size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.contact.sla}</span>
                   </div>
                 </div>
-                <div className="lg:col-span-7 divide-y divide-[#0B1F40]/15">
-                  <div className="px-5 sm:px-8 lg:px-12 py-6 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      <Mail className="w-4 h-4 text-[#0B1F40]/60" />
-                      <a
-                        href="mailto:shopherzes@gmail.com"
-                        className="text-sm sm:text-base font-medium text-[#0B1F40]"
-                      >
-                        shopherzes@gmail.com
-                      </a>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className="px-3.5 py-1.5 border border-[#0B1F40]/25 text-[11px] tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
-                    >
-                      {copiedEmail ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          {copy.contact.copied}
-                        </>
-                      ) : (
-                        copy.contact.copy
-                      )}
+                <div>
+                  <div className="hz-contact-row">
+                    <a href="mailto:shopherzes@gmail.com" style={{ display: "inline-flex", alignItems: "center", gap: 10, color: "inherit", textDecoration: "none", fontWeight: 500 }}>
+                      <Mail size={16} /> shopherzes@gmail.com
+                    </a>
+                    <button type="button" className="hz-copy-btn" onClick={handleCopyEmail}>
+                      {copiedEmail ? <><Check size={14} />{copy.contact.copied}</> : copy.contact.copy}
                     </button>
                   </div>
-                  <a
-                    href="https://wa.me/66993984272"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-5 sm:px-8 lg:px-12 py-6 flex items-center justify-between hover:bg-white"
-                  >
-                    <span className="inline-flex items-center gap-3 text-sm sm:text-base font-medium">
-                      <MessageCircle className="w-4 h-4 text-[#0B1F40]/60" />
-                      WhatsApp — +66 99-398-4272
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
+                  <a href="https://wa.me/66993984272" target="_blank" rel="noreferrer" className="hz-contact-row">
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 500 }}><MessageCircle size={16} /> WhatsApp — +66 99-398-4272</span>
+                    <ArrowUpRight size={16} />
                   </a>
-                  <a
-                    href="https://www.instagram.com/luk__yaaa__/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="px-5 sm:px-8 lg:px-12 py-6 flex items-center justify-between hover:bg-white"
-                  >
-                    <span className="inline-flex items-center gap-3 text-sm sm:text-base font-medium">
-                      <Instagram className="w-4 h-4 text-[#0B1F40]/60" />
-                      Instagram — @luk__yaaa__
-                    </span>
-                    <ArrowUpRight className="w-4 h-4" />
+                  <a href="https://www.instagram.com/luk__yaaa__/" target="_blank" rel="noreferrer" className="hz-contact-row">
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 500 }}><Instagram size={16} /> Instagram — @luk__yaaa__</span>
+                    <ArrowUpRight size={16} />
                   </a>
                 </div>
               </div>
             </section>
 
-            <section
-              id="creator-index"
-              className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10"
-            >
-              <button
-                type="button"
-                onClick={() => setCreatorOpen((v) => !v)}
-                className="w-full py-4 border-b border-[#0B1F40]/20 flex items-center justify-between text-xs tracking-[0.2em] uppercase"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <User className="w-4 h-4 text-[#D4AF37]" />
-                  {creatorOpen ? copy.creator.toggleClose : copy.creator.toggleOpen}
-                </span>
-                {creatorOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            <section id="creator-index" className="hz-container hz-creator-wrap">
+              <button type="button" className="hz-creator-toggle" onClick={() => setCreatorOpen((v) => !v)}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}><User size={16} color="#D4AF37" />{creatorOpen ? copy.creator.toggleClose : copy.creator.toggleOpen}</span>
+                {creatorOpen ? <Minus size={16} /> : <Plus size={16} />}
               </button>
               {creatorOpen && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-x border-[#0B1F40]/15 bg-white">
-                  <div className="lg:col-span-4 p-8 lg:border-r border-[#0B1F40]/15">
-                    <div className="flex items-center gap-3 mb-4">
-                      <img
-                        src="/enjoyjune.jpg"
-                        alt={copy.creator.name}
-                        className="w-14 h-14 object-cover border border-[#0B1F40]/20"
-                      />
-                      <div>
-                        <div className="text-[10px] tracking-[0.24em] uppercase text-[#B8952B] font-semibold">
-                          {copy.creator.role}
-                        </div>
-                        <h3 className="font-editorial text-2xl">{copy.creator.name}</h3>
-                      </div>
+                <div className="hz-creator-panel">
+                  <div className="hz-creator-col">
+                    <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>
+                      <img src="/enjoyjune.jpg" alt={copy.creator.name} style={{ width: 56, height: 56, objectFit: "cover", border: "1px solid rgba(11,31,64,0.2)" }} />
+                      <div><div className="hz-kicker">{copy.creator.role}</div><h3 className="hz-pillar-title" style={{ fontSize: 24, margin: 0 }}>{copy.creator.name}</h3></div>
                     </div>
-                    <p className="text-sm text-[#0B1F40]/75">{copy.creator.bio}</p>
+                    <p className="hz-pillar-desc">{copy.creator.bio}</p>
                   </div>
-                  <div className="lg:col-span-4 p-8 lg:border-r border-[#0B1F40]/15">
-                    <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#0B1F40]/60 mb-4">
-                      <GraduationCap className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      {copy.creator.eduLabel}
-                    </div>
-                    <div className="font-medium text-sm">{copy.creator.degree}</div>
-                    <div className="text-xs text-[#0B1F40]/75 mt-1">{copy.creator.track}</div>
-                    <div className="text-xs text-[#0B1F40]/60 mt-3">{copy.creator.school}</div>
+                  <div className="hz-creator-col">
+                    <div className="hz-pillar-tag" style={{ marginBottom: 12 }}><GraduationCap size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.creator.eduLabel}</div>
+                    <div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.degree}</div>
+                    <div style={{ fontSize: 13, opacity: 0.78, marginTop: 4 }}>{copy.creator.track}</div>
+                    <div style={{ fontSize: 13, opacity: 0.65, marginTop: 10 }}>{copy.creator.school}</div>
                   </div>
-                  <div className="lg:col-span-4 p-8 space-y-4">
-                    <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#0B1F40]/60">
-                      <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      {copy.creator.expLabel}
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm">{copy.creator.exp1}</div>
-                      <div className="text-xs text-[#0B1F40]/65">{copy.creator.exp1Sub}</div>
-                    </div>
-                    <div>
-                      <div className="font-medium text-sm">{copy.creator.exp2}</div>
-                      <div className="text-xs text-[#0B1F40]/65">{copy.creator.exp2Sub}</div>
-                    </div>
+                  <div className="hz-creator-col">
+                    <div className="hz-pillar-tag" style={{ marginBottom: 12 }}><Briefcase size={14} color="#D4AF37" style={{ verticalAlign: "-2px", marginRight: 6 }} />{copy.creator.expLabel}</div>
+                    <div style={{ marginBottom: 14 }}><div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.exp1}</div><div style={{ fontSize: 13, opacity: 0.68 }}>{copy.creator.exp1Sub}</div></div>
+                    <div><div style={{ fontWeight: 600, fontSize: 14 }}>{copy.creator.exp2}</div><div style={{ fontSize: 13, opacity: 0.68 }}>{copy.creator.exp2Sub}</div></div>
                   </div>
                 </div>
               )}
@@ -636,32 +274,20 @@ export default function App() {
           </>
         )}
 
-        {activePage === "tshirt" && (
-          <HerzesTshirtPage lang={lang} onNavigate={navigateTo} />
-        )}
-        {activePage === "web" && (
-          <HerzesWebPage lang={lang} onNavigate={navigateTo} />
-        )}
-        {activePage === "digital" && (
-          <HerzesDigitalPage lang={lang} onNavigate={navigateTo} />
-        )}
+        {activePage === "tshirt" && <HerzesTshirtPage lang={lang} onNavigate={navigateTo} />}
+        {activePage === "web" && <HerzesWebPage lang={lang} onNavigate={navigateTo} />}
+        {activePage === "digital" && <HerzesDigitalPage lang={lang} onNavigate={navigateTo} />}
       </main>
 
-      <footer className="bg-[#0B1F40] text-[#FBF8F3] mt-auto">
-        <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-[0.14em]">
-          <div className="flex items-center gap-3">
-            <HerzesLogoImage
-              src={LOGO_SRC}
-              alt="HERZES"
-              className="w-6 h-6 object-cover"
-            />
-            <span className="font-editorial text-xl tracking-[0.22em]">{copy.brand}</span>
-            <span className="text-[#D4AF37]">/</span>
-            <span className="text-[#FBF8F3]/65 uppercase text-[10px] tracking-[0.2em]">
-              Shop • Web • Digital
-            </span>
+      <footer className="hz-footer">
+        <div className="hz-container hz-footer-inner">
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+            <HerzesLogoImage src={LOGO_SRC} alt="HERZES" style={{ width: 24, height: 24, objectFit: "cover" }} />
+            <span className="hz-brand-title" style={{ fontSize: 20 }}>HERZES</span>
+            <span style={{ color: "#D4AF37" }}>/</span>
+            <span style={{ fontSize: 10, letterSpacing: "0.2em", opacity: 0.7 }}>SHOP • WEB • DIGITAL</span>
           </div>
-          <div className="text-[#FBF8F3]/65 text-[11px]">
+          <div style={{ fontSize: 11, opacity: 0.7 }}>
             &copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert
           </div>
         </div>

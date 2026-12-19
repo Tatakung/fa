@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { KineticText, HerzesLogoImage, GarmentSilhouette, LOGO_SRC } from "./HerzesBrandMarks";
+import {
+  KineticText,
+  HerzesLogoImage,
+  GarmentSilhouette,
+  LOGO_SRC,
+} from "./HerzesBrandMarks";
 
 const TSHIRT_DESIGNS = [
   {
@@ -100,17 +105,27 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
           <KineticText text={copy.back} variant="lift" />
         </button>
         <div className="flex items-center gap-3 text-xs tracking-[0.16em] uppercase">
-          <button type="button" onClick={() => onNavigate("web")} className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]">
+          <button
+            type="button"
+            onClick={() => onNavigate("web")}
+            className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]"
+          >
             Herzes Web
           </button>
-          <button type="button" onClick={() => onNavigate("digital")} className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]">
+          <button
+            type="button"
+            onClick={() => onNavigate("digital")}
+            className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]"
+          >
             Digital
           </button>
         </div>
       </div>
 
       <div className="border border-[#0B1F40]/15 bg-white p-8 sm:p-10 mb-10">
-        <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">{copy.eyebrow}</div>
+        <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
+          {copy.eyebrow}
+        </div>
         <h1 className="font-editorial text-4xl sm:text-5xl mt-2">{copy.title}</h1>
         <p className="text-sm text-[#0B1F40]/70 mt-3 max-w-2xl">{copy.sub}</p>
       </div>
@@ -119,7 +134,10 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
         {TSHIRT_DESIGNS.map((item) => {
           const variant = garmentColors[item.id] || item.defaultGarment;
           return (
-            <article key={item.id} className="border-r border-b border-[#0B1F40]/15 bg-white flex flex-col">
+            <article
+              key={item.id}
+              className="border-r border-b border-[#0B1F40]/15 bg-white flex flex-col"
+            >
               <div
                 className={`relative h-80 flex items-center justify-center border-b border-[#0B1F40]/15 ${
                   variant === "navy" ? "bg-[#0B1F40]" : "bg-[#F4EFE6]"
@@ -143,7 +161,9 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
                 <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#FBF8F3] border border-[#0B1F40]/20 px-3 py-1.5 text-[11px]">
                   <button
                     type="button"
-                    onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "white" }))}
+                    onClick={() =>
+                      setGarmentColors((p) => ({ ...p, [item.id]: "white" }))
+                    }
                     className={variant === "white" ? "font-bold underline" : "opacity-65"}
                   >
                     {copy.white}
@@ -151,7 +171,9 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
                   <span>/</span>
                   <button
                     type="button"
-                    onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "navy" }))}
+                    onClick={() =>
+                      setGarmentColors((p) => ({ ...p, [item.id]: "navy" }))
+                    }
                     className={variant === "navy" ? "font-bold underline" : "opacity-65"}
                   >
                     {copy.navy}
@@ -167,7 +189,10 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
                 <p className="text-sm text-[#0B1F40]/70 mt-2">{item.subtitle[lang]}</p>
                 <div className="flex flex-wrap gap-1.5 mt-4">
                   {item.specs.map((spec, i) => (
-                    <span key={i} className="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-[#0B1F40]/15">
+                    <span
+                      key={i}
+                      className="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-[#0B1F40]/15"
+                    >
                       {spec}
                     </span>
                   ))}

@@ -51,7 +51,7 @@ export function HerzesLogoImage({
 export function GarmentSilhouette({ variant = "white" }) {
   const isNavy = variant === "navy";
   return (
-    <svg viewBox="0 0 320 350" className="w-56 h-60" aria-hidden="true">
+    <svg viewBox="0 0 320 350" width="224" height="240" aria-hidden="true">
       <path
         d="M105 32 L128 24 Q160 44 192 24 L215 32 L292 78 L264 132 L232 114 L232 322 Q160 330 88 322 L88 114 L56 132 L28 78 Z"
         fill={isNavy ? "#0B1F40" : "#FDFBF7"}

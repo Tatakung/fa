@@ -12,10 +12,7 @@ const TSHIRT_DESIGNS = [
     id: "wanderlust-grace",
     code: "HZ-001",
     edition: "EDITION 01",
-    title: {
-      th: "Wanderlust & Grace — Silhouette Edition",
-      en: "Wanderlust & Grace — Silhouette Edition",
-    },
+    title: { th: "Wanderlust & Grace — Silhouette Edition", en: "Wanderlust & Grace — Silhouette Edition" },
     subtitle: {
       th: "ลายผู้หญิงเดินหันข้างพร้อมเงาซ้อน 2 เฉดสี ไฟล์พิมพ์ความละเอียด 300 DPI",
       en: "Side-profile woman illustration with dual-tone shadow silhouette, 300 DPI print-ready.",
@@ -29,13 +26,10 @@ const TSHIRT_DESIGNS = [
     id: "herzes-emblem-tee",
     code: "HZ-002",
     edition: "EDITION 02",
-    title: {
-      th: "HERZES Crest — Signature Graphic Tee",
-      en: "HERZES Crest — Signature Graphic Tee",
-    },
+    title: { th: "HERZES Crest — Signature Graphic Tee", en: "HERZES Crest — Signature Graphic Tee" },
     subtitle: {
       th: "ลายตราประทับซิลูเอต HERZES โทนกรมท่าและทองแชมเปญ พิมพ์คมชัด",
-      en: "Signature circular HERZES crest graphic in classic navy and champagne gold tones.",
+      en: "Signature HERZES crest graphic in classic navy and champagne gold tones.",
     },
     specs: ["Printify DTG 300 DPI", "Unisex Classic Fit", "Etsy POD Edition"],
     artworkImg: LOGO_SRC,
@@ -46,10 +40,7 @@ const TSHIRT_DESIGNS = [
     id: "upcoming-collection-03",
     code: "HZ-003",
     edition: "DROP 03",
-    title: {
-      th: "Graphic Series — Drop 03",
-      en: "Graphic Series — Drop 03",
-    },
+    title: { th: "Graphic Series — Drop 03", en: "Graphic Series — Drop 03" },
     subtitle: {
       th: "พื้นที่สำหรับลายกราฟิกชุดถัดไป เตรียมอัปโหลดและใส่ลิงก์สินค้า Etsy",
       en: "Reserved slot for upcoming graphic design release prepared for Etsy.",
@@ -94,124 +85,57 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
   }[lang];
 
   return (
-    <section className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-12">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-        <button
-          type="button"
-          onClick={() => onNavigate("home")}
-          className="text-xs tracking-[0.18em] uppercase inline-flex items-center gap-2 group"
-        >
-          <ArrowLeft className="w-4 h-4" />
+    <section className="hz-container hz-page-wrap">
+      <div className="hz-page-bar">
+        <button type="button" className="hz-btn-outline" onClick={() => onNavigate("home")}>
+          <ArrowLeft size={16} />
           <KineticText text={copy.back} variant="lift" />
         </button>
-        <div className="flex items-center gap-3 text-xs tracking-[0.16em] uppercase">
-          <button
-            type="button"
-            onClick={() => onNavigate("web")}
-            className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]"
-          >
-            Herzes Web
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate("digital")}
-            className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]"
-          >
-            Digital
-          </button>
+        <div style={{ display: "flex", gap: 10 }}>
+          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("web")}>Herzes Web</button>
+          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("digital")}>Digital</button>
         </div>
       </div>
 
-      <div className="border border-[#0B1F40]/15 bg-white p-8 sm:p-10 mb-10">
-        <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
-          {copy.eyebrow}
-        </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl mt-2">{copy.title}</h1>
-        <p className="text-sm text-[#0B1F40]/70 mt-3 max-w-2xl">{copy.sub}</p>
+      <div className="hz-banner">
+        <div className="hz-kicker">{copy.eyebrow}</div>
+        <h1 className="hz-section-title">{copy.title}</h1>
+        <p className="hz-hero-sub" style={{ marginTop: 12 }}>{copy.sub}</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#0B1F40]/15">
+      <div className="hz-grid-3">
         {TSHIRT_DESIGNS.map((item) => {
           const variant = garmentColors[item.id] || item.defaultGarment;
           return (
-            <article
-              key={item.id}
-              className="border-r border-b border-[#0B1F40]/15 bg-white flex flex-col"
-            >
-              <div
-                className={`relative h-80 flex items-center justify-center border-b border-[#0B1F40]/15 ${
-                  variant === "navy" ? "bg-[#0B1F40]" : "bg-[#F4EFE6]"
-                }`}
-              >
-                <span className="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase px-2.5 py-1 bg-[#0B1F40] text-[#FBF8F3]">
-                  {item.code}
-                </span>
+            <article key={item.id} className="hz-card">
+              <div className={`hz-mockup-stage ${variant === "navy" ? "is-navy" : "is-white"}`}>
+                <span className="hz-mockup-code">{item.code}</span>
                 <GarmentSilhouette variant={variant} />
                 {item.artworkImg ? (
-                  <HerzesLogoImage
-                    src={item.artworkImg}
-                    alt={item.title[lang]}
-                    className="absolute w-24 h-24 object-contain"
-                  />
+                  <HerzesLogoImage src={item.artworkImg} alt={item.title[lang]} className="hz-mockup-art" />
                 ) : (
-                  <div className="absolute border border-dashed border-[#D4AF37] text-[#D4AF37] px-4 py-3 text-xs text-center whitespace-pre-line">
-                    {copy.slot}
-                  </div>
+                  <div className="hz-mockup-slot">{copy.slot}</div>
                 )}
-                <div className="absolute bottom-4 right-4 flex items-center gap-2 bg-[#FBF8F3] border border-[#0B1F40]/20 px-3 py-1.5 text-[11px]">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setGarmentColors((p) => ({ ...p, [item.id]: "white" }))
-                    }
-                    className={variant === "white" ? "font-bold underline" : "opacity-65"}
-                  >
-                    {copy.white}
-                  </button>
+                <div className="hz-swatch-bar">
+                  <button type="button" className={variant === "white" ? "is-active" : ""} onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "white" }))}>{copy.white}</button>
                   <span>/</span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setGarmentColors((p) => ({ ...p, [item.id]: "navy" }))
-                    }
-                    className={variant === "navy" ? "font-bold underline" : "opacity-65"}
-                  >
-                    {copy.navy}
-                  </button>
+                  <button type="button" className={variant === "navy" ? "is-active" : ""} onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "navy" }))}>{copy.navy}</button>
                 </div>
               </div>
-
-              <div className="p-6 flex-grow flex flex-col">
-                <div className="text-[10px] tracking-[0.2em] uppercase text-[#B8952B] font-semibold">
-                  {item.edition}
+              <div className="hz-card-body">
+                <div className="hz-kicker">{item.edition}</div>
+                <h2 className="hz-pillar-title" style={{ fontSize: 26, marginTop: 4 }}>{item.title[lang]}</h2>
+                <p className="hz-pillar-desc">{item.subtitle[lang]}</p>
+                <div className="hz-tags">
+                  {item.specs.map((spec, i) => <span key={i} className="hz-tag">{spec}</span>)}
                 </div>
-                <h2 className="font-editorial text-2xl mt-1">{item.title[lang]}</h2>
-                <p className="text-sm text-[#0B1F40]/70 mt-2">{item.subtitle[lang]}</p>
-                <div className="flex flex-wrap gap-1.5 mt-4">
-                  {item.specs.map((spec, i) => (
-                    <span
-                      key={i}
-                      className="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-[#0B1F40]/15"
-                    >
-                      {spec}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-auto pt-6">
+                <div style={{ marginTop: "auto", paddingTop: 24 }}>
                   {item.etsyUrl ? (
-                    <a
-                      href={item.etsyUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full py-3 bg-[#0B1F40] text-[#FBF8F3] text-xs tracking-[0.18em] uppercase flex items-center justify-center gap-2"
-                    >
-                      {copy.buy}
-                      <ExternalLink className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <a href={item.etsyUrl} target="_blank" rel="noreferrer" className="hz-link-action">
+                      {copy.buy} <ExternalLink size={14} />
                     </a>
                   ) : (
-                    <div className="w-full py-3 border border-dashed border-[#0B1F40]/25 text-center text-xs text-[#0B1F40]/55">
-                      {copy.pending}
-                    </div>
+                    <div className="hz-link-disabled">{copy.pending}</div>
                   )}
                 </div>
               </div>

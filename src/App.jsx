@@ -50,7 +50,10 @@ export default function App() {
     setMobileMenuOpen(false);
     if (activePage !== "home") {
       setActivePage("home");
-      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80);
+      setTimeout(
+        () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }),
+        80
+      );
     } else {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }
@@ -71,10 +74,18 @@ export default function App() {
     en: {
       brand: "HERZES",
       indexMeta: "US & EU EDITION",
-      nav: { home: "Index", shop: "Herzes Shop", web: "Herzes Web", digital: "Digital", creator: "Creator", contact: "Contact" },
+      nav: {
+        home: "Index",
+        shop: "Herzes Shop",
+        web: "Herzes Web",
+        digital: "Digital",
+        creator: "Creator",
+        contact: "Contact",
+      },
       hero: {
         eyebrow: "ISSUE 01 — INTERNATIONAL BRAND & SYSTEMS HOUSE",
-        headline: "Quietly authoritative craft across apparel, software, and digital goods.",
+        headline:
+          "Quietly authoritative craft across apparel, software, and digital goods.",
         sub: "Engineered in Bangkok for clients and collectors across the United States and Europe. Three disciplined pillars under one house mark.",
         ctaPrimary: "Explore Herzes Shop",
         ctaSecondary: "View Web Engineering",
@@ -84,11 +95,37 @@ export default function App() {
       pillars: {
         eyebrow: "THREE PILLARS",
         title: "Selected Divisions",
-        p1: { num: "01", name: "Herzes Shop", tag: "POD APPAREL • ETSY × PRINTIFY", desc: "300 DPI graphic t-shirts with dual-tone garment previews in ivory white and classic navy.", cta: "Enter Shop" },
-        p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & COMMERCE", desc: "Production web applications, rental ERP suites, grant portals, and API-driven storefronts.", cta: "View Case Studies" },
-        p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "Structured digital archive for UI layouts, math worksheets, and operational kits.", cta: "Open Archive" },
+        p1: {
+          num: "01",
+          name: "Herzes Shop",
+          tag: "POD APPAREL • ETSY × PRINTIFY",
+          desc: "300 DPI graphic t-shirts with dual-tone garment previews in ivory white and classic navy.",
+          cta: "Enter Shop",
+        },
+        p2: {
+          num: "02",
+          name: "Herzes Web",
+          tag: "FULL-STACK • ERP & COMMERCE",
+          desc: "Production web applications, rental ERP suites, grant portals, and API-driven storefronts.",
+          cta: "View Case Studies",
+        },
+        p3: {
+          num: "03",
+          name: "Herzes Digital",
+          tag: "TEMPLATES • PRINTABLES",
+          desc: "Structured digital archive for UI layouts, math worksheets, and operational kits.",
+          cta: "Open Archive",
+        },
       },
-      contact: { eyebrow: "DIRECT INQUIRIES", title: "Commission & Trade Desk", sub: "Direct communication for US & European partners, custom web builds, and wholesale inquiries.", tz: "Bangkok (GMT+7)", sla: "Response < 24h", copy: "Copy", copied: "Copied" },
+      contact: {
+        eyebrow: "DIRECT INQUIRIES",
+        title: "Commission & Trade Desk",
+        sub: "Direct communication for US & European partners, custom web builds, and wholesale inquiries.",
+        tz: "Bangkok (GMT+7)",
+        sla: "Response < 24h",
+        copy: "Copy",
+        copied: "Copied",
+      },
       creator: {
         toggleOpen: "Creator Dossier — Supached Chailert",
         toggleClose: "Close Creator Dossier",
@@ -111,10 +148,18 @@ export default function App() {
     th: {
       brand: "HERZES",
       indexMeta: "ฉบับสากล US & EU",
-      nav: { home: "หน้าหลัก", shop: "Herzes Shop", web: "Herzes Web", digital: "Digital", creator: "ผู้สร้าง", contact: "ติดต่อ" },
+      nav: {
+        home: "หน้าหลัก",
+        shop: "Herzes Shop",
+        web: "Herzes Web",
+        digital: "Digital",
+        creator: "ผู้สร้าง",
+        contact: "ติดต่อ",
+      },
       hero: {
         eyebrow: "ฉบับที่ 01 — แบรนด์และระบบดิจิทัลระดับสากล",
-        headline: "ความประณีตที่เรียบขรึม ทั้งเสื้อผ้า ระบบเว็บ และสินค้าดิจิทัล",
+        headline:
+          "ความประณีตที่เรียบขรึม ทั้งเสื้อผ้า ระบบเว็บ และสินค้าดิจิทัล",
         sub: "พัฒนาจากกรุงเทพฯ เพื่อลูกค้าในสหรัฐอเมริกาและยุโรป รวม 3 แกนหลักไว้ภายใต้เอกลักษณ์เดียว",
         ctaPrimary: "เข้าสู่ Herzes Shop",
         ctaSecondary: "ดูผลงาน Herzes Web",
@@ -124,11 +169,37 @@ export default function App() {
       pillars: {
         eyebrow: "3 แกนหลัก",
         title: "หมวดหมู่หลักของแบรนด์",
-        p1: { num: "01", name: "Herzes Shop", tag: "เสื้อ POD • ETSY × PRINTIFY", desc: "ลายเสื้อ 300 DPI พร้อมพรีวิวสลับเสื้อสีขาวและสีกรมท่า", cta: "เข้าสู่ร้านเสื้อ" },
-        p2: { num: "02", name: "Herzes Web", tag: "FULL-STACK • ERP & E-COMMERCE", desc: "ระบบเว็บที่ใช้งานจริง ทั้ง ERP ร้านเช่าชุด ระบบยื่นคำร้อง และอีคอมเมิร์ซ", cta: "ดูผลงานเว็บไซต์" },
-        p3: { num: "03", name: "Herzes Digital", tag: "TEMPLATES • PRINTABLES", desc: "โครงสร้างสินค้าดิจิทัลสำหรับเทมเพลต ใบงาน และชุดคู่มือ", cta: "เปิดหน้า Digital" },
+        p1: {
+          num: "01",
+          name: "Herzes Shop",
+          tag: "เสื้อ POD • ETSY × PRINTIFY",
+          desc: "ลายเสื้อ 300 DPI พร้อมพรีวิวสลับเสื้อสีขาวและสีกรมท่า",
+          cta: "เข้าสู่ร้านเสื้อ",
+        },
+        p2: {
+          num: "02",
+          name: "Herzes Web",
+          tag: "FULL-STACK • ERP & E-COMMERCE",
+          desc: "ระบบเว็บที่ใช้งานจริง ทั้ง ERP ร้านเช่าชุด ระบบยื่นคำร้อง และอีคอมเมิร์ซ",
+          cta: "ดูผลงานเว็บไซต์",
+        },
+        p3: {
+          num: "03",
+          name: "Herzes Digital",
+          tag: "TEMPLATES • PRINTABLES",
+          desc: "โครงสร้างสินค้าดิจิทัลสำหรับเทมเพลต ใบงาน และชุดคู่มือ",
+          cta: "เปิดหน้า Digital",
+        },
       },
-      contact: { eyebrow: "ช่องทางติดต่อโดยตรง", title: "ติดต่อและสอบถามงาน", sub: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้ทันที", tz: "กรุงเทพฯ (GMT+7)", sla: "ตอบกลับภายใน 24 ชม.", copy: "คัดลอก", copied: "คัดลอกแล้ว" },
+      contact: {
+        eyebrow: "ช่องทางติดต่อโดยตรง",
+        title: "ติดต่อและสอบถามงาน",
+        sub: "รองรับลูกค้าต่างประเทศ ติดต่อผ่านอีเมล WhatsApp หรือ Instagram ได้ทันที",
+        tz: "กรุงเทพฯ (GMT+7)",
+        sla: "ตอบกลับภายใน 24 ชม.",
+        copy: "คัดลอก",
+        copied: "คัดลอกแล้ว",
+      },
       creator: {
         toggleOpen: "ข้อมูลผู้สร้าง — ศุภเชษฐ ชัยเลิศ",
         toggleClose: "ซ่อนข้อมูลผู้สร้าง",
@@ -155,7 +226,7 @@ export default function App() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
         .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
-        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; background-color: #FBF8F3; color: #0B1F40; }
+        body { font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; background-color: #FBF8F3; color: #0B1F40; margin: 0; }
         .hz-kinetic { display: inline-flex; flex-wrap: wrap; align-items: baseline; position: relative; }
         .hz-kinetic__char { display: inline-block; transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1) var(--hz-delay, 0ms), color 260ms ease var(--hz-delay, 0ms); will-change: transform; }
         .group:hover .hz-kinetic--lift .hz-kinetic__char, button:hover .hz-kinetic--lift .hz-kinetic__char, a:hover .hz-kinetic--lift .hz-kinetic__char { transform: translateY(-2.5px) skewX(-2deg); }
@@ -172,10 +243,23 @@ export default function App() {
 
       <header className="sticky top-0 z-40 bg-[#FBF8F3]/95 backdrop-blur-sm border-b border-[#0B1F40]/15">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between">
-          <button type="button" onClick={() => navigateTo("home")} className="flex items-center gap-3 text-left group">
-            <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" className="w-8 h-8 object-cover" />
+          <button
+            type="button"
+            onClick={() => navigateTo("home")}
+            className="flex items-center gap-3 text-left group"
+          >
+            <HerzesLogoImage
+              src={LOGO_SRC}
+              alt="HERZES Emblem"
+              className="w-8 h-8 object-cover"
+            />
             <div className="flex items-baseline gap-2.5">
-              <KineticText text={copy.brand} as="span" variant="kerning" className="font-editorial text-2xl font-semibold tracking-[0.2em] text-[#0B1F40]" />
+              <KineticText
+                text={copy.brand}
+                as="span"
+                variant="kerning"
+                className="font-editorial text-2xl font-semibold tracking-[0.2em] text-[#0B1F40]"
+              />
               <span className="hidden sm:inline-block text-[10px] tracking-[0.22em] uppercase text-[#0B1F40]/55 border-l border-[#0B1F40]/20 pl-2.5">
                 {copy.indexMeta}
               </span>
@@ -202,20 +286,49 @@ export default function App() {
                 <KineticText text={item.label} variant="lift" staggerMs={16} />
               </button>
             ))}
-            <button type="button" onClick={openCreatorProfile} className="text-[#0B1F40]/65 hover:text-[#0B1F40] group">
+            <button
+              type="button"
+              onClick={openCreatorProfile}
+              className="text-[#0B1F40]/65 hover:text-[#0B1F40] group"
+            >
               <KineticText text={copy.nav.creator} variant="lift" staggerMs={16} />
             </button>
-            <button type="button" onClick={() => scrollToSection("contact-desk")} className="text-[#0B1F40]/65 hover:text-[#0B1F40] group">
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact-desk")}
+              className="text-[#0B1F40]/65 hover:text-[#0B1F40] group"
+            >
               <KineticText text={copy.nav.contact} variant="lift" staggerMs={16} />
             </button>
           </nav>
 
           <div className="flex items-center gap-3">
             <div className="inline-flex border border-[#0B1F40]/25 text-[11px] tracking-[0.15em] uppercase">
-              <button type="button" onClick={() => setLang("en")} className={`px-2.5 py-1 ${lang === "en" ? "bg-[#0B1F40] text-[#FBF8F3]" : "text-[#0B1F40]/70"}`}>EN</button>
-              <button type="button" onClick={() => setLang("th")} className={`px-2.5 py-1 border-l border-[#0B1F40]/25 ${lang === "th" ? "bg-[#0B1F40] text-[#FBF8F3]" : "text-[#0B1F40]/70"}`}>TH</button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`px-2.5 py-1 ${
+                  lang === "en" ? "bg-[#0B1F40] text-[#FBF8F3]" : "text-[#0B1F40]/70"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("th")}
+                className={`px-2.5 py-1 border-l border-[#0B1F40]/25 ${
+                  lang === "th" ? "bg-[#0B1F40] text-[#FBF8F3]" : "text-[#0B1F40]/70"
+                }`}
+              >
+                TH
+              </button>
             </div>
-            <button type="button" onClick={() => setMobileMenuOpen((v) => !v)} className="lg:hidden p-1.5 border border-[#0B1F40]/25 text-[#0B1F40]">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="lg:hidden p-1.5 border border-[#0B1F40]/25 text-[#0B1F40]"
+              aria-label="Toggle navigation"
+            >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
@@ -223,12 +336,48 @@ export default function App() {
 
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-[#0B1F40]/15 bg-[#FBF8F3] px-5 py-4 space-y-2 text-xs tracking-[0.14em] uppercase">
-            <button type="button" onClick={() => navigateTo("home")} className="block w-full text-left py-2">{copy.nav.home}</button>
-            <button type="button" onClick={() => navigateTo("tshirt")} className="block w-full text-left py-2">{copy.nav.shop}</button>
-            <button type="button" onClick={() => navigateTo("web")} className="block w-full text-left py-2">{copy.nav.web}</button>
-            <button type="button" onClick={() => navigateTo("digital")} className="block w-full text-left py-2">{copy.nav.digital}</button>
-            <button type="button" onClick={openCreatorProfile} className="block w-full text-left py-2">{copy.nav.creator}</button>
-            <button type="button" onClick={() => scrollToSection("contact-desk")} className="block w-full text-left py-2">{copy.nav.contact}</button>
+            <button
+              type="button"
+              onClick={() => navigateTo("home")}
+              className="block w-full text-left py-2"
+            >
+              {copy.nav.home}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo("tshirt")}
+              className="block w-full text-left py-2"
+            >
+              {copy.nav.shop}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo("web")}
+              className="block w-full text-left py-2"
+            >
+              {copy.nav.web}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo("digital")}
+              className="block w-full text-left py-2"
+            >
+              {copy.nav.digital}
+            </button>
+            <button
+              type="button"
+              onClick={openCreatorProfile}
+              className="block w-full text-left py-2"
+            >
+              {copy.nav.creator}
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact-desk")}
+              className="block w-full text-left py-2"
+            >
+              {copy.nav.contact}
+            </button>
           </div>
         )}
       </header>
@@ -245,16 +394,31 @@ export default function App() {
                       {copy.hero.eyebrow}
                     </div>
                     <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[4.25rem] font-normal leading-[1.03] text-[#0B1F40] max-w-2xl group">
-                      <KineticText text={copy.hero.headline} variant="kerning" staggerMs={12} maxDelayMs={260} />
+                      <KineticText
+                        text={copy.hero.headline}
+                        variant="kerning"
+                        staggerMs={12}
+                        maxDelayMs={260}
+                      />
                     </h1>
-                    <p className="mt-7 text-sm sm:text-base text-[#0B1F40]/70 max-w-xl">{copy.hero.sub}</p>
+                    <p className="mt-7 text-sm sm:text-base text-[#0B1F40]/70 max-w-xl">
+                      {copy.hero.sub}
+                    </p>
                   </div>
                   <div className="mt-12 pt-8 border-t border-[#0B1F40]/12 flex flex-wrap gap-4">
-                    <button type="button" onClick={() => navigateTo("tshirt")} className="hz-btn-sweep group px-7 py-3.5 bg-[#0B1F40] text-[#FBF8F3] text-xs tracking-[0.18em] uppercase inline-flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => navigateTo("tshirt")}
+                      className="hz-btn-sweep group px-7 py-3.5 bg-[#0B1F40] text-[#FBF8F3] text-xs tracking-[0.18em] uppercase inline-flex items-center gap-3"
+                    >
                       <KineticText text={copy.hero.ctaPrimary} variant="lift" />
                       <ArrowRight className="w-4 h-4 text-[#D4AF37]" />
                     </button>
-                    <button type="button" onClick={() => navigateTo("web")} className="hz-btn-sweep group px-7 py-3.5 border border-[#0B1F40]/30 text-[#0B1F40] text-xs tracking-[0.18em] uppercase inline-flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => navigateTo("web")}
+                      className="hz-btn-sweep group px-7 py-3.5 border border-[#0B1F40]/30 text-[#0B1F40] text-xs tracking-[0.18em] uppercase inline-flex items-center gap-3"
+                    >
                       <KineticText text={copy.hero.ctaSecondary} variant="lift" />
                       <ArrowUpRight className="w-4 h-4" />
                     </button>
@@ -268,7 +432,11 @@ export default function App() {
                   </div>
                   <div className="my-12 flex items-center justify-center">
                     <div className="w-52 h-52 sm:w-60 sm:h-60 border border-[#D4AF37]/45 p-4 bg-[#FBF8F3]">
-                      <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" className="w-full h-full object-cover" />
+                      <HerzesLogoImage
+                        src={LOGO_SRC}
+                        alt="HERZES Emblem"
+                        className="w-full h-full object-cover"
+                      />
                     </div>
                   </div>
                   <div className="flex items-center justify-between pt-6 border-t border-[#FBF8F3]/15 text-[11px] tracking-[0.2em] uppercase text-[#FBF8F3]/75">
@@ -282,10 +450,16 @@ export default function App() {
             <section className="border-b border-[#0B1F40]/15">
               <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10 flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#0B1F40]/15">
                 <div>
-                  <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">{copy.pillars.eyebrow}</div>
-                  <h2 className="font-editorial text-3xl sm:text-4xl text-[#0B1F40] mt-1">{copy.pillars.title}</h2>
+                  <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
+                    {copy.pillars.eyebrow}
+                  </div>
+                  <h2 className="font-editorial text-3xl sm:text-4xl text-[#0B1F40] mt-1">
+                    {copy.pillars.title}
+                  </h2>
                 </div>
-                <div className="text-[11px] tracking-[0.18em] uppercase text-[#0B1F40]/55">01 — 03 INDEX</div>
+                <div className="text-[11px] tracking-[0.18em] uppercase text-[#0B1F40]/55">
+                  01 — 03 INDEX
+                </div>
               </div>
 
               <div className="max-w-[1380px] mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0B1F40]/15">
@@ -294,11 +468,19 @@ export default function App() {
                   { data: copy.pillars.p2, page: "web" },
                   { data: copy.pillars.p3, page: "digital" },
                 ].map(({ data, page }) => (
-                  <article key={data.num} onClick={() => navigateTo(page)} className="group cursor-pointer p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FBF8F3] hover:bg-white transition-colors">
+                  <article
+                    key={data.num}
+                    onClick={() => navigateTo(page)}
+                    className="group cursor-pointer p-7 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FBF8F3] hover:bg-white transition-colors"
+                  >
                     <div>
                       <div className="flex items-center justify-between mb-10">
-                        <span className="font-editorial text-4xl text-[#0B1F40] group-hover:text-[#B8952B]">{data.num}</span>
-                        <span className="text-[10px] tracking-[0.2em] uppercase text-[#0B1F40]/60">{data.tag}</span>
+                        <span className="font-editorial text-4xl text-[#0B1F40] group-hover:text-[#B8952B]">
+                          {data.num}
+                        </span>
+                        <span className="text-[10px] tracking-[0.2em] uppercase text-[#0B1F40]/60">
+                          {data.tag}
+                        </span>
                       </div>
                       <h3 className="font-editorial text-3xl text-[#0B1F40] mb-3">
                         <KineticText text={data.name} variant="sweep" staggerMs={18} />
@@ -317,63 +499,135 @@ export default function App() {
             <section id="contact-desk" className="border-b border-[#0B1F40]/15">
               <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-5 px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:border-r border-[#0B1F40]/15">
-                  <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">{copy.contact.eyebrow}</div>
-                  <h2 className="font-editorial text-3xl sm:text-5xl text-[#0B1F40] mt-2">{copy.contact.title}</h2>
-                  <p className="text-sm text-[#0B1F40]/70 mt-4 max-w-md">{copy.contact.sub}</p>
+                  <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
+                    {copy.contact.eyebrow}
+                  </div>
+                  <h2 className="font-editorial text-3xl sm:text-5xl text-[#0B1F40] mt-2">
+                    {copy.contact.title}
+                  </h2>
+                  <p className="text-sm text-[#0B1F40]/70 mt-4 max-w-md">
+                    {copy.contact.sub}
+                  </p>
                   <div className="flex flex-wrap gap-4 mt-7 text-[11px] tracking-[0.16em] uppercase text-[#0B1F40]/65">
-                    <span className="inline-flex items-center gap-1.5"><Globe className="w-3.5 h-3.5 text-[#D4AF37]" />{copy.contact.tz}</span>
-                    <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-[#D4AF37]" />{copy.contact.sla}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      {copy.contact.tz}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      {copy.contact.sla}
+                    </span>
                   </div>
                 </div>
                 <div className="lg:col-span-7 divide-y divide-[#0B1F40]/15">
                   <div className="px-5 sm:px-8 lg:px-12 py-6 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <Mail className="w-4 h-4 text-[#0B1F40]/60" />
-                      <a href="mailto:shopherzes@gmail.com" className="text-sm sm:text-base font-medium text-[#0B1F40]">shopherzes@gmail.com</a>
+                      <a
+                        href="mailto:shopherzes@gmail.com"
+                        className="text-sm sm:text-base font-medium text-[#0B1F40]"
+                      >
+                        shopherzes@gmail.com
+                      </a>
                     </div>
-                    <button type="button" onClick={handleCopyEmail} className="px-3.5 py-1.5 border border-[#0B1F40]/25 text-[11px] tracking-[0.16em] uppercase inline-flex items-center gap-1.5">
-                      {copiedEmail ? <><Check className="w-3.5 h-3.5" />{copy.contact.copied}</> : copy.contact.copy}
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="px-3.5 py-1.5 border border-[#0B1F40]/25 text-[11px] tracking-[0.16em] uppercase inline-flex items-center gap-1.5"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          {copy.contact.copied}
+                        </>
+                      ) : (
+                        copy.contact.copy
+                      )}
                     </button>
                   </div>
-                  <a href="https://wa.me/66993984272" target="_blank" rel="noreferrer" className="px-5 sm:px-8 lg:px-12 py-6 flex items-center justify-between hover:bg-white">
-                    <span className="inline-flex items-center gap-3 text-sm sm:text-base font-medium"><MessageCircle className="w-4 h-4 text-[#0B1F40]/60" />WhatsApp — +66 99-398-4272</span>
+                  <a
+                    href="https://wa.me/66993984272"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-5 sm:px-8 lg:px-12 py-6 flex items-center justify-between hover:bg-white"
+                  >
+                    <span className="inline-flex items-center gap-3 text-sm sm:text-base font-medium">
+                      <MessageCircle className="w-4 h-4 text-[#0B1F40]/60" />
+                      WhatsApp — +66 99-398-4272
+                    </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
-                  <a href="https://www.instagram.com/luk__yaaa__/" target="_blank" rel="noreferrer" className="px-5 sm:px-8 lg:px-12 py-6 flex items-center justify-between hover:bg-white">
-                    <span className="inline-flex items-center gap-3 text-sm sm:text-base font-medium"><Instagram className="w-4 h-4 text-[#0B1F40]/60" />Instagram — @luk__yaaa__</span>
+                  <a
+                    href="https://www.instagram.com/luk__yaaa__/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-5 sm:px-8 lg:px-12 py-6 flex items-center justify-between hover:bg-white"
+                  >
+                    <span className="inline-flex items-center gap-3 text-sm sm:text-base font-medium">
+                      <Instagram className="w-4 h-4 text-[#0B1F40]/60" />
+                      Instagram — @luk__yaaa__
+                    </span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
               </div>
             </section>
 
-            <section id="creator-index" className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10">
-              <button type="button" onClick={() => setCreatorOpen((v) => !v)} className="w-full py-4 border-b border-[#0B1F40]/20 flex items-center justify-between text-xs tracking-[0.2em] uppercase">
-                <span className="inline-flex items-center gap-2.5"><User className="w-4 h-4 text-[#D4AF37]" />{creatorOpen ? copy.creator.toggleClose : copy.creator.toggleOpen}</span>
+            <section
+              id="creator-index"
+              className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-10"
+            >
+              <button
+                type="button"
+                onClick={() => setCreatorOpen((v) => !v)}
+                className="w-full py-4 border-b border-[#0B1F40]/20 flex items-center justify-between text-xs tracking-[0.2em] uppercase"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  <User className="w-4 h-4 text-[#D4AF37]" />
+                  {creatorOpen ? copy.creator.toggleClose : copy.creator.toggleOpen}
+                </span>
                 {creatorOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </button>
               {creatorOpen && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-x border-[#0B1F40]/15 bg-white">
                   <div className="lg:col-span-4 p-8 lg:border-r border-[#0B1F40]/15">
                     <div className="flex items-center gap-3 mb-4">
-                      <img src="/enjoyjune.jpg" alt={copy.creator.name} className="w-14 h-14 object-cover border border-[#0B1F40]/20" />
+                      <img
+                        src="/enjoyjune.jpg"
+                        alt={copy.creator.name}
+                        className="w-14 h-14 object-cover border border-[#0B1F40]/20"
+                      />
                       <div>
-                        <div className="text-[10px] tracking-[0.24em] uppercase text-[#B8952B] font-semibold">{copy.creator.role}</div>
+                        <div className="text-[10px] tracking-[0.24em] uppercase text-[#B8952B] font-semibold">
+                          {copy.creator.role}
+                        </div>
                         <h3 className="font-editorial text-2xl">{copy.creator.name}</h3>
                       </div>
                     </div>
                     <p className="text-sm text-[#0B1F40]/75">{copy.creator.bio}</p>
                   </div>
                   <div className="lg:col-span-4 p-8 lg:border-r border-[#0B1F40]/15">
-                    <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#0B1F40]/60 mb-4"><GraduationCap className="w-3.5 h-3.5 text-[#D4AF37]" />{copy.creator.eduLabel}</div>
+                    <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#0B1F40]/60 mb-4">
+                      <GraduationCap className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      {copy.creator.eduLabel}
+                    </div>
                     <div className="font-medium text-sm">{copy.creator.degree}</div>
                     <div className="text-xs text-[#0B1F40]/75 mt-1">{copy.creator.track}</div>
                     <div className="text-xs text-[#0B1F40]/60 mt-3">{copy.creator.school}</div>
                   </div>
                   <div className="lg:col-span-4 p-8 space-y-4">
-                    <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#0B1F40]/60"><Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />{copy.creator.expLabel}</div>
-                    <div><div className="font-medium text-sm">{copy.creator.exp1}</div><div className="text-xs text-[#0B1F40]/65">{copy.creator.exp1Sub}</div></div>
-                    <div><div className="font-medium text-sm">{copy.creator.exp2}</div><div className="text-xs text-[#0B1F40]/65">{copy.creator.exp2Sub}</div></div>
+                    <div className="inline-flex items-center gap-2 text-[10px] tracking-[0.24em] uppercase text-[#0B1F40]/60">
+                      <Briefcase className="w-3.5 h-3.5 text-[#D4AF37]" />
+                      {copy.creator.expLabel}
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm">{copy.creator.exp1}</div>
+                      <div className="text-xs text-[#0B1F40]/65">{copy.creator.exp1Sub}</div>
+                    </div>
+                    <div>
+                      <div className="font-medium text-sm">{copy.creator.exp2}</div>
+                      <div className="text-xs text-[#0B1F40]/65">{copy.creator.exp2Sub}</div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -381,20 +635,34 @@ export default function App() {
           </>
         )}
 
-        {activePage === "tshirt" && <HerzesTshirtPage lang={lang} onNavigate={navigateTo} />}
-        {activePage === "web" && <HerzesWebPage lang={lang} onNavigate={navigateTo} />}
-        {activePage === "digital" && <HerzesDigitalPage lang={lang} onNavigate={navigateTo} />}
+        {activePage === "tshirt" && (
+          <HerzesTshirtPage lang={lang} onNavigate={navigateTo} />
+        )}
+        {activePage === "web" && (
+          <HerzesWebPage lang={lang} onNavigate={navigateTo} />
+        )}
+        {activePage === "digital" && (
+          <HerzesDigitalPage lang={lang} onNavigate={navigateTo} />
+        )}
       </main>
 
       <footer className="bg-[#0B1F40] text-[#FBF8F3] mt-auto">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs tracking-[0.14em]">
           <div className="flex items-center gap-3">
-            <HerzesLogoImage src={LOGO_SRC} alt="HERZES" className="w-6 h-6 object-cover" />
+            <HerzesLogoImage
+              src={LOGO_SRC}
+              alt="HERZES"
+              className="w-6 h-6 object-cover"
+            />
             <span className="font-editorial text-xl tracking-[0.22em]">{copy.brand}</span>
             <span className="text-[#D4AF37]">/</span>
-            <span className="text-[#FBF8F3]/65 uppercase text-[10px] tracking-[0.2em]">Shop • Web • Digital</span>
+            <span className="text-[#FBF8F3]/65 uppercase text-[10px] tracking-[0.2em]">
+              Shop • Web • Digital
+            </span>
           </div>
-          <div className="text-[#FBF8F3]/65 text-[11px]">&copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert</div>
+          <div className="text-[#FBF8F3]/65 text-[11px]">
+            &copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert
+          </div>
         </div>
       </footer>
     </div>

@@ -7,18 +7,18 @@ const WEB_PROJECTS = [
     id: 1,
     code: "WEB / 01",
     year: "2025",
-    title: { th: "ระบบบริหารจัดการร้านชุดและเครื่องประดับ (ERP)", en: "Boutique & Jewelry Rental ERP System" },
+    title: { th: "ระบบบริหารจัดการร้านชุดและเครื่องประดับ", en: "Boutique & Jewelry Rental Platform" },
     description: {
       th: [
-        "ระบบจัดการสต็อกสินค้า ติดตามออเดอร์เช่าชุด ตัดชุด และออกใบเสร็จรับเงิน PDF อัตโนมัติ",
-        "แดชบอร์ดสรุปรายรับ-รายจ่าย รายเดือนและรายปี พร้อมกราฟวิเคราะห์ยอดขาย",
+        "จัดการสต็อก ออเดอร์เช่าชุด ตัดชุด และออกใบเสร็จ PDF",
+        "สรุปรายรับ-รายจ่ายรายเดือนและรายปีพร้อมกราฟ",
       ],
       en: [
-        "Comprehensive inventory tracking for garment rentals, tailoring orders, and automated PDF receipts.",
-        "Financial dashboard visualizing monthly and annual revenue-expense analytics.",
+        "Inventory management for garment rentals, tailoring orders, and PDF receipts.",
+        "Monthly and annual financial reporting with sales analytics.",
       ],
     },
-    tech: ["Laravel", "PHP", "Bootstrap", "MySQL", "Chart.js"],
+    tech: ["Full-Stack", "Reporting"],
     link: "https://bitit0367.cpkkuhost.com",
     images: ["/one1.png", "/one3.png", "/one44.png", "/one55.png", "/one66.png", "/one777.png", "/one878.png"],
   },
@@ -26,18 +26,18 @@ const WEB_PROJECTS = [
     id: 2,
     code: "WEB / 02",
     year: "2025",
-    title: { th: "ระบบยื่นขอรับเงินสนับสนุนเกษตรกรชาวสวนยาง (กยท. ขอนแก่น)", en: "Rubber Farmer Grant Portal (RAOT Khon Kaen)" },
+    title: { th: "ระบบยื่นขอรับเงินสนับสนุนเกษตรกร", en: "Grant Application & Review Portal" },
     description: {
       th: [
-        "แพลตฟอร์มยื่นแบบฟอร์มออนไลน์ แนบเอกสาร และติดตามสถานะคำขอแบบเรียลไทม์",
-        "ระบบตรวจสอบและอนุมัติโครงการสำหรับเจ้าหน้าที่ พร้อมส่งออกเอกสาร PDF",
+        "ยื่นแบบฟอร์มออนไลน์ แนบเอกสาร และติดตามสถานะ",
+        "ระบบตรวจสอบและอนุมัติพร้อมส่งออกเอกสาร PDF",
       ],
       en: [
-        "Online grant application portal with document uploads and real-time status tracking.",
-        "Administrative review and approval workflow with instant PDF report generation.",
+        "Online submissions, document uploads, and live status tracking.",
+        "Administrative review workflow with PDF export.",
       ],
     },
-    tech: ["Laravel", "PHP", "Bootstrap", "MySQL"],
+    tech: ["Web Portal", "Workflow"],
     link: "",
     images: ["/15.png"],
   },
@@ -45,18 +45,18 @@ const WEB_PROJECTS = [
     id: 3,
     code: "WEB / 03",
     year: "2025",
-    title: { th: "แพลตฟอร์มร้านค้าออนไลน์ (E-Commerce Storefront)", en: "Modern Full-Stack E-Commerce Platform" },
+    title: { th: "แพลตฟอร์มร้านค้าออนไลน์", en: "Commerce Storefront & API" },
     description: {
       th: [
-        "พัฒนาระบบหน้าร้านและ RESTful API สำหรับจัดการสินค้า ตะกร้า และคำสั่งซื้อ",
-        "ยืนยันตัวตนด้วย JWT Token พร้อมระบบออกใบเสร็จรับเงินอัตโนมัติ",
+        "หน้าร้านและ API สำหรับจัดการสินค้า ตะกร้า และคำสั่งซื้อ",
+        "ยืนยันตัวตนพร้อมระบบออกใบเสร็จอัตโนมัติ",
       ],
       en: [
-        "Full-stack storefront and RESTful API managing product catalogs, carts, and orders.",
-        "Secured with JWT authentication and automated PDF invoice generation.",
+        "Storefront and API handling catalogs, carts, and orders.",
+        "Authenticated checkout with automated invoicing.",
       ],
     },
-    tech: ["React.js", "Node.js", "Express.js", "MySQL", "Prisma ORM"],
+    tech: ["Commerce", "API"],
     link: "https://ecom-shop-user.vercel.app/",
     images: ["/16.png", "/17.png", "/18.png", "/20.png", "/21.png", "/22.png"],
   },
@@ -64,18 +64,18 @@ const WEB_PROJECTS = [
     id: 4,
     code: "WEB / 04",
     year: "2024",
-    title: { th: "แพลตฟอร์มบทความและบล็อกออนไลน์ (Publishing Platform)", en: "Editorial Blog & Publishing Platform" },
+    title: { th: "แพลตฟอร์มบทความและบล็อกออนไลน์", en: "Editorial Publishing Platform" },
     description: {
       th: [
-        "ออกแบบประสบการณ์การอ่านและการเขียนที่สะอาดตา แยกสิทธิ์ผู้อ่านและผู้เขียนชัดเจน",
-        "รองรับการจัดหมวดหมู่บทความ ระบบค้นหา และการแสดงความคิดเห็น",
+        "ประสบการณ์การอ่านและการเขียนที่สะอาดตา แยกสิทธิ์ชัดเจน",
+        "รองรับหมวดหมู่ การค้นหา และการแสดงความคิดเห็น",
       ],
       en: [
-        "Clean editorial reading and writing experience with role-based access control.",
-        "Structured content categorization, search, and interactive reader discussions.",
+        "Clean reading and writing experience with role-based access.",
+        "Categories, search, and reader discussions.",
       ],
     },
-    tech: ["Python", "Django", "HTML/CSS/JS", "Bootstrap"],
+    tech: ["Publishing", "UI"],
     link: "https://tatakung.pythonanywhere.com/",
     images: ["/joyta1.png", "/joyta2.png", "/joyta3.png"],
   },
@@ -85,8 +85,20 @@ export default function HerzesWebPage({ lang, onNavigate }) {
   const [carouselIdx, setCarouselIdx] = useState({});
 
   const copy = {
-    en: { back: "Return to Index", eyebrow: "DIVISION 02 / WEB ENGINEERING", title: "Herzes Web", sub: "Selected full-stack systems, enterprise portals, and commerce platforms shipped to production.", live: "Live Deployment" },
-    th: { back: "กลับหน้า Index", eyebrow: "หมวด 02 / WEB ENGINEERING", title: "Herzes Web", sub: "รวมผลงานออกแบบและพัฒนาระบบเว็บไซต์ที่ใช้งานจริง", live: "เข้าชมเว็บจริง" },
+    en: {
+      back: "Back to Index",
+      eyebrow: "02 / WEB DEVELOPMENT",
+      title: "Herzes Web",
+      sub: "Custom websites, business portals, and storefronts built for reliable day-to-day operation.",
+      live: "Visit Live Site",
+    },
+    th: {
+      back: "กลับหน้าหลัก",
+      eyebrow: "02 / รับทำเว็บไซต์",
+      title: "Herzes Web",
+      sub: "รับออกแบบและพัฒนาระบบเว็บไซต์ พอร์ทัลธุรกิจ และร้านค้าออนไลน์ที่ใช้งานจริง",
+      live: "เข้าชมเว็บจริง",
+    },
   }[lang];
 
   const step = (id, total, delta) => {
@@ -98,11 +110,15 @@ export default function HerzesWebPage({ lang, onNavigate }) {
       <div className="hz-page-bar">
         <button type="button" className="hz-btn-outline" onClick={() => onNavigate("home")}>
           <ArrowLeft size={16} />
-          <KineticText text={copy.back} variant="lift" />
+          <KineticText text={copy.back} />
         </button>
         <div style={{ display: "flex", gap: 10 }}>
-          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("tshirt")}>Herzes Shop</button>
-          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("digital")}>Digital</button>
+          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("tshirt")}>
+            <KineticText text="Herzes Shop" />
+          </button>
+          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("digital")}>
+            <KineticText text="Digital" />
+          </button>
         </div>
       </div>
 

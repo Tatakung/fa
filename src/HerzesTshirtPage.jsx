@@ -14,10 +14,10 @@ const TSHIRT_DESIGNS = [
     edition: "EDITION 01",
     title: { th: "Wanderlust & Grace — Silhouette Edition", en: "Wanderlust & Grace — Silhouette Edition" },
     subtitle: {
-      th: "ลายผู้หญิงเดินหันข้างพร้อมเงาซ้อน 2 เฉดสี ไฟล์พิมพ์ความละเอียด 300 DPI",
-      en: "Side-profile woman illustration with dual-tone shadow silhouette, 300 DPI print-ready.",
+      th: "ลายกราฟิกสำหรับเสื้อยืด POD บน Etsy และ Printify โทนเรียบหรู",
+      en: "Editorial side-profile graphic crafted for Etsy and Printify apparel drops.",
     },
-    specs: ["Printify DTG 300 DPI", "100% Ring-Spun Cotton", "White & Navy Editions"],
+    specs: ["Etsy", "Printify", "Cotton"],
     artworkImg: "/design-wanderlust.png",
     etsyUrl: "",
     defaultGarment: "white",
@@ -28,10 +28,10 @@ const TSHIRT_DESIGNS = [
     edition: "EDITION 02",
     title: { th: "HERZES Crest — Signature Graphic Tee", en: "HERZES Crest — Signature Graphic Tee" },
     subtitle: {
-      th: "ลายตราประทับซิลูเอต HERZES โทนกรมท่าและทองแชมเปญ พิมพ์คมชัด",
-      en: "Signature HERZES crest graphic in classic navy and champagne gold tones.",
+      th: "ตราสัญลักษณ์ประจำแบรนด์ในโทนกรมท่าและทองแชมเปญ",
+      en: "Signature house crest in navy and champagne gold for everyday wear.",
     },
-    specs: ["Printify DTG 300 DPI", "Unisex Classic Fit", "Etsy POD Edition"],
+    specs: ["Etsy", "Printify", "Unisex Fit"],
     artworkImg: LOGO_SRC,
     etsyUrl: "",
     defaultGarment: "navy",
@@ -42,10 +42,10 @@ const TSHIRT_DESIGNS = [
     edition: "DROP 03",
     title: { th: "Graphic Series — Drop 03", en: "Graphic Series — Drop 03" },
     subtitle: {
-      th: "พื้นที่สำหรับลายกราฟิกชุดถัดไป เตรียมอัปโหลดและใส่ลิงก์สินค้า Etsy",
-      en: "Reserved slot for upcoming graphic design release prepared for Etsy.",
+      th: "ช่องสำหรับลายเสื้อคอลเลกชันถัดไป เตรียมเชื่อมลิงก์ Etsy",
+      en: "Reserved slot for the next apparel release prepared for Etsy.",
     },
-    specs: ["300 DPI Transparent PNG", "Printify Fulfillment", "Coming Soon"],
+    specs: ["Etsy", "Printify", "Upcoming"],
     artworkImg: null,
     etsyUrl: "",
     defaultGarment: "white",
@@ -61,26 +61,26 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
 
   const copy = {
     en: {
-      back: "Return to Index",
-      eyebrow: "DIVISION 01 / PRINT-ON-DEMAND",
+      back: "Back to Index",
+      eyebrow: "01 / APPAREL",
       title: "Herzes Shop",
-      sub: "Original 300 DPI graphic editions fulfilled via Printify for Etsy. Switch garment finishes to inspect contrast.",
-      white: "White",
+      sub: "Original graphic t-shirts designed for Print-on-Demand storefronts on Etsy and Printify.",
+      white: "Ivory",
       navy: "Navy",
-      buy: "Acquire on Etsy",
-      pending: "Etsy Listing Pending",
-      slot: "Upcoming Drop\n300 DPI",
+      buy: "View on Etsy",
+      pending: "Listing Soon",
+      slot: "Upcoming\nRelease",
     },
     th: {
-      back: "กลับหน้า Index",
-      eyebrow: "หมวด 01 / PRINT-ON-DEMAND",
+      back: "กลับหน้าหลัก",
+      eyebrow: "01 / เสื้อผ้า POD",
       title: "Herzes Shop",
-      sub: "ผลงานลายเสื้อ 300 DPI สำหรับ Etsy ผ่าน Printify กดสลับสีเสื้อเพื่อดูคอนทราสต์ได้",
+      sub: "ออกแบบลายเสื้อสำหรับร้านค้า Print-on-Demand บน Etsy และ Printify",
       white: "สีขาว",
       navy: "กรมท่า",
-      buy: "สั่งซื้อบน Etsy",
-      pending: "รอเชื่อมลิงก์ Etsy",
-      slot: "ลายชุดถัดไป\n300 DPI",
+      buy: "ดูบน Etsy",
+      pending: "รอเชื่อมลิงก์",
+      slot: "คอลเลกชัน\nถัดไป",
     },
   }[lang];
 
@@ -89,11 +89,15 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
       <div className="hz-page-bar">
         <button type="button" className="hz-btn-outline" onClick={() => onNavigate("home")}>
           <ArrowLeft size={16} />
-          <KineticText text={copy.back} variant="lift" />
+          <KineticText text={copy.back} />
         </button>
         <div style={{ display: "flex", gap: 10 }}>
-          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("web")}>Herzes Web</button>
-          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("digital")}>Digital</button>
+          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("web")}>
+            <KineticText text="Herzes Web" />
+          </button>
+          <button type="button" className="hz-btn-outline" onClick={() => onNavigate("digital")}>
+            <KineticText text="Digital" />
+          </button>
         </div>
       </div>
 
@@ -117,9 +121,21 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
                   <div className="hz-mockup-slot">{copy.slot}</div>
                 )}
                 <div className="hz-swatch-bar">
-                  <button type="button" className={variant === "white" ? "is-active" : ""} onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "white" }))}>{copy.white}</button>
+                  <button
+                    type="button"
+                    className={variant === "white" ? "is-active" : ""}
+                    onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "white" }))}
+                  >
+                    {copy.white}
+                  </button>
                   <span>/</span>
-                  <button type="button" className={variant === "navy" ? "is-active" : ""} onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "navy" }))}>{copy.navy}</button>
+                  <button
+                    type="button"
+                    className={variant === "navy" ? "is-active" : ""}
+                    onClick={() => setGarmentColors((p) => ({ ...p, [item.id]: "navy" }))}
+                  >
+                    {copy.navy}
+                  </button>
                 </div>
               </div>
               <div className="hz-card-body">
@@ -127,7 +143,9 @@ export default function HerzesTshirtPage({ lang, onNavigate }) {
                 <h2 className="hz-pillar-title" style={{ fontSize: 26, marginTop: 4 }}>{item.title[lang]}</h2>
                 <p className="hz-pillar-desc">{item.subtitle[lang]}</p>
                 <div className="hz-tags">
-                  {item.specs.map((spec, i) => <span key={i} className="hz-tag">{spec}</span>)}
+                  {item.specs.map((spec, i) => (
+                    <span key={i} className="hz-tag">{spec}</span>
+                  ))}
                 </div>
                 <div style={{ marginTop: "auto", paddingTop: 24 }}>
                   {item.etsyUrl ? (

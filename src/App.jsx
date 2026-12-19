@@ -280,18 +280,22 @@ export default function App() {
       </main>
 
       <footer className="hz-footer">
-        <div className="hz-container hz-footer-inner">
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <HerzesLogoImage src={LOGO_SRC} alt="HERZES" style={{ width: 24, height: 24, objectFit: "cover" }} />
-            <span className="hz-brand-title" style={{ fontSize: 20 }}>HERZES</span>
-            <span style={{ color: "#D4AF37" }}>/</span>
-            <span style={{ fontSize: 10, letterSpacing: "0.2em", opacity: 0.7 }}>SHOP • WEB • DIGITAL</span>
-          </div>
-          <div style={{ fontSize: 11, opacity: 0.7 }}>
-            &copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert
-          </div>
-        </div>
-      </footer>
+  <div className="hz-container hz-footer-inner">
+    <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+      <HerzesLogoImage
+        src={LOGO_SRC}
+        alt="HERZES"
+        className="hz-footer-logo"
+      />
+      <span className="hz-brand-title" style={{ fontSize: 20 }}>HERZES</span>
+      <span style={{ color: "#D4AF37" }}>/</span>
+      <span style={{ fontSize: 10, letterSpacing: "0.2em", opacity: 0.7 }}>SHOP • WEB • DIGITAL</span>
+    </div>
+    <div style={{ fontSize: 11, opacity: 0.7 }}>
+      &copy; {new Date().getFullYear()} {copy.brand}. {copy.footer} — Supached Chailert
+    </div>
+  </div>
+</footer>
     </div>
   );
 }

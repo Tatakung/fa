@@ -84,17 +84,27 @@ export default function HerzesDigitalPage({ lang, onNavigate }) {
           <KineticText text={copy.back} variant="lift" />
         </button>
         <div className="flex items-center gap-3 text-xs tracking-[0.16em] uppercase">
-          <button type="button" onClick={() => onNavigate("tshirt")} className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]">
+          <button
+            type="button"
+            onClick={() => onNavigate("tshirt")}
+            className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]"
+          >
             Herzes Shop
           </button>
-          <button type="button" onClick={() => onNavigate("web")} className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]">
+          <button
+            type="button"
+            onClick={() => onNavigate("web")}
+            className="px-3.5 py-1.5 border border-[#0B1F40]/25 hover:border-[#0B1F40]"
+          >
             Herzes Web
           </button>
         </div>
       </div>
 
       <div className="border border-[#0B1F40]/15 bg-white p-8 sm:p-10 mb-10">
-        <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">{copy.eyebrow}</div>
+        <div className="text-[10px] tracking-[0.25em] uppercase text-[#B8952B] font-semibold">
+          {copy.eyebrow}
+        </div>
         <h1 className="font-editorial text-4xl sm:text-5xl mt-2">{copy.title}</h1>
         <p className="text-sm text-[#0B1F40]/70 mt-3 max-w-2xl">{copy.sub}</p>
         <div className="mt-5 inline-block text-[10px] tracking-[0.2em] uppercase px-3 py-1.5 border border-[#D4AF37] bg-[#FBF8F3]">
@@ -104,7 +114,10 @@ export default function HerzesDigitalPage({ lang, onNavigate }) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-[#0B1F40]/15">
         {DIGITAL_MOCKUPS.map((item) => (
-          <article key={item.id} className="border-r border-b border-[#0B1F40]/15 bg-white p-7 flex flex-col">
+          <article
+            key={item.id}
+            className="border-r border-b border-[#0B1F40]/15 bg-white p-7 flex flex-col"
+          >
             <div className="text-[10px] tracking-[0.2em] uppercase text-[#B8952B] font-semibold">
               {item.code} • {item.category[lang]}
             </div>
@@ -112,7 +125,10 @@ export default function HerzesDigitalPage({ lang, onNavigate }) {
             <p className="text-sm text-[#0B1F40]/70 mt-2">{item.desc[lang]}</p>
             <div className="flex flex-wrap gap-1.5 mt-4">
               {item.tags.map((tag, i) => (
-                <span key={i} className="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-[#0B1F40]/15">
+                <span
+                  key={i}
+                  className="text-[10px] tracking-[0.12em] uppercase px-2 py-0.5 border border-[#0B1F40]/15"
+                >
                   {tag}
                 </span>
               ))}

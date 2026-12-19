@@ -1,22 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 
 export const LOGO_SRC = "/logo.jpeg";
 
 export function KineticText({
   text,
   as: Tag = "span",
-  variant = "lift",
-  staggerMs = 16,
-  maxDelayMs = 220,
+  staggerMs = 24,
+  maxDelayMs = 260,
   className = "",
 }) {
   const chars = Array.from(text);
   return (
-    <Tag className={`hz-kinetic hz-kinetic--${variant} ${className}`} aria-label={text}>
+    <Tag className={`hz-wave ${className}`} aria-label={text}>
       {chars.map((char, idx) => (
         <span
           key={idx}
-          className="hz-kinetic__char"
+          className="hz-wave__char"
           style={{
             "--hz-delay": `${Math.min(idx * staggerMs, maxDelayMs)}ms`,
             width: char === " " ? "0.28em" : undefined,
@@ -34,16 +33,38 @@ export function HerzesLogoImage({
   alt = "HERZES Emblem",
   className = "",
 }) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        className={className}
+        aria-label={alt}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          width: "100%",
+          height: "100%",
+          background: "#F4EFE6",
+          color: "#0B1F40",
+          fontFamily: "'Cormorant Garamond', Georgia, serif",
+          fontSize: 32,
+          letterSpacing: "0.2em",
+          fontWeight: 600,
+        }}
+      >
+        HZ
+      </div>
+    );
+  }
+
   return (
     <img
       src={src}
       alt={alt}
       className={className}
-      onError={(e) => {
-        if (e.currentTarget.dataset.fallbackApplied) return;
-        e.currentTarget.dataset.fallbackApplied = "1";
-        e.currentTarget.src = LOGO_SRC;
-      }}
+      onError={() => setFailed(true)}
     />
   );
 }

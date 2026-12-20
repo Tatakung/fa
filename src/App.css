@@ -1121,3 +1121,70 @@ a:hover .hz-wave .hz-wave__char,
   color: var(--hz-paper);
   font-weight: 600;
 }
+.hz-wave__word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.hz-wave__space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.hz-emblem-reel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hz-emblem-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: hzEmblemSlowFade 24s ease-in-out infinite;
+}
+
+.hz-emblem-slide--1 {
+  animation-delay: 0s;
+}
+
+.hz-emblem-slide--2 {
+  animation-delay: -18s;
+}
+
+.hz-emblem-slide--3 {
+  animation-delay: -12s;
+}
+
+.hz-emblem-slide--4 {
+  animation-delay: -6s;
+}
+
+@keyframes hzEmblemSlowFade {
+  0% {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  37% {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+}

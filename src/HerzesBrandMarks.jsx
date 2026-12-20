@@ -39,9 +39,9 @@ export function HerzesLogoImage({
   src = LOGO_SRC,
   alt = "HERZES Emblem",
   className = "",
+  animateAngles = false,
 }) {
   const [failed, setFailed] = useState(false);
-  const isEmblem = alt === "HERZES Emblem" && src === LOGO_SRC;
 
   if (failed) {
     return (
@@ -67,7 +67,7 @@ export function HerzesLogoImage({
     );
   }
 
-  if (!isEmblem) {
+  if (!animateAngles) {
     return (
       <img
         src={src}

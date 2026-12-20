@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 export const LOGO_SRC = "/logo.jpeg";
 
@@ -39,25 +39,9 @@ export function HerzesLogoImage({
   src = LOGO_SRC,
   alt = "HERZES Emblem",
   className = "",
-  intervalMs = 2600,
 }) {
   const [failed, setFailed] = useState(false);
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [fading, setFading] = useState(false);
-
   const isEmblem = alt === "HERZES Emblem" && src === LOGO_SRC;
-
-  useEffect(() => {
-    if (!isEmblem) return undefined;
-    const timer = setInterval(() => {
-      setFading(true);
-      setTimeout(() => {
-        setActiveIdx((prev) => (prev + 1) % EMBLEM_ANGLES.length);
-        setFading(false);
-      }, 320);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [isEmblem, intervalMs]);
 
   if (failed) {
     return (
@@ -83,21 +67,30 @@ export function HerzesLogoImage({
     );
   }
 
-  const currentSrc = isEmblem ? EMBLEM_ANGLES[activeIdx] : src;
+  if (!isEmblem) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        className={className}
+        onError={() => setFailed(true)}
+      />
+    );
+  }
 
   return (
-    <img
-      src={currentSrc}
-      alt={alt}
-      className={`${className} ${isEmblem ? "hz-emblem-img" : ""} ${fading ? "is-fading" : ""}`.trim()}
-      onError={() => {
-        if (isEmblem && activeIdx !== 0) {
-          setActiveIdx(0);
-        } else {
-          setFailed(true);
-        }
-      }}
-    />
+    <span className={`hz-emblem-reel ${className}`} aria-label={alt}>
+      {EMBLEM_ANGLES.map((imgSrc, i) => (
+        <img
+          key={imgSrc}
+          src={imgSrc}
+          alt={i === 0 ? alt : ""}
+          aria-hidden={i !== 0}
+          className={`hz-emblem-slide hz-emblem-slide--${i + 1}`}
+          onError={() => setFailed(true)}
+        />
+      ))}
+    </span>
   );
 }
 

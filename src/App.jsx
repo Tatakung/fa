@@ -18,11 +18,10 @@ import {
 } from "lucide-react";
 import "./App.css";
 import { KineticText, HerzesLogoImage, LOGO_SRC } from "./HerzesBrandMarks";
+import HerzesHeroTearCard from "./HerzesHeroTearCard";
 import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesWebPage from "./HerzesWebPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
-import HerzesTearReveal from "./HerzesTearReveal";
-import HerzesHeroTearCard from "./HerzesHeroTearCard";
 
 export default function App() {
   const [lang, setLang] = useState("en");
@@ -313,8 +312,6 @@ export default function App() {
                     <span>01/03</span>
                   </div>
                   <HerzesHeroTearCard lang={lang} />
-                    <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" animateAngles />
-                  </div>
                   <div className="hz-plate-bottom">
                     <span>{copy.hero.captionRight}</span>
                     <span style={{ color: "#9E7B1E", fontWeight: 600 }}>SHOP • WEB • DIGITAL</span>
@@ -356,8 +353,6 @@ export default function App() {
                 ))}
               </div>
             </section>
-
-            <HerzesTearReveal lang={lang} />
 
             <section id="contact-desk" className="hz-contact-section">
               <div className="hz-container hz-contact-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>

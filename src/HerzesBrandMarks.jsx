@@ -1,6 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export const LOGO_SRC = "/logo.jpeg";
+
+export const EMBLEM_ANGLES = [
+  "/face-left.jpeg",
+  "/face-straight.jpeg",
+  "/face-right.jpeg",
+  "/face-back.jpeg",
+];
 
 export function KineticText({
   text,
@@ -32,8 +39,25 @@ export function HerzesLogoImage({
   src = LOGO_SRC,
   alt = "HERZES Emblem",
   className = "",
+  intervalMs = 2600,
 }) {
   const [failed, setFailed] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [fading, setFading] = useState(false);
+
+  const isEmblem = alt === "HERZES Emblem" && src === LOGO_SRC;
+
+  useEffect(() => {
+    if (!isEmblem) return undefined;
+    const timer = setInterval(() => {
+      setFading(true);
+      setTimeout(() => {
+        setActiveIdx((prev) => (prev + 1) % EMBLEM_ANGLES.length);
+        setFading(false);
+      }, 320);
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [isEmblem, intervalMs]);
 
   if (failed) {
     return (
@@ -59,12 +83,20 @@ export function HerzesLogoImage({
     );
   }
 
+  const currentSrc = isEmblem ? EMBLEM_ANGLES[activeIdx] : src;
+
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={alt}
-      className={className}
-      onError={() => setFailed(true)}
+      className={`${className} ${isEmblem ? "hz-emblem-img" : ""} ${fading ? "is-fading" : ""}`.trim()}
+      onError={() => {
+        if (isEmblem && activeIdx !== 0) {
+          setActiveIdx(0);
+        } else {
+          setFailed(true);
+        }
+      }}
     />
   );
 }

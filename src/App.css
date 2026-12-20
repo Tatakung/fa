@@ -927,3 +927,60 @@ a:hover .hz-wave .hz-wave__char,
   opacity: 0;
   transform: scale(0.97);
 }
+.hz-emblem-reel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hz-emblem-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: hzEmblemCrossfade 9.6s linear infinite;
+}
+
+.hz-emblem-slide--1 {
+  animation-delay: 0s;
+}
+
+.hz-emblem-slide--2 {
+  animation-delay: -7.2s;
+}
+
+.hz-emblem-slide--3 {
+  animation-delay: -4.8s;
+}
+
+.hz-emblem-slide--4 {
+  animation-delay: -2.4s;
+}
+
+@keyframes hzEmblemCrossfade {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  8% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  33% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}

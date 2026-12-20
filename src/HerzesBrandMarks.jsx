@@ -3,10 +3,10 @@ import React, { useState } from "react";
 export const LOGO_SRC = "/logo.jpeg";
 
 export const EMBLEM_ANGLES = [
-  "/face-left.jpeg",
-  "/face-straight.jpeg",
-  "/face-right.jpeg",
-  "/face-back.jpeg",
+  { src: "/face-left.jpeg", code: "L" },
+  { src: "/face-straight.jpeg", code: "F" },
+  { src: "/face-right.jpeg", code: "R" },
+  { src: "/face-back.jpeg", code: "B" },
 ];
 
 export function KineticText({
@@ -16,21 +16,39 @@ export function KineticText({
   maxDelayMs = 260,
   className = "",
 }) {
-  const chars = Array.from(text);
+  const words = text.split(" ");
+  let cursor = 0;
+
   return (
     <Tag className={`hz-wave ${className}`} aria-label={text}>
-      {chars.map((char, idx) => (
-        <span
-          key={idx}
-          className="hz-wave__char"
-          style={{
-            "--hz-delay": `${Math.min(idx * staggerMs, maxDelayMs)}ms`,
-            width: char === " " ? "0.28em" : undefined,
-          }}
-        >
-          {char === " " ? "\u00A0" : char}
-        </span>
-      ))}
+      {words.map((word, wIdx) => {
+        const chars = Array.from(word);
+        const wordNode = (
+          <span key={`w-${wIdx}`} className="hz-wave__word">
+            {chars.map((char, cIdx) => {
+              const delay = Math.min(cursor * staggerMs, maxDelayMs);
+              cursor += 1;
+              return (
+                <span
+                  key={cIdx}
+                  className="hz-wave__char"
+                  style={{ "--hz-delay": `${delay}ms` }}
+                >
+                  {char}
+                </span>
+              );
+            })}
+          </span>
+        );
+        cursor += 1;
+        if (wIdx === words.length - 1) return wordNode;
+        return (
+          <React.Fragment key={`wg-${wIdx}`}>
+            {wordNode}
+            <span className="hz-wave__space" aria-hidden="true">{"\u00A0"}</span>
+          </React.Fragment>
+        );
+      })}
     </Tag>
   );
 }
@@ -42,6 +60,7 @@ export function HerzesLogoImage({
   animateAngles = false,
 }) {
   const [failed, setFailed] = useState(false);
+  const [pinnedIdx, setPinnedIdx] = useState(null);
 
   if (failed) {
     return (
@@ -78,18 +97,50 @@ export function HerzesLogoImage({
     );
   }
 
+  const isAuto = pinnedIdx === null;
+
   return (
-    <span className={`hz-emblem-reel ${className}`} aria-label={alt}>
-      {EMBLEM_ANGLES.map((imgSrc, i) => (
-        <img
-          key={imgSrc}
-          src={imgSrc}
-          alt={i === 0 ? alt : ""}
-          aria-hidden={i !== 0}
-          className={`hz-emblem-slide hz-emblem-slide--${i + 1}`}
-          onError={() => setFailed(true)}
-        />
-      ))}
+    <span className={`hz-emblem-wrap ${className}`} aria-label={alt}>
+      <span className="hz-emblem-reel">
+        {EMBLEM_ANGLES.map((angle, i) => {
+          const isPinnedActive = !isAuto && pinnedIdx === i;
+          return (
+            <img
+              key={angle.src}
+              src={angle.src}
+              alt={i === 0 ? alt : ""}
+              aria-hidden={i !== 0}
+              className={[
+                "hz-emblem-slide",
+                `hz-emblem-slide--${i + 1}`,
+                isAuto ? "is-auto" : "is-manual",
+                isPinnedActive ? "is-active" : "",
+              ].join(" ")}
+              onError={() => setFailed(true)}
+            />
+          );
+        })}
+      </span>
+
+      <span className="hz-emblem-lens" role="group" aria-label="Emblem angles">
+        {EMBLEM_ANGLES.map((angle, i) => (
+          <button
+            key={angle.code}
+            type="button"
+            className={pinnedIdx === i ? "is-active" : ""}
+            onClick={() => setPinnedIdx(i)}
+          >
+            {angle.code}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={isAuto ? "is-active" : ""}
+          onClick={() => setPinnedIdx(null)}
+        >
+          AUTO
+        </button>
+      </span>
     </span>
   );
 }

@@ -311,7 +311,7 @@ export default function App() {
                     <span>{copy.hero.captionLeft}</span>
                     <span>01/03</span>
                   </div>
-                  <div className="hz-plate-box">
+                  <HerzesHeroTearCard lang={lang} />
                     <HerzesLogoImage src={LOGO_SRC} alt="HERZES Emblem" animateAngles />
                   </div>
                   <div className="hz-plate-bottom">

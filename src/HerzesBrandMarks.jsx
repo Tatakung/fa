@@ -16,39 +16,21 @@ export function KineticText({
   maxDelayMs = 260,
   className = "",
 }) {
-  const words = text.split(" ");
-  let cursor = 0;
-
+  const chars = Array.from(text);
   return (
     <Tag className={`hz-wave ${className}`} aria-label={text}>
-      {words.map((word, wIdx) => {
-        const chars = Array.from(word);
-        const wordNode = (
-          <span key={`w-${wIdx}`} className="hz-wave__word">
-            {chars.map((char, cIdx) => {
-              const delay = Math.min(cursor * staggerMs, maxDelayMs);
-              cursor += 1;
-              return (
-                <span
-                  key={cIdx}
-                  className="hz-wave__char"
-                  style={{ "--hz-delay": `${delay}ms` }}
-                >
-                  {char}
-                </span>
-              );
-            })}
-          </span>
-        );
-        cursor += 1;
-        if (wIdx === words.length - 1) return wordNode;
-        return (
-          <React.Fragment key={`wg-${wIdx}`}>
-            {wordNode}
-            <span className="hz-wave__space" aria-hidden="true">{"\u00A0"}</span>
-          </React.Fragment>
-        );
-      })}
+      {chars.map((char, idx) => (
+        <span
+          key={idx}
+          className="hz-wave__char"
+          style={{
+            "--hz-delay": `${Math.min(idx * staggerMs, maxDelayMs)}ms`,
+            width: char === " " ? "0.28em" : undefined,
+          }}
+        >
+          {char === " " ? "\u00A0" : char}
+        </span>
+      ))}
     </Tag>
   );
 }

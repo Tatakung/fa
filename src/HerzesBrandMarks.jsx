@@ -3,10 +3,10 @@ import React, { useState } from "react";
 export const LOGO_SRC = "/logo.jpeg";
 
 export const EMBLEM_ANGLES = [
-  { src: "/face-left.jpeg", code: "L" },
-  { src: "/face-straight.jpeg", code: "F" },
-  { src: "/face-right.jpeg", code: "R" },
-  { src: "/face-back.jpeg", code: "B" },
+  "/face-left.jpeg",
+  "/face-straight.jpeg",
+  "/face-right.jpeg",
+  "/face-back.jpeg",
 ];
 
 export function KineticText({
@@ -60,7 +60,6 @@ export function HerzesLogoImage({
   animateAngles = false,
 }) {
   const [failed, setFailed] = useState(false);
-  const [pinnedIdx, setPinnedIdx] = useState(null);
 
   if (failed) {
     return (
@@ -97,50 +96,18 @@ export function HerzesLogoImage({
     );
   }
 
-  const isAuto = pinnedIdx === null;
-
   return (
-    <span className={`hz-emblem-wrap ${className}`} aria-label={alt}>
-      <span className="hz-emblem-reel">
-        {EMBLEM_ANGLES.map((angle, i) => {
-          const isPinnedActive = !isAuto && pinnedIdx === i;
-          return (
-            <img
-              key={angle.src}
-              src={angle.src}
-              alt={i === 0 ? alt : ""}
-              aria-hidden={i !== 0}
-              className={[
-                "hz-emblem-slide",
-                `hz-emblem-slide--${i + 1}`,
-                isAuto ? "is-auto" : "is-manual",
-                isPinnedActive ? "is-active" : "",
-              ].join(" ")}
-              onError={() => setFailed(true)}
-            />
-          );
-        })}
-      </span>
-
-      <span className="hz-emblem-lens" role="group" aria-label="Emblem angles">
-        {EMBLEM_ANGLES.map((angle, i) => (
-          <button
-            key={angle.code}
-            type="button"
-            className={pinnedIdx === i ? "is-active" : ""}
-            onClick={() => setPinnedIdx(i)}
-          >
-            {angle.code}
-          </button>
-        ))}
-        <button
-          type="button"
-          className={isAuto ? "is-active" : ""}
-          onClick={() => setPinnedIdx(null)}
-        >
-          AUTO
-        </button>
-      </span>
+    <span className={`hz-emblem-reel ${className}`} aria-label={alt}>
+      {EMBLEM_ANGLES.map((imgSrc, i) => (
+        <img
+          key={imgSrc}
+          src={imgSrc}
+          alt={i === 0 ? alt : ""}
+          aria-hidden={i !== 0}
+          className={`hz-emblem-slide hz-emblem-slide--${i + 1}`}
+          onError={() => setFailed(true)}
+        />
+      ))}
     </span>
   );
 }

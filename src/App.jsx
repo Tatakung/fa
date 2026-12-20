@@ -22,6 +22,7 @@ import HerzesTshirtPage from "./HerzesTshirtPage";
 import HerzesWebPage from "./HerzesWebPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 import HerzesTearReveal from "./HerzesTearReveal";
+import HerzesHeroTearCard from "./HerzesHeroTearCard";
 
 export default function App() {
   const [lang, setLang] = useState("en");

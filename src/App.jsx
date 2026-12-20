@@ -23,7 +23,6 @@ import HerzesWebPage from "./HerzesWebPage";
 import HerzesDigitalPage from "./HerzesDigitalPage";
 import HerzesTearReveal from "./HerzesTearReveal";
 
-
 export default function App() {
   const [lang, setLang] = useState("en");
   const [activePage, setActivePage] = useState("home");
@@ -356,6 +355,8 @@ export default function App() {
                 ))}
               </div>
             </section>
+
+            <HerzesTearReveal lang={lang} />
 
             <section id="contact-desk" className="hz-contact-section">
               <div className="hz-container hz-contact-grid" style={{ paddingLeft: 0, paddingRight: 0 }}>

@@ -918,4 +918,12 @@ a:hover .hz-wave .hz-wave__char,
 .hz-view-enter {
   animation: hzViewEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.hz-emblem-img {
+  transition: opacity 320ms ease, transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+}
 
+.hz-emblem-img.is-fading {
+  opacity: 0;
+  transform: scale(0.97);
+}
